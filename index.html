@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Réveil de la Machine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jeu de révision : enquête sur une machine géante en panne.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b1220'/%3E%3Ccircle cx='12' cy='12' r='5' fill='none' stroke='%2335e0ff' stroke-width='2.5' stroke-dasharray='3 2'/%3E%3C/svg%3E">
+<!-- C1 : le noyau -->
+<link rel="stylesheet" href="css/noyau.css">
+</head>
+<body>
+<div id="lm-jeu" class="lm-jeu" aria-live="polite"></div>
+<noscript><p style="color:#e8f1ff;padding:2rem;font-family:sans-serif">Ce jeu a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<!-- C1 -->
+<script src="js/noyau/jeu.js"></script>
+<script src="js/noyau/etat.js"></script>
+<script src="js/noyau/audio.js"></script>
+<script src="js/noyau/ui.js"></script>
+<script src="js/noyau/robot.js"></script>
+<script src="js/noyau/ecrans/accueil.js"></script>
+<script src="js/noyau/ecrans/hub.js"></script>
+<script src="js/noyau/ecrans/options.js"></script>
+<!-- /C1 -->
+
+<!-- C2 : savoir (ajoute ici tes <link rel="stylesheet" href="css/savoir.css"> et tes <script src="js/savoir/…">) -->
+<link rel="stylesheet" href="css/savoir.css">
+<script src="js/savoir/notions.js"></script>
+<script src="js/savoir/questions.js"></script>
+<script src="js/savoir/memoire.js"></script>
+<script src="js/savoir/histoire.js"></script>
+<script src="js/savoir/schemas.js"></script>
+<script src="js/savoir/carnet.js"></script>
+<!-- /C2 -->
+
+<!-- C3 : mécanismes (css/meca.css, js/meca/…) -->
+<!-- /C3 -->
+
+<!-- C4 : enquête (css/enquete.css, js/enquete/…) -->
+<link rel="stylesheet" href="css/enquete.css">
+<script src="js/enquete/fouille.js"></script>
+<script src="js/enquete/tableau.js"></script>
+<script src="js/enquete/reparation.js"></script>
+<script src="js/enquete/deroule.js"></script>
+<script src="js/etages/demo.js"></script>
+<!-- /C4 -->
+
+<!-- ETAGES : un <script src="js/etages/etageN.js"> par étage -->
+<!-- /ETAGES -->
+
+<!-- Démarrage : TOUJOURS en dernier -->
+<script src="js/noyau/demarrage.js"></script>
+</body>
+</html>

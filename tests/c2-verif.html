@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>C2 — Vérification du savoir</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../css/savoir.css">
+<style>:root{--fond:#0b1220;--fond2:#111b2e;--ligne:#2b6ea6;--cyan:#35e0ff;--orange:#ff8a3d;--vert:#3dff9a;--jaune:#ffd23d;--texte:#e8f1ff;--texte2:#9fb3cf}body{background:#0b1220;margin:0}</style>
+</head><body class="sv-page">
+<h1>Vérification du savoir (C2)</h1>
+<p class="sv-stats" id="stats"></p>
+<div id="contenu"></div>
+<script src="../js/savoir/notions.js"></script>
+<script src="../js/savoir/questions.js"></script>
+<script src="../js/savoir/memoire.js"></script>
+<script>
+(function () {
+  function e(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var S = LM.savoir, html = "", nbQ = 0;
+  for (var ch = 1; ch <= 11; ch++) {
+    var ns = S.notionsDuChapitre(ch), q = 0;
+    html += "<h2>Chapitre " + ch + " — " + e(S.chapitres[ch]) + "</h2>";
+    ns.forEach(function (n) {
+      var qs = S._questionsDe(n.id); q += qs.length; nbQ += qs.length;
+      html += '<div class="sv-notion" id="' + n.id + '"><h3>' + e(n.terme) + '<span class="sv-id">' + n.id + " · " + e(n.partie) + " · " + qs.length + " questions</span></h3>" +
+        '<div class="sv-def"><b>Définition :</b> ' + e(n.definition) + "</div>" + (n.exemple ? '<div class="sv-ex">Exemple : ' + e(n.exemple) + "</div>" : "");
+      qs.forEach(function (x) {
+        html += '<div class="sv-q"><span class="sv-type">' + x.type + "</span> " + e(x.enonce) + "<ul>" +
+          x.choix.map(function (c, i) { return '<li class="' + (i === x.bonne ? "bonne" : "") + '">' + e(c) + "</li>"; }).join("") +
+          '</ul><div class="sv-expl">' + e(x.explication) + "</div></div>";
+      });
+      html += "</div>";
+    });
+    html = html.replace("</h2>", ' <small>(' + ns.length + " notions, " + q + " questions)</small></h2>");
+  }
+  document.getElementById("contenu").innerHTML = html;
+  document.getElementById("stats").textContent = S.notions.length + " notions, " + nbQ + " questions.";
+})();
+</script></body></html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galerie des mécanismes (C3)</title>
+<style>
+:root{--fond:#0b1220;--fond2:#111b2e;--plan:#0e2a47;--ligne:#2b6ea6;--cyan:#35e0ff;--orange:#ff8a3d;--vert:#3dff9a;--rouge:#ff4d5e;--jaune:#ffd23d;--texte:#e8f1ff;--texte2:#9fb3cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:15px "Segoe UI",system-ui,sans-serif;padding:16px}
+h1{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 4px}
+h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:22px 0 8px}
+p.sous{color:var(--texte2);margin:0 0 6px}
+.grille{display:grid;grid-template-columns:repeat(3,420px);gap:14px;justify-content:center}
+.carte{background:var(--fond2);border:1px solid var(--ligne);border-radius:8px;padding:8px;width:420px}
+.carte canvas{display:block;width:400px;height:300px;border-radius:4px}
+.carte h3{margin:6px 0 2px;font-size:16px;color:var(--cyan)}
+.es{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--texte);margin:2px 0;min-height:36px}
+.es b{color:var(--orange)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:700;margin-right:6px;border:1px solid}
+.tag.transmet{color:var(--vert);border-color:var(--vert)}.tag.transforme{color:var(--orange);border-color:var(--orange)}
+.tag.simple{color:var(--jaune);border-color:var(--jaune)}.tag.piece{color:var(--texte2);border-color:var(--texte2)}
+.btns{display:flex;gap:8px;margin-top:6px}
+button{min-height:40px;padding:0 14px;font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--texte);background:#16365a;border:1px solid var(--cyan);border-radius:6px;cursor:pointer}
+button:hover{background:#1d4a7a}button.danger{border-color:var(--rouge)}
+</style></head><body>
+<h1>Galerie des mécanismes</h1>
+<p class="sous">Tous les mécanismes animés (canvas 2D). Boutons « Casser » / « Réparer ». Le dessin ne tourne que si la carte est visible.</p>
+<div id="racine"></div>
+<script src="../js/meca/dessin.js"></script>
+<script src="../js/meca/base.js"></script>
+<script src="../js/meca/engrenages.js"></script>
+<script src="../js/meca/roues-friction.js"></script>
+<script src="../js/meca/chaine.js"></script>
+<script src="../js/meca/courroie.js"></script>
+<script src="../js/meca/cardan.js"></script>
+<script src="../js/meca/poulie.js"></script>
+<script src="../js/meca/levier.js"></script>
+<script src="../js/meca/plan-incline.js"></script>
+<script src="../js/meca/coin.js"></script>
+<script src="../js/meca/vis.js"></script>
+<script src="../js/meca/roue.js"></script>
+<script src="../js/meca/cabestan.js"></script>
+<script src="../js/meca/vis-ecrou.js"></script>
+<script src="../js/meca/pignon-cremaillere.js"></script>
+<script src="../js/meca/bielle-manivelle.js"></script>
+<script src="../js/meca/came.js"></script>
+<script src="../js/meca/vis-sans-fin.js"></script>
+<script src="../js/meca/pieces.js"></script>
+<script>
+(function () {
+  var GROUPES = [
+    ['Transmission du mouvement (même type de mouvement)', [
+      ['engrenages'], ['roues-friction'], ['chaine'], ['courroie'], ['courroie', { croisee: true }], ['cardan']]],
+    ['Transformation du mouvement', [
+      ['pignon-cremaillere'], ['vis-ecrou'], ['bielle-manivelle'], ['came'], ['vis-sans-fin'], ['vis-sans-fin', { variante: 'roue' }]]],
+    ['Machines simples', [
+      ['levier', { genre: 'inter-appui' }], ['levier', { genre: 'inter-resistant' }], ['levier', { genre: 'inter-moteur' }],
+      ['plan-incline'], ['coin'], ['vis'], ['roue'], ['poulie'], ['cabestan']]],
+    ['Pièces simples', [['tige'], ['cable'], ['ressort'], ['poutre'], ['boulon'], ['glissiere']]]
+  ];
+  var NAT = { transmet: 'TRANSMET', transforme: 'TRANSFORME', simple: 'MACHINE SIMPLE', piece: 'PIÈCE' };
+  function txt(m) { return m ? (m.mouvement + (m.sens ? ' (' + m.sens + ')' : '')) : '—'; }
+  var cartes = [], racine = document.getElementById('racine');
+  GROUPES.forEach(function (g, gi) {
+    var h = document.createElement('h2'); h.textContent = g[0]; racine.appendChild(h);
+    var grille = document.createElement('div'); grille.className = 'grille'; grille.id = 'groupe-' + gi; racine.appendChild(grille);
+    g[1].forEach(function (d) {
+      var m = LM.meca.creer(d[0], d[1] || {}), i = m.info();
+      var c = document.createElement('div'); c.className = 'carte'; c.dataset.type = d[0];
+      var cv = document.createElement('canvas'); cv.width = 400; cv.height = 300;
+      c.appendChild(cv);
+      var h3 = document.createElement('h3'); h3.textContent = i.nom; c.appendChild(h3);
+      var es = document.createElement('div'); es.className = 'es';
+      es.innerHTML = '<span class="tag ' + i.nature + '">' + NAT[i.nature] + '</span>' + (i.reversible === true ? 'réversible' : (i.reversible === false ? 'non réversible' : '')) +
+        '<br><b>Entrée</b> ' + txt(i.entree) + ' → <b>Sortie</b> ' + txt(i.sortie);
+      c.appendChild(es);
+      var bt = document.createElement('div'); bt.className = 'btns';
+      var bc = document.createElement('button'); bc.className = 'danger'; bc.textContent = 'Casser'; bc.onclick = function () { m.casser(); };
+      var br = document.createElement('button'); br.textContent = 'Réparer'; br.onclick = function () { m.reparer(); };
+      bt.appendChild(bc); bt.appendChild(br); c.appendChild(bt);
+      grille.appendChild(c);
+      cartes.push({ m: m, cv: cv, ctx: cv.getContext('2d'), visible: false, el: c });
+    });
+  });
+  var obs = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { for (var i = 0; i < cartes.length; i++) if (cartes[i].el === e.target) cartes[i].visible = e.isIntersecting; });
+  }) : null;
+  cartes.forEach(function (c) { if (obs) obs.observe(c.el); else c.visible = true; });
+  var last = performance.now(), frames = 0;
+  function boucle(now) {
+    var dt = (now - last) / 1000; last = now; frames++;
+    cartes.forEach(function (c) { if (c.visible) { c.m.maj(dt); c.m.dessiner(c.ctx); } });
+    if (!document.hidden) requestAnimationFrame(boucle); else setTimeout(function () { requestAnimationFrame(boucle); }, 500);
+  }
+  requestAnimationFrame(boucle);
+  window.GALERIE = { cartes: cartes, frames: function () { return frames; } };
+})();
+</script></body></html>

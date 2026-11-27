@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Démo de l'enquête (C4)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../css/noyau.css">
+<link rel="stylesheet" href="../css/enquete.css">
+</head><body>
+<div id="lm-jeu" class="lm-jeu"></div>
+<script src="../js/noyau/jeu.js"></script><script src="../js/noyau/etat.js"></script><script src="../js/noyau/audio.js"></script>
+<script src="../js/noyau/ui.js"></script><script src="../js/noyau/robot.js"></script>
+<script src="../js/savoir/notions.js"></script><script src="../js/savoir/questions.js"></script><script src="../js/savoir/memoire.js"></script>
+<script src="../js/enquete/fouille.js"></script><script src="../js/enquete/tableau.js"></script>
+<script src="../js/enquete/reparation.js"></script><script src="../js/enquete/deroule.js"></script>
+<script src="../js/etages/demo.js"></script>
+<script>
+/* #etage : joue la panne d'exemple.  #ordre / #relier / #chaine : un atelier seul. */
+(function(){
+  var h=(location.hash||'#etage').slice(1);
+  if(LM.etat&&LM.etat.ecrire) LM.etat.ecrire('options.animationsReduites', false);
+  var racine=document.getElementById('lm-jeu');
+  if(h==='etage'){ LM.ecrans.aller('etage',{etage:'demo',panne:0},{sansTransition:true}); return; }
+  var u=LM.enquete.u, ec=u.el('div','en-ecran',null,racine), bas=u.el('div','en-bas',null,ec); ec.style.gridTemplateRows='56px 1fr 92px';
+  u.el('div','en-hud',null,ec); var c=u.el('div','en-centre',null,ec); ec.appendChild(bas);
+  var b=u.creerBoulon(bas);
+  LM.enquete.reparation.creer(c, LM.enquete.demoAteliers[h], {boulon:b, surFin:function(i){ b.dire('Fini ! erreurs : '+i.erreurs); window.__fini=true; }});
+})();
+</script>
+</body></html>
