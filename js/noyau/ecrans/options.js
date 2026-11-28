@@ -43,6 +43,10 @@ window.LM = window.LM || {};
     p.appendChild(LM.ui.ligneReglage('Mode sans indice', 'Plus de bouton d\'indice dans les enquêtes. En échange, les pièces d\'or des pannes sont doublées (×2) et tu gagnes des succès.',
       LM.ui.interrupteur(LM.profil.sansIndice(), function (v) { LM.profil.definirSansIndice(v); LM.audio.jouer(v ? 'allume' : 'clic'); if (v) LM.ui.toast('Mode sans indice activé : pièces d\'or ×2 !', 'succes', 3000); }, 'Mode sans indice')));
 
+    p.appendChild(el('h2', 'lm-titre lm-orange', 'Présentation')).style.marginTop = '1.4rem';
+    p.appendChild(LM.ui.ligneReglage('Tout débloquer (démo)', 'Pour montrer le jeu en classe : ouvre les six étages, le bac à sable et la relance sans les avoir réparés. Ta vraie progression n\'est pas modifiée.',
+      LM.ui.interrupteur(LM.profil.demo(), function (v) { LM.profil.definirDemo(v); LM.audio.jouer(v ? 'allume' : 'clic'); LM.ui.toast(v ? 'Mode démo : tout est ouvert.' : 'Mode démo éteint.', v ? 'succes' : 'info', 2600); }, 'Tout débloquer (démo)')));
+
     p.appendChild(el('h2', 'lm-titre lm-orange', 'Sauvegarde')).style.marginTop = '1.4rem';
     var bEff = LM.ui.bouton('Effacer la sauvegarde', function () {
       LM.ui.confirmer({

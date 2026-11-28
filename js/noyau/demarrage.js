@@ -2,6 +2,7 @@
 window.LM = window.LM || {};
 (function () {
   'use strict';
+  if (window.LM_VIEUX) return;   // navigateur trop ancien : le message reste affiché
   // « réduire les animations » : par défaut, suit le réglage du système
   if (LM.etat.lire('options.animationsReduites', null) === null && window.matchMedia) {
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) LM.etat.ecrire('options.animationsReduites', true); } catch (e) {}
@@ -22,6 +23,9 @@ window.LM = window.LM || {};
 
   var depart = (window.location.hash || '').replace('#', '');   // #hub, #options… (pratique pour les tests)
   LM.ecrans.aller(depart && LM.ecrans.existe(depart) ? depart : 'accueil', null, { sansTransition: true });
-  LM.pret = true;
+  LM.pret = true; window.LM_PRET = true;
+  // retire l'écran de chargement (fondu)
+  var chg = document.getElementById('lm-chargement');
+  if (chg) { chg.classList.add('lm-chg-fin'); setTimeout(function () { if (chg.parentNode) chg.parentNode.removeChild(chg); }, 500); }
   LM.emettre('pret');
 })();

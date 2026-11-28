@@ -69,12 +69,16 @@ window.LM = window.LM || {};
     var bCarnet = u.el('button', 'en-btn petit', 'Carnet', hud);
     var bAide = u.el('button', 'en-btn petit', '?', hud); bAide.title = 'Aide';
     if (etage.couleur) t1.style.color = etage.couleur;
+    if (sansIndice) {   // mode sans indice : pas d'aide de BOULON, pièces d'or ×2
+      var bx2 = u.el('span', 'en-x2', '×2', hud); bx2.title = 'Mode sans indice : pas d’aide, pièces d’or ×2';
+      bAide.disabled = true; bAide.title = 'Mode sans indice : pas d’aide';
+    }
 
     var module = null, idx = 0, p = null, t0 = 0, enPause = false, chronoOn = false, ferme = false, timers = [];
     var total = { etoiles: 0, pieces: 0, erreurs: 0 };
     var chronoInt = setInterval(function () { if (chronoOn) tChrono.textContent = fmt((performance.now() - t0) / 1000); }, 250);
 
-    function vider() { if (module && module.detruire) module.detruire(); module = null; centre.innerHTML = ''; zoneAction.innerHTML = ''; }
+    function vider() { tutoEnlever(); if (module && module.detruire) module.detruire(); module = null; centre.innerHTML = ''; zoneAction.innerHTML = ''; }
     function action(txt, fn, o) {
       o = o || {}; var b = u.el('button', 'en-btn' + (o.secondaire ? '' : ' principal'), txt, zoneAction); b.disabled = !!o.desactive;
       b.addEventListener('click', function () { if (!b.disabled) fn(b); }); return b;
@@ -89,6 +93,59 @@ window.LM = window.LM || {};
       return v;
     }
 
+
+    /* ----- tutoriel guidé : toute première panne du jeu (étage 1, panne 1), une seule fois (enquete.tutoFait) ----- */
+    var TUTO = {
+      fouille: [
+        { cible: '.en-scene-zone .en-canvas-cadre', texte: 'Voici la scène de la panne. Survole les objets, puis clique sur ce qui te semble louche : un zoom s’ouvre et tu peux ajouter l’indice à ton dossier.' },
+        { cible: '.en-inv', texte: 'Ici, c’est ton dossier d’indices. Chaque indice ajouté s’y range. Clique sur une carte pour la relire.' },
+        { cible: '.en-barre .en-btn', texte: 'Le scanner montre ce que l’œil ne voit pas, comme les forces. Allume-le, puis promène le cercle sur les pièces.' }
+      ],
+      tableau: [{ cible: '.en-planche', texte: 'Voici le tableau d’enquête. Tire un fil rouge depuis la punaise d’un indice jusqu’à l’explication qu’il prouve, puis valide. Les faux amis restent sans fil !' }],
+      repar: [{ cible: '.en-etabli', texte: 'À l’atelier, c’est toi qui répares : choisis, range ou relie, avec les mots du cours. Le bouton « Valider » s’allume quand tout est rempli.' }],
+      test: [{ cible: '.en-test .en-canvas-cadre', texte: 'Dernière étape : le banc d’essai. On vérifie que ta réparation tient. Regarde bien !', dernier: true }]
+    };
+    var tuto = { file: [], n: 0, total: 6, cour: null, timer: 0, passe: false };
+    function tutoPossible() { return !tuto.passe && etage.id === 'etage1' && idx === 0 && !u.lire('enquete.tutoFait', false); }
+    function tutoEnlever() { clearTimeout(tuto.timer); var o = ecran.querySelector('.en-tuto'); if (o) o.remove(); tuto.cour = null; }
+    function tutoTerminer() { tuto.passe = true; tuto.file = []; tutoEnlever(); u.ecrire('enquete.tutoFait', true); }
+    function tutoPhase(nom) {
+      tutoEnlever(); tuto.file = [];
+      if (!tutoPossible() || !TUTO[nom]) return;
+      tuto.file = TUTO[nom].slice();
+      tuto.timer = setTimeout(tutoSuivant, u.reduit() ? 80 : 650);
+    }
+    function tutoSuivant() {
+      var st = tuto.file.shift();
+      if (!st) { var fin = tuto.cour && tuto.cour.dernier; tutoEnlever(); if (fin) tutoTerminer(); return; }
+      tuto.n++; tuto.cour = st; tutoMontrer(st);
+    }
+    function tutoMontrer(st) {
+      var cible = ecran.querySelector(st.cible), ancien = ecran.querySelector('.en-tuto'); if (ancien) ancien.remove();
+      if (!cible) { tutoSuivant(); return; }
+      var o = u.el('div', 'en-tuto', null, ecran), E0 = ecran.getBoundingClientRect(), R = cible.getBoundingClientRect();
+      var L = R.left - E0.left, T = R.top - E0.top, W = R.width, Hh = R.height, EW = E0.width, EH = E0.height;
+      var an = u.el('div', 'en-tuto-anneau', null, o);
+      an.style.left = (L - 5) + 'px'; an.style.top = (T - 5) + 'px'; an.style.width = (W + 10) + 'px'; an.style.height = (Hh + 10) + 'px';
+      var b = u.el('div', 'en-tuto-bulle', null, o), rob = u.el('div', 'en-tuto-robot', null, b);
+      var svgB = boulon.el.querySelector('.en-boulon svg'); if (svgB) rob.appendChild(svgB.cloneNode(true));
+      var tx = u.el('div', '', null, b);
+      u.el('small', '', 'BOULON · ' + tuto.n + ' / ' + tuto.total, tx); u.el('p', '', st.texte, tx);
+      var bt = u.el('div', 'en-btns', null, tx);
+      var dernier = !!st.dernier;
+      if (!dernier) { var bp = u.el('button', 'en-btn petit', 'Passer le tutoriel', bt); bp.addEventListener('click', function () { tutoTerminer(); }); }
+      var bs = u.el('button', 'en-btn principal petit', dernier ? 'Compris' : 'Suivant ▸', bt); bs.addEventListener('click', function () { u.son('clic'); tutoSuivant(); });
+      var BW = b.offsetWidth, BH = b.offsetHeight, bx, by, grand = W * Hh > 0.3 * EW * EH;
+      if (grand) { bx = L + W / 2 - BW / 2; by = T + Hh - BH - 16; }
+      else if (T < EH * 0.2) { bx = L; by = T + Hh + 16; }
+      else if (L + W / 2 > EW / 2) { bx = L - BW - 16; by = T + Hh / 2 - BH / 2; }
+      else { bx = L + W + 16; by = T + Hh / 2 - BH / 2; }
+      b.style.left = Math.max(8, Math.min(EW - BW - 8, bx)) + 'px'; b.style.top = Math.max(8, Math.min(EH - BH - 8, by)) + 'px';
+      u.son('dzing');
+    }
+    window.addEventListener('resize', tutoRedessiner);
+    function tutoRedessiner() { if (tuto.cour) { tuto.n--; tutoMontrer(tuto.cour); } }
+
     bQuit.addEventListener('click', function () {
       modale('Quitter l’étage ?', 'La panne en cours sera à recommencer. Les pannes déjà réparées restent réparées.', [
         { texte: 'Continuer l’enquête' }, { texte: 'Quitter', danger: true, fn: quitter }]);
@@ -98,9 +155,11 @@ window.LM = window.LM || {};
       modale('Comment jouer', ul, [{ texte: 'Compris', principal: true }]);
     });
     bCarnet.addEventListener('click', function () {
+      // règle §9 : les mots du cours de la panne EN COURS n'y sont pas (ils donneraient la réponse) ; seulement ceux des pannes déjà réparées
       var d = u.el('div'); var ids = [];
-      (p ? p.trouves : []).forEach(function (iid) { pannes[idx].indices.forEach(function (i) { if (i.id === iid) (i.notions || []).forEach(function (n) { if (ids.indexOf(n) < 0) ids.push(n); }); }); });
-      if (!ids.length) u.el('p', '', 'Ton carnet est vide pour l’instant : trouve des indices.', d);
+      for (var k = 0; k < idx; k++) (pannes[k].fiches || pannes[k].notionsDebloquees || []).forEach(function (n) { if (ids.indexOf(n) < 0) ids.push(n); });
+      if (!ids.length) u.el('p', '', 'Ton carnet de cette enquête est vide pour l’instant : les mots du cours s’y ajoutent quand une panne est réparée.', d);
+      else u.el('p', '', 'Les mots du cours des pannes déjà réparées :', d);
       ids.forEach(function (n) { var no = u.notion(n); var q = u.el('p', '', '', d); u.el('b', '', no.terme + ' : ', q); q.appendChild(document.createTextNode(no.definition || '')); });
       modale('Carnet de l’inventeur', d, [{ texte: 'Fermer', principal: true }]);
     });
@@ -138,6 +197,7 @@ window.LM = window.LM || {};
       module = E.fouille.creer(centre, pa, c);
       bSuite = action('Encore ' + module.requis + ' indice' + (module.requis > 1 ? 's' : '') + ' à trouver', function () { p.trouves = module.trouves(); tableau(); }, { desactive: true });
       c.surCompte(module.trouves().length, module.total, module.requis);
+      tutoPhase('fouille');
     }
     function tableau() {
       var pa = pannes[idx]; var tr = p.trouves.slice(); vider(); phase('tableau');
@@ -149,6 +209,7 @@ window.LM = window.LM || {};
       module = mod = E.tableau.creer(centre, pa, c);
       action('‹ Retourner fouiller', function () { fouille(); }, { secondaire: true });
       bV = action('Valider le diagnostic', function () { mod.valider(); });
+      tutoPhase('tableau');
     }
     function reparation(k) {
       var pa = pannes[idx], liste = pa.reparations || [pa.reparation]; vider(); phase('repar');
@@ -157,16 +218,25 @@ window.LM = window.LM || {};
       c.surFin = function (info) { if (info.choix && info.choix.length) p.choix = p.choix.concat(info.choix); if (k + 1 < liste.length) reparation(k + 1); else test(); };
       var et = liste[k]; if (liste.length > 1) { et = Object.assign({}, et); et.titre = (et.titre || 'Atelier') + '  (' + (k + 1) + '/' + liste.length + ')'; }
       module = E.reparation.creer(centre, et, c);
+      if (k === 0) tutoPhase('repar');
     }
     function test() {
       var pa = pannes[idx], te = pa.test || { type: 'generique' }; vider(); phase('test');
       var v = u.el('div', 'en-vue en-test', null, centre);
       u.el('h2', '', te.titre || 'Test au banc d’essai', v);
-      var cadre = u.el('div', 'en-canvas-cadre', null, v); cadre.style.width = '800px'; cadre.style.height = '450px'; cadre.style.maxWidth = '100%';
+      var cadre = u.el('div', 'en-canvas-cadre', null, v);
       var cv = u.el('canvas', '', null, cadre); cv.width = 960; cv.height = 540;
       var verdict = u.el('div', 'en-verdict', '', v);
+      function ajusterTest() {   // le cadre garde le rapport 16/9 et tient dans la zone, à toute taille d'écran
+        var cs = getComputedStyle(v), px = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), py = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), g = parseFloat(cs.rowGap) || 10;
+        var h2 = v.querySelector('h2'), libre = v.clientHeight - py - h2.offsetHeight - verdict.offsetHeight - 2 * g, larg = v.clientWidth - px;
+        var max = 50 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);   // 50 rem au plus
+        var k = Math.min(larg / 960, libre / 540, max / 960); if (k > 0) { cadre.style.width = Math.floor(960 * k) + 'px'; cadre.style.height = Math.floor(540 * k) + 'px'; }
+      }
+      ajusterTest(); window.addEventListener('resize', ajusterTest);
+      var roTest = window.ResizeObserver ? new ResizeObserver(ajusterTest) : null; if (roTest) roTest.observe(v);
       var raf = 0, actif = true, c = cv.getContext('2d');
-      module = { detruire: function () { actif = false; cancelAnimationFrame(raf); } };
+      module = { detruire: function () { actif = false; cancelAnimationFrame(raf); window.removeEventListener('resize', ajusterTest); if (roTest) roTest.disconnect(); } };
       var rig = te.rigidite; var optChoisie = null;
       if (rig == null) { (pa.reparations || [pa.reparation]).forEach(function (r) { if (r.options) r.options.forEach(function (o) { if (p.choix.indexOf(o.id) >= 0 && o.rigidite != null) rig = o.rigidite; }); }); }
       var info = { rigidite: rig, charge: te.charge, couleur: (function () { var cc; (pa.reparations || [pa.reparation]).forEach(function (r) { if (r.options) r.options.forEach(function (o) { if (p.choix.indexOf(o.id) >= 0 && o.couleur) cc = o.couleur; }); }); return cc; })() };
@@ -196,6 +266,7 @@ window.LM = window.LM || {};
       }
       raf = requestAnimationFrame(boucle);
       if (!bancOk) action('Lancer le test', function (b) { b.disabled = true; tDebut = performance.now(); u.son('vrrr'); boulon.dire(te.boulonPendant || 'Test en cours… regarde bien la tige.', { humeur: 'pense' }); });
+      tutoPhase('test');
     }
     function fiche() {
       var pa = pannes[idx], ids = pa.fiches || pa.notionsDebloquees || []; vider();
@@ -221,6 +292,7 @@ window.LM = window.LM || {};
       action('Continuer ▸', suite);
     }
     function bilan() {
+      if (tutoPossible()) tutoTerminer();
       chronoOn = false; var pa = pannes[idx], secondes = (performance.now() - t0) / 1000;
       var fautes = p.erreurs + p.indices, et = fautes === 0 ? 3 : fautes <= 2 ? 2 : 1;
       var pieces = 20 + et * 15 + (pa.pieces || 0);
@@ -279,8 +351,21 @@ window.LM = window.LM || {};
     if (depart == null) { depart = 0; for (var q = 0; q < P; q++) { if (!u.lire('etages.' + etage.id + '.pannes.' + pannes[q].id, null)) { depart = q; break; } if (q === P - 1) depart = 0; } }
     demarrerPanne(depart);
     return {
-      detruire: function () { ferme = true; clearInterval(chronoInt); vider(); boulon.detruire(); ecran.remove(); },
-      etat: function () { return { panne: idx, erreurs: p && p.erreurs }; }
+      detruire: function () { ferme = true; clearInterval(chronoInt); window.removeEventListener('resize', tutoRedessiner); vider(); boulon.detruire(); ecran.remove(); },
+      etat: function () { return { panne: idx, erreurs: p && p.erreurs }; },
+      // pour les tests : saute directement à une phase de la panne en cours (fouille, tableau, repar, test, fiche, bilan)
+      aller: function (ph, k) {
+        if (!p) return false;
+        if (ph === 'fouille') fouille();
+        else if (ph === 'tableau') { p.trouves = (pannes[idx].indices || []).map(function (i) { return i.id; }); tableau(); }
+        else if (ph === 'repar') reparation(k || 0);
+        else if (ph === 'test') test();
+        else if (ph === 'final') testFinal();
+        else if (ph === 'fiche') fiche();
+        else if (ph === 'bilan') bilan();
+        else return false;
+        return true;
+      }
     };
   };
 
@@ -299,6 +384,7 @@ window.LM = window.LM || {};
     });
   }
   E.enregistrerEcran = enregistrer;
+  E.sessionCourante = function () { return session; };
   enregistrer();
   document.addEventListener('DOMContentLoaded', enregistrer);
   setTimeout(enregistrer, 0);

@@ -130,7 +130,7 @@ def main():
             valider(); page.wait_for_timeout(600); page.screenshot(path=CAP + "26-trier-faux.png"); page.wait_for_timeout(1700)
             ranger("Deux tôles", "fp"); valider(); page.wait_for_timeout(500)
             page.wait_for_selector(".en-grille", timeout=6000); page.wait_for_timeout(800); page.screenshot(path=CAP + "27-choisir-debut.png")
-            page.locator(".en-opt", has_text="Mors : liaison fixe · Poignet : liaison non permanente").click(); valider(); page.wait_for_timeout(500); page.screenshot(path=CAP + "27-choisir-faux.png"); page.wait_for_timeout(1500)
+            page.locator(".en-opt", has_text="Mors : liaison fixe (soudés) · Poignet : liaison non permanente").click(); valider(); page.wait_for_timeout(500); page.screenshot(path=CAP + "27-choisir-faux.png"); page.wait_for_timeout(1500)
             page.locator(".en-opt", has_text="Mors : liaison mobile (un axe) · Poignet : liaison non permanente").click(); page.screenshot(path=CAP + "27-choisir-bon-select.png")
             valider(); page.wait_for_timeout(500)
             test_perso(2, [1500, 2000, 2200]); fiche_et_bilan(2)

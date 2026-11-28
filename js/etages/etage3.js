@@ -44,7 +44,7 @@ window.LM = window.LM || {};
         appui: 'e-trans', boulon: 'Un rail tout plat. C’est un toboggan, pas un rail.' },
       { id: 'i-chariot', nom: 'Chariot du bras', titre: 'Le chariot dérive', zone: { x: 318, y: 399, r: 40 }, notions: ['c4-translation'],
         resume: 'Le chariot s’écarte de la ligne droite (pointillés verts).',
-        texte: 'Les pointillés verts montrent le trajet voulu : une ligne droite. Le chariot, lui, s’en écarte et se penche de plus en plus. Un déplacement en ligne droite, c’est une translation : il faut la guider pour qu’elle reste droite.',
+        texte: 'Les pointillés verts montrent le trajet voulu : une ligne droite. Le chariot, lui, s’en écarte et se penche de plus en plus. Il faut le guider pour qu’il reste droit.',
         appui: 'e-trans', boulon: 'Le chariot trace sa propre route. Personne ne lui a demandé.' },
       { id: 'i-tourelle', nom: 'Tourelle', titre: 'La tourelle brinquebale', zone: { x: 318, y: 368, r: 32 }, notions: ['c4-rotation'],
         resume: 'La tourelle brinquebale : rien ne la tient en son centre.',
@@ -52,7 +52,7 @@ window.LM = window.LM || {};
         appui: 'e-rot', boulon: 'Un plateau qui tourne comme une assiette sur un doigt.' },
       { id: 'i-colonne', nom: 'Colonne du bras', titre: 'Une colonne qui avance par à-coups', zone: { x: 318, y: 275, w: 36, h: 82 }, notions: ['c4-helicoidal'],
         resume: 'La tête monte en tournant, mais par à-coups.',
-        texte: 'La tête du bras monte en tournant le long de la colonne, mais par à-coups, comme si la colonne était usée. Une rotation et une translation le long du même axe : un mouvement qui a besoin d’être bien guidé.',
+        texte: 'La tête du bras monte en tournant le long de la colonne, mais par à-coups, comme si la colonne était usée. Un mouvement qui a besoin d’être bien guidé.',
         appui: 'e-helic', boulon: 'Une colonne qui s’use. Le mouvement devient capricieux.' },
       { id: 'i-scan', nom: 'Forces sur le chariot', titre: 'Scanner : poussée de côté', scanner: true, zone: { x: 318, y: 392, r: 70 }, notions: ['c4-guidage'],
         resume: 'Rien ne retient le chariot ni la tourelle quand ils partent de côté.',
@@ -137,7 +137,7 @@ window.LM = window.LM || {};
         appui: 'e-besoin', boulon: 'Encore une page du carnet. L’ingénieure savait tout. Dommage qu’on ne l’ait pas lue.' },
       { id: 'i-pivot', nom: 'Pivot des mors', titre: 'Le pivot est soudé', zone: { x: 363, y: 265, r: 34 }, notions: ['c4-fixe'],
         resume: 'Une masse de soudure bloque les deux mors ensemble.',
-        texte: 'Au pivot, une masse de soudure orange colle les deux mors l’un à l’autre. Plus rien ne bouge entre eux : aucun mouvement possible entre les pièces liées.',
+        texte: 'Au pivot, une masse de soudure orange colle les deux mors l’un à l’autre. Plus rien ne bouge entre eux.',
         appui: 'e-fixe', boulon: 'Soudés. Pour une pince, c’est comme souder les deux lames de ciseaux.' },
       { id: 'i-mors', nom: 'Mors de la pince', titre: 'Les mors restent collés', zone: { x: 400, y: 218, w: 160, h: 94 }, notions: ['c4-fixe'],
         resume: 'Les deux mors ne s’écartent plus du tout.',
@@ -145,18 +145,18 @@ window.LM = window.LM || {};
         appui: 'e-fixe' },
       { id: 'i-soudure', nom: 'Fixation au poignet', titre: 'La pince est soudée au poignet', zone: { x: 168, y: 214, w: 34, h: 104 }, notions: ['c4-permanente'],
         resume: 'Un cordon de soudure relie la pince au poignet.',
-        texte: 'Un cordon de soudure relie la bride de la pince au poignet du bras. Pour la retirer, il faudrait scier : on ne peut pas séparer les pièces sans endommager l’objet ou la liaison.',
+        texte: 'Un cordon de soudure relie la bride de la pince au poignet du bras. Pour la retirer, il faudrait scier.',
         appui: 'e-perm', boulon: 'Un cordon de soudure. On ne la dévisse pas, celle-là, on la scie.' },
       { id: 'i-devis', nom: 'Devis', titre: 'Un devis pour scier la soudure', zone: { x: 686, y: 146, w: 238, h: 108 }, notions: ['c4-permanente'],
         resume: 'Pour changer la pince, il faut scier la soudure : 450 $.',
-        texte: 'Le devis prévoit 450 $ pour scier la soudure, contre 120 $ pour une pince neuve. Pour changer la pince, il faut abîmer la liaison : voilà ce que veut dire « permanente ».',
+        texte: 'Le devis prévoit 450 $ pour scier la soudure, contre 120 $ pour une pince neuve. Pour changer la pince, il faut abîmer la liaison.',
         appui: 'e-perm' },
       { id: 'i-sticker', nom: 'Étiquette « MOBILE »', titre: 'Une étiquette « MOBILE »', zone: { x: 440, y: 226, w: 70, h: 30 }, leurre: true,
         resume: 'Quelqu’un a collé « MOBILE » sur le mors.', texte: 'Une étiquette « MOBILE » est collée sur le mors. Mais ce n’est qu’un mot sur un autocollant : ça ne rend pas les pièces mobiles.',
         pourquoiLeurre: 'Une étiquette ne change rien à ce que les pièces peuvent faire. Ce qui compte, c’est de voir si elles bougent : c’est un faux ami.', boulon: 'Un autocollant « MOBILE ». Les mots ne bougent pas les pièces.' },
       { id: 'i-scan', nom: 'Forces sur la pince', titre: 'Scanner : les mors ne bougent pas', scanner: true, zone: { x: 470, y: 265, r: 70 }, notions: ['c4-fixe'],
         resume: 'Les deux mors reçoivent des forces, mais aucun ne bouge.',
-        texte: 'Le scanner montre des poussées sur les deux mors : ils devraient s’écarter. Rien ne bouge. Aucun mouvement possible entre les pièces liées : la liaison est fixe.',
+        texte: 'Le scanner montre des poussées sur les deux mors : ils devraient s’écarter. Rien ne bouge.',
         appui: 'e-fixe', boulon: 'Les flèches poussent, les mors s’en fichent. Comme un mur.' }
     ],
     diagnostic: {
@@ -199,10 +199,10 @@ window.LM = window.LM || {};
         consigne: 'La pince doit s’ouvrir ET se démonter facilement. Choisis la combinaison de liaisons qui convient.',
         reussite: 'Mors sur un axe (mobile) et pince boulonnée (non permanente) : elle s’ouvre, et on la change en dix minutes.',
         options: [
-          { id: 'l-bon', titre: 'Mors : liaison mobile (un axe) · Poignet : liaison non permanente (boulons)', detail: 'Les mors s’écartent, et on dévisse la pince pour la changer.', bon: true,  },
-          { id: 'l-actuel', titre: 'Mors : liaison fixe · Poignet : liaison permanente (soudure)', detail: 'La pince telle qu’elle est aujourd’hui.', pourquoi: 'C’est exactement la panne : les mors ne bougent pas, et on ne peut pas démonter la pince sans la scier.' },
-          { id: 'l-soude', titre: 'Mors : liaison mobile (un axe) · Poignet : liaison permanente (soudure)', detail: 'Les mors bougent, mais la pince est soudée au bras.', pourquoi: 'Les mors bougeraient, mais la pince resterait soudée au poignet : on ne pourrait toujours pas la changer sans abîmer la liaison.' },
-          { id: 'l-fixe', titre: 'Mors : liaison fixe · Poignet : liaison non permanente (boulons)', detail: 'La pince se dévisse, mais ne s’ouvre pas.', pourquoi: 'On pourrait dévisser la pince, mais ses mors resteraient fixes : aucun mouvement possible entre eux, donc elle ne s’ouvrirait toujours pas.' }
+          { id: 'l-bon', titre: 'Mors : liaison mobile (un axe) · Poignet : liaison non permanente (boulons)', bon: true,  },
+          { id: 'l-actuel', titre: 'Mors : liaison fixe (soudés) · Poignet : liaison permanente (soudure)', pourquoi: 'C’est exactement la panne : les mors ne bougent pas, et on ne peut pas démonter la pince sans la scier.' },
+          { id: 'l-soude', titre: 'Mors : liaison mobile (un axe) · Poignet : liaison permanente (soudure à chaud)', pourquoi: 'Les mors bougeraient, mais la pince resterait soudée au poignet : on ne pourrait toujours pas la changer sans abîmer la liaison.' },
+          { id: 'l-fixe', titre: 'Mors : liaison fixe (soudés) · Poignet : liaison non permanente (boulons)', pourquoi: 'On pourrait dévisser la pince, mais ses mors resteraient fixes : aucun mouvement possible entre eux, donc elle ne s’ouvrirait toujours pas.' }
         ]
       }
     ],
@@ -247,20 +247,20 @@ window.LM = window.LM || {};
         appui: 'e-milieu', boulon: 'Le point d’appui : tout au bout. Ce n’est pas lui le héros du milieu.' },
       { id: 'i-verin', nom: 'Vérin du bras', titre: 'Le vérin pousse au milieu', zone: { x: 340, y: 435, r: 42 }, notions: ['c9-levier-elements', 'c9-levier-inter-moteur'],
         resume: 'Le vérin (force motrice) pousse au milieu de la planche.',
-        texte: 'Le vérin pousse sur la planche à mi-chemin entre le pivot et la caisse. La force motrice, l’effort appliqué, est donc située au milieu, entre le point d’appui et la force résistante.',
-        appui: 'e-milieu', boulon: 'Le vérin au milieu. Ça sent le levier inter-moteur.' },
+        texte: 'Le vérin pousse sur la planche à mi-chemin entre le pivot et la caisse.',
+        appui: 'e-milieu', boulon: 'Le vérin au milieu. Je note.' },
       { id: 'i-caisse', nom: 'Caisse de 40 kg', titre: 'La caisse est au bout', zone: { x: 500, y: 345, w: 56, h: 60 }, notions: ['c9-levier-elements'],
         resume: 'La caisse (force résistante) est à l’extrémité droite.',
-        texte: 'La caisse de 40 kg est tout au bout de la planche. La force résistante, la charge à déplacer, est à l’extrémité : ce n’est pas elle qui est au milieu.',
+        texte: 'La caisse de 40 kg est tout au bout de la planche.',
         appui: 'e-milieu' },
       { id: 'i-maquette', nom: 'Maquette du bras', titre: 'La maquette : un levier rapide', zone: { x: 686, y: 146, w: 218, h: 166 }, notions: ['c9-levier-inter-moteur'],
         resume: 'La maquette montre un levier qui va vite, mais qui ne soulève pas fort.',
-        texte: 'Sur la maquette, le bout du levier se déplace beaucoup et vite quand on pousse au milieu. Un levier dont la force motrice est au milieu augmente la vitesse et l’amplitude du mouvement.',
+        texte: 'Sur la maquette, le bout du levier se déplace beaucoup et vite quand on pousse au milieu.',
         appui: 'e-effet', boulon: 'Beaucoup de mouvement, peu de force. Un vrai sprinteur.' },
       { id: 'i-scan', nom: 'Forces sur la planche', titre: 'Scanner : trois forces', scanner: true, zone: { x: 340, y: 380, r: 90 }, notions: ['c9-levier-elements'],
         resume: 'Appui à l’extrémité, force motrice au milieu, force résistante au bout.',
-        texte: 'Le scanner montre trois flèches : l’appui (vert) à l’extrémité, la force motrice (orange) au milieu, la force résistante (rouge) tout au bout. Celui qui est au milieu, c’est la force motrice.',
-        appui: 'e-milieu', boulon: 'Trois flèches, trois rôles. Celui du milieu a le rôle de moteur.' }
+        texte: 'Le scanner montre trois flèches : l’appui (vert) à l’extrémité, la force motrice (orange) au milieu, la force résistante (rouge) tout au bout.',
+        appui: 'e-milieu', boulon: 'Trois flèches, trois rôles. Regarde celle du milieu.' }
     ],
     diagnostic: {
       question: 'pourquoi le bras ne soulève-t-il pas la caisse ?',
@@ -271,14 +271,14 @@ window.LM = window.LM || {};
         { id: 'e-besoin', texte: 'Pour soulever une charge lourde, il fallait un autre type de levier, qui multiplie la force.', notions: ['c9-levier-elements'] },
         { id: 'e-f1', texte: 'Le point d’appui est au milieu : c’est un levier inter-appui.', notions: ['c9-levier-inter-appui'], pourquoi: 'Ici, le point d’appui est à l’extrémité de la planche. Dans un inter-appui (ciseaux, balançoire), le point d’appui est au milieu : ce n’est pas le cas.' },
         { id: 'e-f2', texte: 'Le vérin est la force résistante, puisque c’est lui qui supporte la charge.', notions: ['c9-levier-elements'], pourquoi: 'La force motrice est l’effort appliqué (ici, le vérin). La force résistante est la charge à déplacer : c’est la caisse.' },
-        { id: 'e-f3', texte: 'La planche est trop courte : il suffit d’en mettre une plus longue.', notions: ['c9-levier-elements'], pourquoi: 'Ce n’est pas la longueur qui compte ici : le nom du levier dépend de l’élément qui se trouve au milieu, et c’est ce qui donne son effet.' }
+        { id: 'e-f3', texte: 'La planche est trop courte : il suffit d’en mettre une plus longue.', notions: ['c9-levier-elements'], pourquoi: 'Allonger la planche ne change pas le type de levier : c’est la place de l’élément du milieu qui décide de l’effet.' }
       ],
       conclusion: 'Force motrice au milieu : un levier inter-moteur, rapide mais pas fort. Il faut un autre type de levier. À l’atelier : on replace les trois éléments, puis on classe des exemples.'
     },
     reparations: [
       {
         type: 'placer', titre: 'L’atelier : remonter le levier', notions: ['c9-levier-elements', 'c9-levier-inter-resistant'],
-        consigne: 'Place le point d’appui, la force motrice et la force résistante sur la planche pour obtenir un levier qui multiplie la force pour soulever des charges lourdes.',
+        consigne: 'Place le point d’appui, la force motrice et la force résistante pour soulever une caisse lourde avec le moins d’effort possible : le nom du levier dépend de l’élément placé au milieu.',
         reussite: 'La charge est au milieu, entre le point d’appui et la force motrice : un levier inter-résistant, comme une brouette.',
         noms: ['À gauche', 'Au milieu', 'À droite'],
         elements: [
@@ -290,7 +290,7 @@ window.LM = window.LM || {};
           var m = p[1];
           if (m === 'resistante') return { ok: true };
           if (m === 'motrice') return { ok: false, notions: ['c9-levier-inter-moteur'], pourquoi: 'Avec la force motrice au milieu, c’est un levier inter-moteur : il augmente la vitesse et l’amplitude du mouvement. C’est justement la panne de départ.' };
-          return { ok: false, notions: ['c9-levier-inter-appui'], pourquoi: 'Avec le point d’appui au milieu, c’est un levier inter-appui (comme des ciseaux). Pour soulever des charges lourdes, c’est le levier inter-résistant qu’il faut : la charge au milieu.' };
+          return { ok: false, notions: ['c9-levier-inter-appui'], pourquoi: 'Avec le point d’appui au milieu, c’est un levier inter-appui (ciseaux, balançoire) : il augmente la force ou la distance, mais pour soulever une charge lourde en multipliant la force, le cours désigne le levier inter-résistant (la charge au milieu).' };
         }
       },
       {
@@ -355,7 +355,7 @@ window.LM = window.LM || {};
         appui: ['e-rien', 'e-direction'], boulon: 'Une page du carnet. « Tirer vers le bas, monter vers le haut. » Ça te rappelle quelque chose ?' },
       { id: 'i-caisse', nom: 'Caisse de 60 kg', titre: 'La caisse est restée au sol', zone: { x: 450, y: 372, w: 70, h: 68 }, notions: ['c9-machine-simple'],
         resume: 'La caisse de 60 kg est restée au sol : le bras n’y arrive pas seul.',
-        texte: 'La caisse de 60 kg est toujours au pied du hangar. Le bras a tout essayé, tout seul : rien d’installé pour l’aider. Une machine simple est justement faite pour réduire la force nécessaire pour accomplir un travail.',
+        texte: 'La caisse de 60 kg est toujours au pied du hangar. Le bras a tout essayé, tout seul : rien d’installé pour l’aider.',
         appui: 'e-rien', boulon: 'Soixante kilos. Ce n’est pas énorme, mais pas sans aide.' },
       { id: 'i-poutre', nom: 'Poutre du plafond', titre: 'Un crochet vide', zone: { x: 480, y: 80, r: 44 }, notions: ['c9-machine-simple'],
         resume: 'Le crochet du plafond est vide, juste au-dessus de la caisse.',
@@ -363,7 +363,7 @@ window.LM = window.LM || {};
         appui: 'e-direction', boulon: 'Un crochet qui ne tient rien. Il attend visiblement quelque chose.' },
       { id: 'i-vide', nom: 'Emplacement libre', titre: 'Une maquette a disparu', zone: { x: 212, y: 228, w: 150, h: 112 }, notions: ['c9-machine-simple'],
         resume: 'L’étagère a un emplacement libre : une maquette a disparu.',
-        texte: 'Sur l’étagère, trois maquettes sont à leur place (plan incliné, coin, vis). Le quatrième emplacement est vide : une maquette a disparu, en même temps que ce qui devait pendre au crochet.',
+        texte: 'Sur l’étagère, trois maquettes sont à leur place. Le quatrième emplacement est vide : une maquette a disparu, en même temps que ce qui devait pendre au crochet.',
         appui: 'e-direction' },
       { id: 'i-palier', nom: 'Palier du 3e étage', titre: 'Le palier est trois mètres plus haut', zone: { x: 650, y: 170, w: 290, h: 30 }, notions: ['c9-machine-simple'],
         resume: 'Le palier est à trois mètres de haut, au bord d’un mur.',
@@ -371,7 +371,7 @@ window.LM = window.LM || {};
         appui: 'e-espace', boulon: 'Trois mètres de haut. Ça se grimpe mal avec une caisse.' },
       { id: 'i-rampe', nom: 'Rampe de 1 m', titre: 'Une rampe de 1 mètre', zone: { x: 536, y: 392, w: 86, h: 50 }, notions: ['c9-machine-simple'],
         resume: 'Une petite rampe d’un mètre de long, beaucoup trop courte.',
-        texte: 'Une rampe d’un mètre de long, abandonnée au pied du hangar. Un plan incliné est une surface en pente qui réduit l’effort requis pour monter une charge. Mais une rampe d’un mètre de long ne peut même pas atteindre une hauteur de trois mètres.',
+        texte: 'Une rampe d’un mètre de long, abandonnée au pied du hangar. Une rampe d’un mètre de long ne peut même pas atteindre une hauteur de trois mètres.',
         appui: 'e-espace' },
       { id: 'i-scan', nom: 'Forces sur la caisse', titre: 'Scanner : la caisse doit monter', scanner: true, zone: { x: 485, y: 405, r: 52 }, notions: ['c9-machine-simple'],
         resume: 'Le poids tire la caisse vers le bas : aucune machine ne la tire vers le haut.',
@@ -394,13 +394,13 @@ window.LM = window.LM || {};
     reparations: [
       {
         type: 'choisir', titre: 'L’atelier : quelle machine simple au crochet ?', notions: ['c9-machine-simple'],
-        consigne: 'La caisse doit monter à la verticale jusqu’au palier, et on ne peut tirer qu’une corde depuis le sol. Choisis la machine simple à installer au crochet du plafond.',
+        consigne: 'La caisse doit monter à la verticale jusqu’au palier, et on ne peut tirer qu’une corde depuis le sol. Choisis la machine simple à installer.',
         reussite: 'Une poulie au crochet : on tire la corde vers le bas, la caisse monte vers le haut.',
         options: [
-          { id: 'm-poulie', titre: 'Une poulie', detail: 'Accrochée à la poutre du plafond.', bon: true,  },
-          { id: 'm-plan', titre: 'Un plan incliné', detail: 'Installée depuis le sol jusqu’au palier.', pourquoi: 'Le plan incliné réduit l’effort requis pour monter une charge, mais il faudrait une rampe très longue : le palier est trois mètres plus haut et il n’y a pas la place.' },
-          { id: 'm-coin', titre: 'Un coin', detail: 'Posé sur le sol, sous la caisse.', pourquoi: 'Le coin sert à fendre, à séparer ou à soulever légèrement : il ne monte pas une caisse jusqu’au 3e étage.' },
-          { id: 'm-vis', titre: 'Une vis', detail: 'Fixée sur le palier du 3e étage.', pourquoi: 'La vis sert à s’enfoncer en tournant. Ici, on cherche plutôt à tirer la caisse vers le haut avec une corde, en changeant la direction de la force : c’est le travail d’une poulie.' }
+          { id: 'm-poulie', titre: 'Une poulie', bon: true,  },
+          { id: 'm-plan', titre: 'Un plan incliné', pourquoi: 'Le plan incliné réduit l’effort requis pour monter une charge, mais il faudrait une rampe très longue : le palier est trois mètres plus haut et il n’y a pas la place.' },
+          { id: 'm-coin', titre: 'Un coin', pourquoi: 'Le coin sert à fendre, à séparer ou à soulever légèrement : il ne monte pas une caisse jusqu’au 3e étage.' },
+          { id: 'm-vis', titre: 'Une vis', pourquoi: 'La vis sert à s’enfoncer en tournant. Ici, on cherche plutôt à tirer la caisse vers le haut avec une corde, en changeant la direction de la force : c’est le travail d’une poulie.' }
         ]
       },
       {

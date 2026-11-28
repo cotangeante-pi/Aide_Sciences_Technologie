@@ -174,7 +174,7 @@ window.LM = window.LM || {};
         consigne: 'Choisis la réparation qui rend au panneau l’énergie dont il a besoin.',
         reussite: 'Bâche retirée : la lumière retombe sur les cellules du panneau.',
         options: [
-          { id: 'o-bache', titre: 'Retirer la bâche', detail: 'À faire sur le toit.', couleur: '#ffd23d', bon: true, notions: ['c8-lumineuse', 'c8-transformations'] },
+          { id: 'o-bache', titre: 'Retirer la bâche du panneau', detail: 'À faire sur le toit.', couleur: '#ffd23d', bon: true, notions: ['c8-lumineuse', 'c8-transformations'] },
           { id: 'o-batt', titre: 'Brancher une 2e batterie', detail: 'À brancher sur le toit.', couleur: '#c58bff', notions: ['c8-electrique'], pourquoi: 'La batterie n’est pas en cause : elle est vide parce que le panneau ne produit rien. Une deuxième batterie serait vide aussi.' },
           { id: 'o-mur', titre: 'Tourner le panneau vers le mur', detail: 'À faire sur le toit.', couleur: '#ff4d5e', notions: ['c8-lumineuse'], pourquoi: 'Un panneau tourné vers le mur recevrait encore moins de lumière. Il lui faut de l’énergie lumineuse pour produire de l’énergie électrique.' },
           { id: 'o-lampe', titre: 'Changer la lampe de secours', detail: 'À visser au plafond.', couleur: '#35e0ff', notions: ['c8-electrique'], pourquoi: 'La lampe est intacte : elle ne s’allume pas parce qu’aucune énergie électrique ne lui arrive.' },
@@ -288,7 +288,7 @@ window.LM = window.LM || {};
           { id: 'o-grille', texte: 'Les éléments rougeoyants d’un four grille-pain', bac: 'therm', pourquoi: 'C’est l’exemple du cours : de l’énergie thermique, sous forme de chaleur.' },
           { id: 'o-radiateur', texte: 'Un radiateur allumé dans une pièce froide', bac: 'therm', pourquoi: 'De la chaleur : c’est de l’énergie thermique.' },
           { id: 'o-ecran', texte: 'Les diodes d’un écran de télévision', bac: 'lum', pourquoi: 'C’est l’exemple du cours : de l’énergie lumineuse, transportée par la lumière.' },
-          { id: 'o-soleil', texte: 'Les rayons du soleil', bac: 'lum', pourquoi: 'La lumière du soleil transporte de l’énergie lumineuse (c’est celle que reçoit un panneau solaire).' },
+          { id: 'o-soleil', texte: 'La lumière du soleil qui arrive sur un panneau solaire', bac: 'lum', pourquoi: 'La lumière du soleil transporte de l’énergie lumineuse (c’est celle que reçoit un panneau solaire).' },
           { id: 'o-prise', texte: 'Une prise murale reliée à une console de jeu', bac: 'elec', pourquoi: 'C’est l’exemple du cours : de l’énergie électrique, un déplacement d’électrons dans un conducteur.' },
           { id: 'o-fil', texte: 'Un fil de cuivre branché à un appareil', bac: 'elec', pourquoi: 'Le déplacement des électrons dans un conducteur est de l’énergie électrique.' }
         ]
@@ -302,7 +302,7 @@ window.LM = window.LM || {};
         mots: [
           { id: 'origine', texte: 'd’origine' }, { id: 'finale', texte: 'finale' }, { id: 'techno', texte: 'technologiques' },
           { id: 'perdue', texte: 'perdue' }, { id: 'magiques', texte: 'magiques' }, { id: 'gratuite', texte: 'gratuite' }, { id: 'naturels', texte: 'naturels' },
-          { id: 'nouvelle', texte: 'nouvelle' }, { id: 'mecaniques', texte: 'mécaniques' }, { id: 'electriques', texte: 'électriques' }, { id: 'cachee', texte: 'cachée' }
+          { id: 'nouvelle', texte: 'nouvelle' }, { id: 'cachee', texte: 'cachée' }
         ],
         pourquoi: {
           a: 'On part de l’énergie qu’on a au départ : l’énergie d’origine.',
@@ -323,7 +323,7 @@ window.LM = window.LM || {};
      ============================================================ */
   var nucleaire = {
     id: 'diagramme-dechire', titre: 'Le diagramme déchiré de la centrale',
-    intro: 'Pour relancer la grande centrale thermique nucléaire, il faut son diagramme de conversion. Mais quelqu’un l’a déchiré en quatre morceaux, et le bureau est plein de papiers. Pour couronner le tout, la lampe du bureau est brûlante : pourquoi chauffe-t-elle ? Reconstitue le diagramme et comprends la chaleur.',
+    intro: 'Pour relancer la grande centrale thermique nucléaire, il faut son diagramme de conversion. Mais quelqu’un l’a déchiré en morceaux, blocs et flèches mélangés, et le bureau est plein de papiers. Pour couronner le tout, la lampe du bureau est brûlante : pourquoi chauffe-t-elle ? Reconstitue le diagramme et comprends la chaleur.',
     boulonIntro: 'Un diagramme en confettis et une lampe qui me brûle presque les circuits. Ça pue la transformation d’énergie, ça.',
     remarqueDebut: 'Examine les morceaux du diagramme, la lampe et le thermomètre. Le scanner thermique montre ce que la lampe dégage vraiment.',
     minimum: 5,
@@ -403,7 +403,7 @@ window.LM = window.LM || {};
         consigne: 'Choisis l’explication correcte pour la lampe brûlante.',
         reussite: 'La lampe transforme l’énergie électrique en énergie lumineuse, et dégage aussi de l’énergie thermique : voilà pourquoi elle chauffe.',
         options: [
-          { id: 'l-bon', titre: 'Elle dégage aussi de l’énergie thermique', detail: 'En plus de son énergie lumineuse.', couleur: '#ff8a3d', bon: true, notions: ['c8-lumineuse', 'c8-thermique'] },
+          { id: 'l-bon', titre: 'Elle dégage aussi de l’énergie thermique', detail: 'En plus de la lumière émise.', couleur: '#ff8a3d', bon: true, notions: ['c8-lumineuse', 'c8-thermique'] },
           { id: 'l-lum', titre: 'Elle ne produit que de la lumière', detail: 'La chaleur vient de la pièce.', couleur: '#ffd23d', notions: ['c8-lumineuse'], pourquoi: 'Le thermomètre et le scanner montrent que la chaleur vient de la lampe elle-même : en plus de la lumière, elle dégage de l’énergie thermique.' },
           { id: 'l-inv', titre: 'Elle transforme la lumière en électricité', detail: 'Comme un appareil solaire.', couleur: '#c58bff', notions: ['c8-transformations'], pourquoi: 'C’est le travail d’un panneau solaire. La lampe fait l’inverse : elle reçoit de l’énergie électrique et en produit de la lumière.' },
           { id: 'l-meca', titre: 'Elle reçoit de l’énergie mécanique', detail: 'Qui devient de la chaleur.', couleur: '#35e0ff', notions: ['c8-mecanique'], pourquoi: 'Une lampe est branchée au courant : elle reçoit de l’énergie électrique, pas de l’énergie mécanique.' }

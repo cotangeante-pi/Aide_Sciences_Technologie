@@ -282,3 +282,16 @@ html.lm-reduit *, html.lm-reduit *::before, html.lm-reduit *::after {
 html.lm-reduit .lm-fond::before, html.lm-reduit .lm-fond-balayage { animation: none !important; }
 
 @media (max-width: 760px) { h1.lm-titre { font-size: 1.5rem; } .lm-curseur { width: 150px; } }
+
+/* ---------- C1-5 : écran de chargement (apparaît après 0,5 s) et navigateur trop vieux ---------- */
+.lm-chargement { position: fixed; inset: 0; z-index: 9500; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+  background: var(--fond); color: var(--texte); font-family: "Segoe UI", system-ui, sans-serif; opacity: 0; animation: lm-chg-apparait .3s .5s forwards; padding: 0 16px; text-align: center; }
+.lm-chargement.lm-chg-fin { opacity: 0 !important; animation: none; transition: opacity .4s; pointer-events: none; }
+.lm-chg-titre { font-weight: 900; text-transform: uppercase; letter-spacing: .12em; color: var(--cyan); font-size: 1.6rem; text-shadow: 0 0 16px rgba(53,224,255,.6); }
+.lm-chg-barre { width: min(320px, 70vw); height: 8px; border-radius: 6px; border: 1px solid var(--ligne); background: rgba(0,0,0,.35); overflow: hidden; }
+.lm-chg-barre span { display: block; width: 40%; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--cyan), var(--vert)); box-shadow: 0 0 12px var(--cyan); animation: lm-chg-va 1.1s ease-in-out infinite; }
+.lm-chg-texte { color: var(--texte2); font-size: 1rem; letter-spacing: .08em; }
+.lm-chg-vieux p { max-width: 34em; margin: 0; font-size: 1.1rem; line-height: 1.5; color: var(--texte2); }
+.lm-chg-vieux .lm-chg-titre { color: var(--orange); text-shadow: 0 0 16px rgba(255,138,61,.6); }
+@keyframes lm-chg-apparait { to { opacity: 1; } }
+@keyframes lm-chg-va { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }

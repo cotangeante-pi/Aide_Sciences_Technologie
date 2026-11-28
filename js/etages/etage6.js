@@ -51,7 +51,7 @@ window.LM = window.LM || {};
         appui: 'e-sens', boulon: 'Une chaîne. Les deux roues tournent dans le même sens, donc le mauvais sens.' },
       { id: 'i-petite', nom: 'Roue de sortie', titre: 'La roue de sortie : 8 dents', zone: { x: 485, y: 270, r: 32 }, notions: ['c10-roues-chaine'],
         resume: 'La roue de sortie n’a que 8 dents : elle est petite et file à toute vitesse.',
-        texte: 'La roue de sortie n’a que 8 dents : elle est petite, et elle fait presque trois tours pendant que la roue d’entrée en fait un. Voilà pourquoi le volant file à toute vitesse.',
+        texte: 'La roue de sortie n’a que 8 dents : elle est petite, et elle fait trois tours pendant que la roue d’entrée en fait un. Voilà pourquoi le volant file à toute vitesse.',
         appui: 'e-rapport', boulon: 'Huit dents contre vingt-quatre. Le calcul est vite fait.' },
       { id: 'i-scan', nom: 'Forces sur la chaîne', titre: 'Scanner : le brin de chaîne', scanner: true, zone: { x: 385, y: 314, r: 30 }, notions: ['c10-roues-chaine'],
         resume: 'La chaîne entraîne les deux roues dans le même sens.',
@@ -170,7 +170,7 @@ window.LM = window.LM || {};
       },
       {
         type: 'relier', titre: 'L’atelier : le bon mécanisme pour la porte', notions: ['c11-pignon-cremaillere', 'c11-vis-ecrou', 'c11-bielle-manivelle', 'c11-came'],
-        consigne: 'La porte doit glisser, et rester poussable à la main (réversible). Relie chaque exemple du cours à son mécanisme : celui de la barrière coulissante sera le bon.',
+        consigne: 'La porte doit glisser, et rester poussable à la main (réversible). Relie chaque exemple du cours à son mécanisme, puis repère celui qui convient à la porte.',
         reussite: 'Le système d’ouverture d’une barrière coulissante automatique, c’est le pignon et crémaillère : réversible, rotation en translation. La porte glissera.',
         paires: [
           { gauche: 'Le mécanisme de direction d’une automobile ou le système d’ouverture d’une barrière coulissante automatique.', droite: 'Pignon et crémaillère', pourquoi: 'La barrière coulissante automatique est l’exemple du cours pour le pignon et crémaillère.' },
@@ -224,7 +224,7 @@ window.LM = window.LM || {};
         resume: 'De la fumée monte de la poulie de sortie : ça frotte et ça chauffe.',
         texte: 'Une fumée légère monte de la poulie de sortie, avec une odeur de caoutchouc chaud. Quand une courroie patine sur une poulie, elle frotte et elle chauffe.',
         appui: 'e-glisse', boulon: 'De la fumée. Sur un robot, je dirais que c’est mauvais signe.' },
-      { id: 'i-meule', nom: 'Meule lourde', titre: 'Une meule d’une tonne', zone: { x: 800, y: 270, r: 82 }, notions: ['c10-roues-friction'],
+      { id: 'i-meule', nom: 'Meule lourde', titre: 'Une meule d’une tonne', zone: { x: 800, y: 270, r: 82 }, notions: ['c10-poulies-courroie'],
         resume: 'La meule est très lourde pour cette courroie.',
         texte: 'La meule pèse une tonne. Quand la charge est trop lourde, la courroie n’arrive plus à la suivre, et elle glisse.',
         appui: 'e-adherence' },
@@ -238,7 +238,7 @@ window.LM = window.LM || {};
       intro: 'Voilà le tableau. Trois explications sont vraies, les autres sont des fausses pistes. Un des indices est un faux ami.',
       explications: [
         { id: 'e-eloignees', texte: 'Les deux arbres sont loin l’un de l’autre, donc il a fallu les relier à distance.', notions: ['c10-poulies-courroie', 'c10-roues-chaine'] },
-        { id: 'e-adherence', texte: 'La meule est trop lourde pour ce que la courroie peut retenir.', notions: ['c10-poulies-courroie', 'c10-roues-friction'] },
+        { id: 'e-adherence', texte: 'La meule est trop lourde pour ce que la courroie peut retenir.', notions: ['c10-poulies-courroie'] },
         { id: 'e-glisse', texte: 'La courroie glisse sur la poulie de sortie, et la meule prend du retard.', notions: ['c10-poulies-courroie', 'c3-frottement'] },
         { id: 'e-engr', texte: 'Les engrenages sont mal emboîtés.', notions: ['c10-engrenages'], pourquoi: 'Il n’y a aucun engrenage sur ce montage : seulement deux poulies lisses et une courroie.' },
         { id: 'e-cardan', texte: 'Les axes ne sont pas alignés : le cardan est mal monté.', notions: ['c10-cardan'], pourquoi: 'Les deux arbres sont alignés et il n’y a pas de cardan. Un cardan sert à transmettre une rotation entre deux axes dont l’alignement change.' },
@@ -289,7 +289,7 @@ window.LM = window.LM || {};
         { id: 'panneau', dessin: 'panneau', x: 300, y: 60, w: 230, h: 56, texte: 'POMPE DE REFROIDISSEMENT\nPISTON : VA-ET-VIENT', taille: 14 },
         { id: 'moteur', dessin: 'moteur6', x: 40, y: 260, w: 100, h: 90, arbre: 20, sens: 1, nom: 'Moteur de la pompe', remarque: 'Le moteur tourne rond. C’est tout ce qu’on lui demande.' },
         { id: 'arbre', dessin: 'arbreSoude6', x: 160, y: 305, l1: 140, l2: 130, angle: 22, angleTexte: '22°', x0: 160, w: 270, h: 110, nom: 'Arbre rigide soudé',
-          forces: [{ x: 140, y: 0, dx: 0, dy: 60, nom: 'torsion sur la soudure', couleur: '#ff4d5e' }, { x: 140, y: 0, dx: 0, dy: -60, nom: 'contrainte opposée', couleur: '#ffd23d' }] },
+          forces: [{ x: 140, y: 0, dx: 0, dy: 60, nom: 'flexion sur la soudure', couleur: '#ff4d5e' }, { x: 140, y: 0, dx: 0, dy: -60, nom: 'contrainte opposée', couleur: '#ffd23d' }] },
         { id: 'pompe', dessin: 'pompe6', x: 470, y: 210, w: 220, h: 200, piston: 0.3, coince: true, etiquette: 'POMPE', nom: 'Pompe de refroidissement' },
         { id: 'cardan', dessin: 'meca', type: 'cardan', x: 720, y: 60, w: 210, h: 157, bord: '#3dff9a', nom: 'Cardan de rechange',
           remarque: 'Un cardan de rechange, rangé sur l’étagère du haut. On dirait qu’il attend quelqu’un.' },
@@ -318,9 +318,9 @@ window.LM = window.LM || {};
         resume: 'Rien ne fait aller et venir le piston : il reste coincé.',
         texte: 'Le piston est coincé dans son cylindre. Même quand le moteur tourne, rien ne le fait aller et venir : il manque un mécanisme qui transforme la rotation en va-et-vient.',
         appui: 'e-vaetvient' },
-      { id: 'i-scan', nom: 'Forces sur l’arbre', titre: 'Scanner : la soudure sous torsion', scanner: true, zone: { x: 400, y: 345, r: 30 }, notions: ['c10-cardan'],
-        resume: 'L’arbre est tordu par l’angle entre les deux axes.',
-        texte: 'Le scanner montre l’arbre soudé tordu par l’angle entre les deux axes : il fait fléchir la soudure à chaque tour. ',
+      { id: 'i-scan', nom: 'Forces sur l’arbre', titre: 'Scanner : la soudure forcée', scanner: true, zone: { x: 400, y: 345, r: 30 }, notions: ['c10-cardan'],
+        resume: 'L’arbre rigide est forcé par l’angle entre les deux axes.',
+        texte: 'Le scanner montre l’arbre soudé qui force à chaque tour : il fait fléchir la soudure à cause de l’angle entre les deux axes.',
         appui: 'e-axes', boulon: 'Les flèches ne mentent jamais.' }
     ],
     diagnostic: {
@@ -373,7 +373,7 @@ window.LM = window.LM || {};
       { x: 640, nom: 'Une barre', question: 'Lequel de ces mécanismes est réversible ?', choix: ['Le pignon et la crémaillère', 'La vis et l’écrou', 'La came et la tige-poussoir'], bonne: 0, notion: 'c11-pignon-cremaillere',
         explication: 'D’après le cours, la vis et l’écrou et la came sont non réversibles. Le pignon et crémaillère est réversible.', reussite: 'Bonne réponse ! La barre glisse.' },
       { x: 810, nom: 'Une spirale', question: 'Quel mécanisme est formé d’un filet en spirale infinie qui engrène une roue à dents ?', choix: ['La vis sans fin et roue dentée (crémaillère)', 'La vis et l’écrou', 'Le pignon et la crémaillère'], bonne: 0, notion: 'c11-vis-sans-fin',
-        explication: 'La vis et l’écrou n’ont pas de dents à engrener, et le cardan transmet une rotation. La spirale qui engrène une crémaillère, c’est la vis sans fin.', reussite: 'Bonne réponse ! Elle déplace la crémaillère, tout doucement.' }
+        explication: 'La vis et l’écrou n’ont pas de dents à engrener, et le pignon s’engrène sur une barre, pas sur une vis. La spirale qui engrène une crémaillère, c’est la vis sans fin.', reussite: 'Bonne réponse ! Elle déplace la crémaillère, tout doucement.' }
     ]
   });
 

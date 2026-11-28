@@ -363,7 +363,23 @@ window.LM = window.LM || {};
     /* bas : révision express */
     var bas = el('div', 'hb-bas'); racine.appendChild(bas);
     var bRev = LM.ui.bouton('Révision express', function () { LM.ecrans.aller('revision', { retour: 'hub' }); }, { style: 'vert', icone: 'continuer', titre: '10 minutes de questions sur les notions les moins sues' });
-    bas.appendChild(bRev);
+    var demo = LM.profil.demo();
+    var bBac = LM.ui.bouton('Bac à sable', function () {
+      if (!LM.profil.bacOuvert()) { LM.audio.jouer('erreur'); LM.ui.secousse(bBac); LM.robot.dire('Le bac à sable s\'ouvre quand l\'étage 3 est réparé. Un peu de patience, ingénieur.', { humeur: 'malin', duree: 5000, position: 'droite' }); return; }
+      allerOuBientot('bac-a-sable', 'Le bac à sable');
+    }, { icone: LM.profil.bacOuvert() ? 'engrenage' : 'cadenas', titre: LM.profil.bacOuvert() ? 'Poser et relier des mécanismes librement' : 'Se débloque quand l\'étage 3 est réparé' });
+    if (!LM.profil.bacOuvert()) bBac.classList.add('hb-bac-verr');
+    bas.appendChild(bRev); bas.appendChild(bBac);
+    function allerOuBientot(ecran, nom) {
+      if (LM.ecrans.existe(ecran)) { LM.ecrans.aller(ecran, { retour: 'hub' }); return; }
+      LM.ui.fenetre({ titre: nom, contenu: 'Cette partie du jeu arrive bientôt. Reviens vite !', boutons: [{ texte: 'D\'accord', style: 'principal' }] });
+    }
+    if (LM.profil.relanceOuverte()) {
+      var bRel = LM.ui.bouton('RELANCER LA MACHINE', function () { allerOuBientot('relance', 'La relance'); }, { style: 'principal', grand: true, icone: 'continuer', titre: demo ? 'Mode démo : la relance est ouverte sans avoir tout réparé' : 'Les six étages sont réparés : lance la grande relance !' });
+      bRel.classList.add('hb-relance');
+      bas.insertBefore(bRel, bas.firstChild);
+    }
+    if (demo) { var bd = el('span', 'hb-demo', 'MODE DÉMO'); LM.ui.infobulle(bd, 'Tout est ouvert pour la présentation. Ta vraie progression n\'est pas modifiée (Options pour l\'éteindre).'); hud.insertBefore(bd, titre.nextSibling); }
 
     /* sommaire des étages (à gauche) */
     var liste = el('nav', 'hb-liste'); liste.setAttribute('aria-label', 'Les six étages'); racine.appendChild(liste);
@@ -459,6 +475,12 @@ window.LM = window.LM || {};
     '.hb-pastille{height:40px;padding:0 .85rem;font-size:1rem;color:var(--texte);cursor:default}.hb-pastille svg{width:1.25em;height:1.25em}button.hb-pastille{cursor:pointer}button.hb-pastille:hover{border-color:var(--cyan)}' +
     '.hb-or{color:var(--jaune);border-color:rgba(255,210,61,.55)}.hb-succes{color:var(--orange)}.hb-sansindice{flex:none;padding:.15rem .6rem;border-radius:14px;border:1px solid var(--vert);color:var(--vert);font-size:.72rem;font-weight:800;letter-spacing:.08em;font-family:var(--mono)}' +
     '.hb-droite .lm-btn{min-height:40px}' +
+    '.hb-bac-verr{opacity:.6}' +
+    '.hb-demo{flex:none;padding:.15rem .6rem;border-radius:14px;border:1px solid var(--jaune);color:var(--jaune);font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.06em;white-space:nowrap}' +
+    '.hb-relance{font-size:1.1rem;letter-spacing:.12em;padding:.8rem 2rem;animation:hb-relance 1.6s ease-in-out infinite,lm-surgit .6s both}' +
+    '@keyframes hb-relance{0%,100%{box-shadow:0 0 12px rgba(61,255,154,.5),0 0 0 0 rgba(255,138,61,.5)}50%{box-shadow:0 0 34px rgba(255,138,61,.95),0 0 0 10px rgba(255,138,61,0)}}' +
+    '.hb-bas{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 340px)}' +
+    '@media(max-width:1280px){.hb-bas{flex-wrap:nowrap;gap:.45rem;max-width:none}.hb-bas .lm-btn{padding-left:.7rem;padding-right:.7rem;font-size:.85rem;letter-spacing:.03em}.hb-relance{font-size:.9rem}}' +
     '.hb-zoom{position:absolute;z-index:4;right:.9rem;top:80px;display:flex;flex-direction:column;gap:.5rem}' +
     '.hb-bas{position:absolute;z-index:4;left:50%;bottom:.9rem;transform:translateX(calc(-50% + 140px));display:flex;gap:.8rem}' +
     '.hb-liste{position:absolute;z-index:4;left:.9rem;top:80px;bottom:.9rem;width:calc(268px * var(--ajuste,1));display:flex;flex-direction:column;gap:.5rem;padding:.8rem;border:1px solid var(--ligne);border-radius:12px;background:rgba(6,12,24,.82);backdrop-filter:blur(3px);overflow:auto;animation:lm-surgit .6s ease-out both}' +

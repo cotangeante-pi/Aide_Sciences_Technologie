@@ -369,7 +369,10 @@ window.LM = window.LM || {};
       var barre = u.el('div', 'en-barre', null, col);
       var bScan = u.el('button', 'en-btn', 'Scanner', barre); bScan.title = 'Le scanner montre les forces sur une pièce';
       var bHint = u.el('button', 'en-btn', 'Un indice ?', barre);
-      if (ctx.sansIndice) bHint.style.display = 'none';
+      if (ctx.sansIndice) {   // mode sans indice : le bouton reste visible mais éteint (pièces ×2)
+        bHint.disabled = true; bHint.title = 'Mode sans indice : pas d’aide, pièces d’or ×2';
+        var x2 = u.el('span', 'en-x2', '×2', barre); x2.title = 'Mode sans indice : pièces d’or ×2';
+      }
       if (panne.sansScanner) bScan.style.display = 'none';
       var compte = u.el('div', 'en-compte', '', barre);
       var zone = u.el('div', 'en-scene-zone', null, col);
@@ -433,6 +436,7 @@ window.LM = window.LM || {};
         else ctx.boulon.dire('Scanner éteint.');
       });
       bHint.addEventListener('click', function () {
+        if (ctx.sansIndice) return;
         hints = true; hintT = 4; if (ctx.surIndice) ctx.surIndice();
         u.son('dzing'); ctx.boulon.dire('Regarde les cercles jaunes. Certains indices ne se montrent qu’au scanner.', { humeur: 'pense' });
       });
@@ -451,14 +455,14 @@ window.LM = window.LM || {};
         u.el('h2', '', ind.titre || ind.nom || 'Indice', tx);
         var corps = u.el('p', ind.type === 'carnet' ? 'en-page' : '', ind.texte || '', tx);
         if (ind.boulonZoom) u.el('p', '', '', tx).innerHTML = '';
-        u.chips(tx, ind.notions);
+        // (pas de puces de notions ici : règle §9, elles arrivent dans le tableau après la validation)
         var btns = u.el('div', 'en-btns', null, tx);
         var deja = !!trouves[ind.id];
         var bOk = u.el('button', 'en-btn principal', deja ? 'Fermer' : 'Ajouter au dossier', btns);
         var cz = E.centre(ind.zone), niv = (ind.zoom && ind.zoom.niveau) || 3.2, t0 = performance.now(), raf = 0, ferme = false;
         function boucle(now) {
           if (ferme) return;
-          var d = u.reduit() ? 1 : Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - d, 3), tt = now / 1000;
+          var d = u.reduit() ? 1 : Math.max(0, Math.min(1, (now - t0) / 900)), e = 1 - Math.pow(1 - d, 3), tt = now / 1000;
           var s = 1 + (niv - 1) * e, k = ZW / L;
           zc.setTransform(1, 0, 0, 1, 0, 0); zc.clearRect(0, 0, ZW, ZH);
           zc.save(); zc.translate(ZW / 2, ZH / 2); zc.scale(k * s, k * s);
@@ -495,7 +499,6 @@ window.LM = window.LM || {};
         var carte = u.el('div', 'en-icarte' + (ind.leurre ? '' : ''), null, liste);
         u.el('b', '', ind.titre || ind.nom, carte);
         u.el('span', '', ind.resume || ind.texte, carte);
-        u.chips(carte, ind.notions);
         carte.addEventListener('click', function () { ouvrirZoom(ind); });
         liste.scrollTop = liste.scrollHeight;
         majCompte();

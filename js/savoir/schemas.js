@@ -39,16 +39,17 @@ window.LM = window.LM || {};
   D.courroie = function () { return cercle(55, 55, 24, C, "rgba(53,224,255,.1)") + cercle(148, 55, 14, O, "rgba(255,138,61,.1)") + ligne(55, 31, 148, 41, B, 2.5) + ligne(55, 79, 148, 69, B, 2.5) + cercle(55, 55, 3, C) + cercle(148, 55, 3, O) + etiq("poulies + courroie"); };
   D.cardan = function () { return rect(14, 50, 52, 12, C, "rgba(53,224,255,.12)") + rect(134, 22, 52, 12, O, "rgba(255,138,61,.12)") + chemin("M66 56L100 56L100 28L134 28", B, 2.5) + cercle(100, 42, 9, V) + ligne(92, 42, 108, 42, V, 2) + ligne(100, 34, 100, 50, V, 2) + texte(100, 108, "arbre coudé : cardan", O, 12); };
   D.levier = function (genre) {
+    /* cours : inter-appui = appui au milieu, 2 flèches vers le bas ; inter-résistant = charge au milieu (bas), motrice vers le haut, appui au bout ;
+       inter-moteur = motrice au milieu (haut), appui à un bout, charge à l'autre (bas). La charge pèse toujours vers le bas. */
+    var y0 = 60, px, fx, rx, motriceHaut;
+    if (genre === "resistant") { px = 170; fx = 40; rx = 100; motriceHaut = true; }
+    else if (genre === "moteur") { px = 30; fx = 100; rx = 170; motriceHaut = true; }
+    else { px = 100; fx = 40; rx = 165; motriceHaut = false; }
     var base = ligne(20, 70, 180, 70, B, 1);
-    var px = genre === "appui" ? 100 : genre === "resistant" ? 70 : 150, fx = genre === "appui" ? 30 : genre === "resistant" ? 40 : 40, rx = genre === "appui" ? 170 : genre === "resistant" ? 110 : 40;
-    if (genre === "resistant") { fx = 170; rx = 100; px = 30; }
-    if (genre === "moteur") { px = 30; rx = 100; fx = 150; }
-    if (genre === "appui") { px = 100; fx = 40; rx = 165; }
-    var y0 = 60;
-    var poutre = ligne(20, y0, 180, y0, C, 6) + '<polygon points="' + (px - 10) + ',82 ' + (px + 10) + ',82 ' + px + ',' + (y0 + 3) + '" fill="rgba(255,210,61,.35)" stroke="' + "#ffd23d" + '" stroke-width="2"/>';
-    var f = fleche(fx, y0 - 32, fx, y0 - 6, O) + texte(fx, y0 - 38, "motrice", O, 9);
-    var r = fleche(rx, y0 + 32, rx, y0 + 6, V) + texte(rx, y0 + 46, "résistante", V, 9);
-    return base + poutre + f + r + texte(px, 100, "appui", "#ffd23d", 10) + (genre ? "" : "");
+    var poutre = ligne(20, y0, 180, y0, C, 6) + '<polygon points="' + (px - 10) + ',82 ' + (px + 10) + ',82 ' + px + ',' + (y0 + 3) + '" fill="rgba(255,210,61,.35)" stroke="#ffd23d" stroke-width="2"/>';
+    var f = motriceHaut ? fleche(fx, y0 + 32, fx, y0 + 6, O) + texte(fx, y0 + 46, "motrice", O, 9) : fleche(fx, y0 - 32, fx, y0 - 6, O) + texte(fx, y0 - 38, "motrice", O, 9);
+    var r = fleche(rx, y0 - 32, rx, y0 - 6, V) + texte(rx, y0 - 38, "résistante", V, 9);
+    return base + poutre + f + r + texte(px, 100, "appui", "#ffd23d", 10);
   };
   D.levierBase = function () { return D.levier("appui"); };
   D.plan = function () { return '<polygon points="20,92 180,92 180,32" fill="rgba(53,224,255,.12)" stroke="' + C + '" stroke-width="2.5" stroke-linejoin="round"/>' + '<g transform="rotate(-20 100 66)">' + rect(78, 52, 26, 22, O, "rgba(255,138,61,.25)") + '</g>' + fleche(112, 70, 150, 54, V) + etiq("pente = moins d'effort"); };

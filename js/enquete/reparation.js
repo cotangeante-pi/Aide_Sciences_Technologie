@@ -18,7 +18,7 @@ window.LM = window.LM || {};
     var ordre = etape.melanger === false ? opts : u.melanger(opts);
     ordre.forEach(function (o) {
       var k = u.el('div', 'en-opt', null, grille); cartes[o.id] = k;
-      if (o.couleur) { var p = u.el('div', 'en-pastille', null, k); p.style.background = o.couleur; }
+      if (o.couleur && String(o.couleur).indexOf('url(') >= 0) { var p = u.el('div', 'en-pastille', null, k); p.style.background = o.couleur; }   // seulement une vraie vignette (icône du matériau) ; une simple couleur pourrait donner la réponse
       u.el('b', '', o.titre, k);
       if (o.detail) u.el('div', 'en-det', o.detail, k);
       if (o.stats) for (var s in o.stats) {
@@ -60,7 +60,9 @@ window.LM = window.LM || {};
   /* ---------- ORDRE (gamme) et CHAINE (énergie) : même moteur ---------- */
   function moteurOrdre(zone, etape, ctx, api, horizontal) {
     var els = etape.elements, N = els.length, erreurs = 0, fini = false;
-    var slots = new Array(N), verrou = {};
+    var slots = [], verrou = {};
+    for (var q0 = 0; q0 < N; q0++) slots.push(undefined);
+    function plein() { for (var q = 0; q < N; q++) if (!slots[q]) return false; return true; }   // (Array.every saute les cases vides : piège)
     var pool = els.map(function (e) { return e.id; });
     pool = (function () { var m, k = 0; do { m = u.melanger(pool); k++; } while (m.every(function (id, i) { return id === els[i].id; }) && k < 20); return m; })();
     function elem(id) { for (var i = 0; i < N; i++) if (els[i].id === id) return els[i]; }
@@ -76,10 +78,10 @@ window.LM = window.LM || {};
       u.el('div', 'en-fleche', '➜', ch);
       u.el('div', 'en-bout fin', etape.arrivee || 'ARRIVÉE', ch);
       zonePool = u.el('div', 'en-pile', null, racine); zonePool.style.cssText = 'margin-top:24px;flex-direction:row;flex-wrap:wrap;justify-content:center';
-      u.el('h4', '', 'Maillons disponibles', zonePool).style.width = '100%';
+      u.el('h4', '', etape.titrePile || 'Maillons disponibles', zonePool).style.width = '100%';
     } else {
-      zonePool = u.el('div', 'en-pile', null, racine); u.el('h4', '', 'Étapes à remettre en ordre', zonePool);
-      zoneSlots = u.el('div', 'en-slots', null, racine); u.el('h4', '', 'Gamme de fabrication', zoneSlots);
+      zonePool = u.el('div', 'en-pile', null, racine); u.el('h4', '', etape.titrePile || 'Étapes à remettre en ordre', zonePool);
+      zoneSlots = u.el('div', 'en-slots', null, racine); u.el('h4', '', etape.titreOrdre || 'Gamme de fabrication', zoneSlots);
       for (var j = 0; j < N; j++) {
         var s = u.el('div', 'en-slot', null, zoneSlots); u.el('div', 'n', String(j + 1), s);
         var zz = u.el('div', 'z', null, s); zz.dataset.i = j; zs.push(zz);
@@ -112,12 +114,12 @@ window.LM = window.LM || {};
       Array.prototype.slice.call(zonePool.querySelectorAll('.en-tuile')).forEach(function (t) { t.remove(); });
       pool.forEach(function (id) { zonePool.appendChild(tuile(id)); });
       zs.forEach(function (z, i) { z.innerHTML = ''; if (slots[i]) z.appendChild(tuile(slots[i], verrou[slots[i]])); });
-      api.etat(slots.every(function (x) { return !!x; }));
+      api.etat(plein());
     }
     rendre();
     api.valider = function () {
       if (fini) return;
-      if (!slots.every(function (x) { return !!x; })) { ctx.boulon.dire('Il reste des cases vides : place toutes les cartes avant de valider.', { humeur: 'pense' }); return; }
+      if (!plein()) { ctx.boulon.dire('Il reste des cases vides : place toutes les cartes avant de valider.', { humeur: 'pense' }); return; }
       var faux = [];
       for (var i = 0; i < N; i++) {
         var t = zs[i].querySelector('.en-tuile');

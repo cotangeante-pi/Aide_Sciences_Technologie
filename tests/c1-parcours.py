@@ -104,6 +104,7 @@ with sync_playwright() as pw:
             page.locator("button.en-btn", has_text="Direction l").click()
 
         # ---------- 1re panne (comme tests/c4-etage1.py)
+        page.evaluate("LM.etat.ecrire('enquete.tutoFait', true)")   # le tutoriel guidé est testé par c4-etage1.py et c4-finition.py
         page.wait_for_selector(".en-intro"); page.wait_for_timeout(500); page.screenshot(path=CAP + "06-panne-intro.png")
         fouille(1, [(656, 406, "tournevis", False), (776, 406, "minerai", False), (812, 406, "coton", False), (860, 406, "alu", False), (130, 195, "planchette", False), (565, 408, "gamelle", False)])
         tableau(1, ("i-minerai", "e-f1"), [("i-minerai", "e-mp"), ("i-coton", "e-mp"), ("i-tournevis", "e-materiel"), ("i-alu", "e-mat"), ("i-planchette", "e-mp")])

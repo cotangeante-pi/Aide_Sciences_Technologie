@@ -160,12 +160,12 @@ window.LM = window.LM || {};
         { id: 'e-mp', texte: 'La rampe a manqué de matière première.', notions: ['c2-matiere-premiere'], pourquoi: 'La matière première est une substance naturelle pas encore transformée. Cela n’explique ni la pente, ni la rouille, ni le prix.' },
         { id: 'e-tek', texte: 'La rampe a été soudée avec une mauvaise technique.', notions: ['c1-techniques'], pourquoi: 'Les techniques sont des méthodes pour fabriquer. Mais personne n’avait écrit CE QU’IL FALLAIT fabriquer : le problème vient d’avant la fabrication.' }
       ],
-      conclusion: 'Pas de cahier des charges : donc pas de limite de pente, pas de résistance à la pluie, pas de prix. On va le rédiger, puis relier chaque ligne au problème évité.'
+      conclusion: 'Rien n’avait été écrit avant de construire : pas de limite de pente, pas de résistance à la pluie, pas de prix. On va rédiger cette liste, puis relier chaque ligne au problème évité.'
     },
     reparations: [
       {
-        type: 'choisir', titre: 'L’atelier : rédige le cahier des charges', nombre: 3, notions: ['c2-cahier-des-charges'],
-        consigne: 'Voici six lignes. Choisis les TROIS qui ont leur place dans un cahier des charges.',
+        type: 'choisir', titre: 'L’atelier : rédige la liste avant de construire', nombre: 3, notions: ['c2-cahier-des-charges'],
+        consigne: 'Voici six lignes. Choisis les TROIS à écrire AVANT de construire la rampe.',
         reussite: 'Un besoin, des exigences techniques, une exigence financière : voilà un vrai cahier des charges.',
         options: [
           { id: 'c-besoin', titre: 'Pouvoir charger un camion sans porter les caisses', bon: true, },
@@ -178,7 +178,7 @@ window.LM = window.LM || {};
       },
       {
         type: 'relier', titre: 'L’atelier : à quoi sert chaque ligne ?', notions: ['c2-cahier-des-charges'],
-        consigne: 'Relie chaque ligne du cahier des charges au problème qu’elle aurait évité.',
+        consigne: 'Relie chaque ligne écrite avant la construction au problème qu’elle aurait évité.',
         reussite: 'Chaque ligne écrite avant la construction évite un problème après. C’est tout l’intérêt du cahier des charges.',
         paires: [
           { gauche: 'Pente maximale de 20°', droite: 'Des caisses qui dévalent comme sur un toboggan', pourquoi: 'Une pente maximale est une exigence technique : sans elle, la rampe est trop raide.' },
@@ -342,7 +342,7 @@ window.LM = window.LM || {};
         { id: 'technologie', texte: 'technologie' }, { id: 'technique', texte: 'technique' }, { id: 'outils', texte: 'outils' }, { id: 'procedes', texte: 'procédés' },
         { id: 'techniques', texte: 'techniques' }, { id: 'pratiques', texte: 'pratiques' }, { id: 'fabriquer', texte: 'fabriquer' },
         { id: 'materiaux', texte: 'matériaux' }, { id: 'theoriques', texte: 'théoriques' }, { id: 'vendre', texte: 'vendre' },
-        { id: 'methodes', texte: 'méthodes' }, { id: 'reparer', texte: 'réparer' }, { id: 'matieres', texte: 'matières' }, { id: 'inventer', texte: 'inventer' }, { id: 'sciences', texte: 'sciences' }
+        { id: 'methodes', texte: 'méthodes' }, { id: 'matieres', texte: 'matières' }, { id: 'inventer', texte: 'inventer' }, { id: 'sciences', texte: 'sciences' }
       ],
       pourquoi: {
         a: 'Le premier mot est le nom de l’étude elle-même, pas d’une seule méthode.',

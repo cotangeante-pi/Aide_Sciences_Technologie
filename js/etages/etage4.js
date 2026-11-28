@@ -175,7 +175,7 @@ window.LM = window.LM || {};
         reussite: 'Commande, intrants, procédé, extrant : le robot perceur est reparti.',
         elements: [
           { id: 'm1', texte: 'Commande', indice: 'Rien ne démarre sans la commande : elle vient en premier.' },
-          { id: 'm2', texte: 'Intrants', indice: 'Les intrants entrent dans le système juste après l’ordre de départ.' },
+          { id: 'm2', texte: 'Intrants', indice: 'Les intrants sont ce qui entre dans le système pour le faire fonctionner : ils passent par la commande avant le procédé.' },
           { id: 'm3', texte: 'Procédé', indice: 'Le procédé est l’action réalisée par le système, une fois qu’il a ses intrants.' },
           { id: 'm4', texte: 'Extrant', indice: 'L’extrant est ce qui sort du système à la fin.' }
         ]
@@ -192,7 +192,7 @@ window.LM = window.LM || {};
      ============================================================ */
   var tablier = {
     id: 'tablier-rate', titre: 'Le tablier de pont raté',
-    intro: 'La chaîne devait fabriquer le tablier du petit pont de la maquette : une planche de bois de 50 cm sur 20 cm, propre et sans éclats. Ce qui est sorti ressemble à une marche d’escalier mangée par des castors. Quelqu’un a fait les choses sans suivre le document.',
+    intro: 'La chaîne devait fabriquer le tablier du petit pont de la maquette : un rectangle de 50 cm sur 20 cm découpé dans une planche de bois de 50 cm sur 50 cm, propre et sans éclats. Ce qui est sorti ressemble à une marche d’escalier mangée par des castors. Quelqu’un a fait les choses sans suivre le document.',
     boulonIntro: 'Une planche de travers, des éclats partout. Le tablier de pont, c’est la planche qu’on regrette de traverser.',
     remarqueDebut: 'Regarde la planche, l’établi, les outils et le tableau accroché au mur. Que s’est-il passé entre la planche brute et ce tablier ?',
     minimum: 5,
@@ -205,7 +205,7 @@ window.LM = window.LM || {};
         { id: 'etabli', dessin: 'etabli', x: 60, y: 396, w: 560, h: 44 },
         { id: 'planche', dessin: 'planche4', x: 250, y: 312, w: 170, h: 80, etat: 'ratee', nom: 'Le tablier raté' },
         { id: 'mug', dessin: 'mug', x: 500, y: 358, w: 50, h: 38 },
-        { id: 'panneau', dessin: 'panneau', x: 650, y: 330, w: 260, h: 60, texte: 'PIÈCE : TABLIER PONT\nPLANCHE DE BOIS 50cm x 20cm', taille: 14 }
+        { id: 'panneau', dessin: 'panneau', x: 650, y: 330, w: 260, h: 60, texte: 'PIÈCE : TABLIER PONT\nPLANCHE DE BOIS 50cm x 50cm', taille: 14 }
       ]
     },
     indices: [
@@ -369,7 +369,7 @@ window.LM = window.LM || {};
         mots: [
           { id: 'ensemble', texte: 'ensemble' }, { id: 'composantes', texte: 'composantes' }, { id: 'secondaire', texte: 'secondaire' }, { id: 'systeme', texte: 'système' },
           { id: 'piece', texte: 'pièce' }, { id: 'principale', texte: 'principale' }, { id: 'objet', texte: 'objet' }, { id: 'outil', texte: 'outil' },
-          { id: 'machines', texte: 'machines' }, { id: 'globale', texte: 'globale' }, { id: 'appareil', texte: 'appareil' }, { id: 'groupe', texte: 'groupe' }
+          { id: 'machines', texte: 'machines' }, { id: 'globale', texte: 'globale' }, { id: 'appareil', texte: 'appareil' }
         ],
         pourquoi: {
           a: 'Le sous-système n’est pas une pièce seule : c’est un regroupement.',

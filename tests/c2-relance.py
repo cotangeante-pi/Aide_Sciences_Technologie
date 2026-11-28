@@ -12,6 +12,8 @@ def verifier(cond, msg):
     print(("OK   " if cond else "ECHEC ") + msg)
     if not cond: echecs.append(msg)
 
+FPS = "new Promise(r => { let n = 0, t0 = performance.now(); function f() { n++; if (performance.now() - t0 > 1500) r(n / 1.5); else requestAnimationFrame(f); } requestAnimationFrame(f); })"
+
 def cap(page, nom): page.screenshot(path=CAP + "/c2r-" + nom + ".png")
 
 def preparer(page):
@@ -73,7 +75,7 @@ with sync_playwright() as p:
                         continue
                     if vues == nb and not timeout_fait:
                         timeout_fait = True      # on laisse le temps s'écouler (20 s)
-                        page.wait_for_timeout(21500)
+                        page.wait_for_selector(".pq-expl", timeout=45000)
                         cap(page, "7-panne-temps-ecoule")
                         verifier(page.locator(".pq-expl").count() == 1, "temps écoulé : explication affichée")
                         page.click(".rl-pn-pied button"); page.wait_for_timeout(400)
@@ -93,6 +95,8 @@ with sync_playwright() as p:
         # attendre le feu d'artifice
         page.wait_for_function("LM.relance.etat && LM.relance.etat().phase === 'final'", timeout=60000)
         page.wait_for_timeout(2500); cap(page, "8-feu-artifice")
+        fps = page.evaluate(FPS); print("images/s pendant le feu d'artifice (navigateur sans carte graphique) :", round(fps))
+        verifier(fps > 12, "fluidité du feu d'artifice")
         page.click(".rl-passer")
         page.wait_for_selector(".rl-score", timeout=5000)
         page.wait_for_timeout(2200); cap(page, "9-score")
@@ -100,8 +104,11 @@ with sync_playwright() as p:
         verifier(sc and sc["etoiles"] in (1, 2, 3) and sc["or"] > 0, "score : %s" % sc)
         verifier(page.evaluate("LM.etat.lire('relance.fini')") is True, "relance.fini sauvegardé")
         page.click("text=La fin de l'histoire"); page.wait_for_timeout(1500)
+        verifier(page.locator(".rl-histoire").count() == 1, "l'histoire démarre")
+        fps = page.evaluate(FPS); print("images/s pendant l'histoire :", round(fps)); verifier(fps > 12, "fluidité de l'histoire")
+        print("erreurs jusqu'ici :", erreurs); cap(page, "10-histoire-debut")
         for k in range(8):
-            page.wait_for_selector(".rl-suite button", timeout=15000)
+            page.wait_for_selector(".rl-suite button", timeout=30000)
             if k in (0, 3, 5): cap(page, "10-histoire-%d" % k)
             if k == 3: verifier(page.locator(".rl-diplome").count() == 1, "diplôme d'Ingénieur en chef affiché")
             page.click(".rl-suite button"); page.wait_for_timeout(500)

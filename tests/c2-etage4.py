@@ -192,9 +192,9 @@ def main():
             page.evaluate("LM.etat.ecrire('options.animationsReduites', false)")   # pour voir la bille rouler et la série sortir
             page.get_by_role("button", name="C’est parti").click()
             bonnes = ["Brasser du café chaud", "Un intrant", "L’interrupteur", "Un sous-système", "Mesurage et traçage, usinage et formage, finition"]
-            mauvaises = ["Le bouton-poussoir marche-arrêt", None, "La lumière", "Une composante", None]
+            mauvaises = ["Le bouton-poussoir marche-arrêt", None, "L’ampoule", "Une composante", None]
             for i in range(5):
-                page.wait_for_selector(".en-q", timeout=20000); page.wait_for_timeout(400); page.screenshot(path=CAP + "5%d-final-station.png" % (i + 1))
+                page.wait_for_function("(n) => { const q = document.querySelector('.en-q small'); const b = document.querySelector('.en-q-choix .en-btn'); return q && q.textContent.indexOf('STATION ' + n + ' SUR') === 0 && b && !b.disabled; }", arg=i + 1, timeout=20000); page.wait_for_timeout(400); page.screenshot(path=CAP + "5%d-final-station.png" % (i + 1))
                 if mauvaises[i]:
                     page.locator(".en-q-choix .en-btn", has_text=mauvaises[i]).first.click(); page.wait_for_timeout(450)
                     if i == 0: page.screenshot(path=CAP + "5%d-final-faux.png" % (i + 1))

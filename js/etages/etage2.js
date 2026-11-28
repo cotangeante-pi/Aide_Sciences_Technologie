@@ -56,12 +56,12 @@ window.LM = window.LM || {};
         appui: ['e-materiau', 'e-allongement'], boulon: 'L’ingénieure avait tout prévu, sauf qu’on se tromperait de câble.' },
       { id: 'i-caisse', nom: 'Caisse', titre: 'Une caisse de 200 kg', zone: { x: 556, y: 348, w: 128, h: 84 }, notions: ['c3-tension'],
         resume: 'La caisse de 200 kg pendait au câble : son poids tirait vers le bas.',
-        texte: 'La caisse pesait 200 kg, accrochée au bout du câble. Son poids tirait le câble vers le bas, alors que la poulie le retenait vers le haut. Une force qui tire sur un corps pour l’étirer : voilà la tension.',
+        texte: 'La caisse pesait 200 kg, accrochée au bout du câble. Son poids tirait le câble vers le bas, alors que la poulie le retenait vers le haut.',
         appui: 'e-tension', boulon: 'Deux cents kilos qui tirent vers le bas. Le câble n’a pas eu le dernier mot.' },
       { id: 'i-metre', nom: 'Mètre-ruban', titre: 'Le câble a gagné 1,4 m', zone: { x: 786, y: 150, w: 170, h: 130 }, notions: ['c3-allongement'],
         resume: 'Le câble mesurait 2,0 m ; juste avant de céder, il en mesurait 3,4.',
-        texte: 'Un mètre-ruban mesure le câble : 2,0 m au repos, 3,4 m juste avant de céder. Il s’est allongé de 1,4 m ! Son allongement est la conséquence de la tension : plus on tire, plus il s’étire.',
-        appui: 'e-allongement', boulon: 'Quarante pour cent de plus ? Ce câble faisait de la gymnastique.' },
+        texte: 'Un mètre-ruban mesure le câble : 2,0 m au repos, 3,4 m juste avant de céder. Il s’est allongé de 1,4 m ! Plus on tirait, plus il s’étirait.',
+        appui: 'e-allongement', boulon: 'Soixante-dix pour cent de plus ? Ce câble faisait de la gymnastique.' },
       { id: 'i-etiquette', nom: 'Étiquette du câble', titre: 'L’étiquette : câble élastique', zone: { x: 600, y: 178, w: 100, h: 44 }, notions: ['c3-allongement'],
         resume: 'L’étiquette dit : câble élastique en caoutchouc.',
         texte: 'Une étiquette est attachée au câble : « CÂBLE ÉLASTIQUE, caoutchouc, Ø 8 mm ». C’est le genre de câble qu’on utilise pour un saut à l’élastique, pas pour soutenir une caisse sans bouger.',
@@ -69,10 +69,10 @@ window.LM = window.LM || {};
       { id: 'i-bout', nom: 'Bout du câble', titre: 'Un bout effiloché', zone: { x: 596, y: 252, r: 30 }, notions: ['c3-rupture'],
         resume: 'Le câble s’est brisé net, le bout est tout effiloché.',
         texte: 'Le bout du câble est effiloché : il s’est étiré au maximum, puis il s’est brisé. Le matériau a cédé parce que la force exercée était trop grande pour lui.',
-        appui: ['e-materiau', 'e-allongement'], boulon: 'Un câble qui casse, c’est une rupture. Rien de plus, rien de moins.' },
+        appui: ['e-materiau', 'e-allongement'], boulon: 'Un câble qui casse net. Pas besoin d’en dire plus.' },
       { id: 'i-scan', nom: 'Forces sur le câble', titre: 'Scanner : le câble tiré aux deux bouts', scanner: true, zone: { x: 594, y: 150, r: 22 }, notions: ['c3-tension'],
         resume: 'Le scanner montre deux flèches qui s’éloignent : on tire le câble des deux côtés.',
-        texte: 'Le scanner montre deux flèches qui tirent le câble dans des sens opposés : la poulie vers le haut, la charge vers le bas. Le câble est tiré de part et d’autre pour être étiré : c’est une tension.',
+        texte: 'Le scanner montre deux flèches qui tirent le câble dans des sens opposés : la poulie vers le haut, la charge vers le bas. Le câble est tiré de part et d’autre.',
         appui: 'e-tension', boulon: 'Les flèches ne mentent jamais.' }
     ],
     diagnostic: {
@@ -94,8 +94,8 @@ window.LM = window.LM || {};
       reussite: 'Un câble d’acier résiste bien à la tension (traction) : sous 200 kg, il ne s’allonge presque pas. Le palan peut repartir.',
       options: [
         { id: 'acier', titre: 'Câble en acier', couleur: iconeMat('acier'), bon: true },
-        { id: 'alu', titre: 'Câble en aluminium', couleur: iconeMat('alu'), pourquoi: 'L’aluminium tiendrait un moment, mais sous 200 kg il dépasserait ce qu’il peut supporter : le câble s’allongerait pour toujours (déformation permanente) avant de céder.' },
-        { id: 'plastique', titre: 'Corde en plastique', couleur: iconeMat('plastique'), pourquoi: 'Une corde en plastique casserait bien avant 200 kg : la force serait trop grande pour le matériau (rupture).' },
+        { id: 'alu', titre: 'Câble en aluminium', couleur: iconeMat('alu'), pourquoi: 'L’aluminium tiendrait un moment, mais pour un câble aussi fin (Ø 8 mm), sous 200 kg il dépasserait ce qu’il peut supporter : le câble s’allongerait pour toujours (déformation permanente) avant de céder.' },
+        { id: 'plastique', titre: 'Corde en plastique', couleur: iconeMat('plastique'), pourquoi: 'Une corde en plastique de cette taille s’étirerait puis casserait avant 200 kg : la force serait trop grande pour le matériau (rupture).' },
         { id: 'caoutchouc', titre: 'Câble en caoutchouc', couleur: iconeMat('caoutchouc'), pourquoi: 'C’est justement le câble qui s’est allongé de 1,4 m avant de se briser. Il est fait pour s’étirer, pas pour soutenir une charge.' }
       ]
     },
@@ -140,15 +140,15 @@ window.LM = window.LM || {};
         appui: ['e-materiau2', 'e-ecrasement'], boulon: 'Un carnet bien précis. Dommage que personne ne le lise.' },
       { id: 'i-plateau', nom: 'Plateau', titre: 'Le plateau appuie de tout son poids', zone: { x: 270, y: 176, w: 400, h: 44 }, notions: ['c3-compression'],
         resume: 'Le plateau, chargé de 180 kg, appuie sur le dessus des piliers.',
-        texte: 'Le plateau, chargé de 180 kg, appuie vers le bas sur le dessus des trois piliers. Une force qui pousse sur un corps pour l’écraser : voilà la compression.',
+        texte: 'Le plateau, chargé de 180 kg, appuie vers le bas sur le dessus des trois piliers.',
         appui: 'e-compression', boulon: 'Un plateau qui pousse sur des piliers : le grand classique de la compression.' },
       { id: 'i-pilier', nom: 'Pilier du milieu', titre: 'Un pilier raccourci et bombé', zone: { x: 432, y: 226, w: 66, h: 170 }, notions: ['c3-ecrasement'],
         resume: 'Le pilier est plus court qu’avant, bombé, avec une fissure.',
-        texte: 'Le pilier du milieu est plus court qu’il ne devrait l’être, bombé comme un petit tonneau, et une fissure part de sa partie haute. Il a perdu de la hauteur sous l’effet de la compression : c’est un écrasement.',
+        texte: 'Le pilier du milieu est plus court qu’il ne devrait l’être, bombé comme un petit tonneau, et une fissure part de sa partie haute. Il a perdu de la hauteur.',
         appui: ['e-ecrasement', 'e-materiau2'], boulon: 'Il fait la taille d’un tonneau. Dommage, c’était un pilier.' },
       { id: 'i-metre', nom: 'Mètre-ruban', titre: 'Les piliers ont perdu 22 cm', zone: { x: 726, y: 130, w: 162, h: 100 }, notions: ['c3-ecrasement'],
         resume: 'Les piliers mesuraient 80 cm ; ils n’en mesurent plus que 58.',
-        texte: 'Un mètre-ruban donne la hauteur des piliers : 80 cm avant, 58 cm maintenant. Une dimension a diminué sous l’effet de la compression : c’est exactement un écrasement.',
+        texte: 'Un mètre-ruban donne la hauteur des piliers : 80 cm avant, 58 cm maintenant. Une dimension a diminué.',
         appui: 'e-ecrasement', boulon: 'Moins vingt-deux centimètres. On ne les a pas lavés à trop chaud, quand même.' },
       { id: 'i-etiquette', nom: 'Étiquette des piliers', titre: 'L’étiquette : plastique recyclé', zone: { x: 360, y: 404, w: 210, h: 26 }, notions: ['c3-ecrasement'],
         resume: 'L’étiquette dit : piliers en plastique recyclé.',
@@ -156,7 +156,7 @@ window.LM = window.LM || {};
         appui: 'e-materiau2', boulon: 'Du plastique recyclé : bon pour la planète, mauvais pour une presse.' },
       { id: 'i-scan', nom: 'Forces sur le pilier', titre: 'Scanner : le pilier pressé des deux côtés', scanner: true, zone: { x: 320, y: 300, r: 28 }, notions: ['c3-compression'],
         resume: 'Le scanner montre deux flèches qui se rapprochent : on pousse le pilier des deux bouts.',
-        texte: 'Le scanner montre deux flèches qui se rapprochent : le plateau pousse vers le bas, la base repousse vers le haut. Le pilier est pressé entre les deux pour être écrasé : c’est de la compression.',
+        texte: 'Le scanner montre deux flèches qui se rapprochent : le plateau pousse vers le bas, la base repousse vers le haut. Le pilier est pressé entre les deux.',
         appui: 'e-compression', boulon: 'Les flèches ne mentent jamais.' }
     ],
     diagnostic: {
@@ -190,8 +190,8 @@ window.LM = window.LM || {};
         reussite: 'Des piliers d’acier résistent bien quand on pousse dessus : sous 180 kg, ils ne perdent presque pas de hauteur.',
         options: [
           { id: 'acier', titre: 'Piliers en acier', couleur: iconeMat('acier'), bon: true },
-          { id: 'alu', titre: 'Piliers en aluminium', couleur: iconeMat('alu'), pourquoi: 'L’aluminium résisterait un moment, mais sous 180 kg il se raccourcirait pour toujours (déformation permanente) : les piliers s’écraseraient lentement.' },
-          { id: 'bois', titre: 'Piliers en bois', couleur: iconeMat('bois'), pourquoi: 'Du bois craquerait sous 180 kg bien avant de tenir : la force exercée serait trop grande pour lui (rupture).' },
+          { id: 'alu', titre: 'Piliers en aluminium', couleur: iconeMat('alu'), pourquoi: 'L’aluminium résisterait un moment, mais pour des piliers aussi minces, sous 180 kg il se raccourcirait pour toujours (déformation permanente) : les piliers s’écraseraient lentement.' },
+          { id: 'caoutchouc', titre: 'Piliers en caoutchouc', couleur: iconeMat('caoutchouc'), pourquoi: 'Le caoutchouc s’écraserait comme une éponge sous 180 kg : les piliers perdraient de la hauteur.' },
           { id: 'plastique', titre: 'Piliers en plastique', couleur: iconeMat('plastique'), pourquoi: 'C’est justement ce qui s’est écrasé sous le plateau : trop faible pour 180 kg.' }
         ]
       }
@@ -237,7 +237,7 @@ window.LM = window.LM || {};
         appui: ['e-flexion', 'e-torsion'], boulon: 'Un « à vérifier » qui tombe bien. On va vérifier.' },
       { id: 'i-poutre', nom: 'Poutre', titre: 'La poutre reste courbée, sans charge', zone: { x: 90, y: 372, w: 220, h: 56 }, notions: ['c3-flexion', 'c3-deformation-permanente'],
         resume: 'La caisse est partie depuis une heure, mais la poutre reste courbée.',
-        texte: 'La caisse de 27 kg a été retirée depuis une heure, et la poutre reste pourtant courbée vers le bas. Sous la charge, elle a fléchi : une courbure sous l’effet d’une force perpendiculaire. Et elle est restée déformée même après l’arrêt de la force.',
+        texte: 'La caisse de 27 kg a été retirée depuis une heure, et la poutre reste pourtant courbée vers le bas. Sous la charge, elle s’est courbée. Et elle est restée ainsi même après l’arrêt de la force.',
         appui: ['e-flexion', 'e-permanente'], boulon: 'Elle a plié et ne se redresse pas. Une poutre qui boude.' },
       { id: 'i-fleche', nom: 'Cote de la flèche', titre: 'Une flèche de 4 cm', zone: { x: 318, y: 376, w: 70, h: 44 }, notions: ['c3-deformation-permanente'],
         resume: 'Le milieu de la poutre est resté 4 cm plus bas qu’à l’origine.',
@@ -249,15 +249,15 @@ window.LM = window.LM || {};
         appui: ['e-torsion', 'e-permanente'], boulon: 'Une raie qui fait des vagues. Cet arbre a trop tordu.' },
       { id: 'i-levier', nom: 'Levier', titre: 'Un levier au bout de l’arbre', zone: { x: 836, y: 186, w: 38, h: 92 }, notions: ['c3-torsion'],
         resume: 'Un levier au bout de l’arbre : sa force tourne l’arbre, le mur le retient.',
-        texte: 'Au bout de l’arbre, un levier. Quand on pousse dessus, il fait tourner l’extrémité de l’arbre, alors que l’autre bout est bloqué dans le mur. Ces deux forces opposées font un mouvement de rotation : c’est la torsion.',
+        texte: 'Au bout de l’arbre, un levier. Quand on pousse dessus, il fait tourner l’extrémité de l’arbre, alors que l’autre bout est bloqué dans le mur. Ces deux forces opposées font tourner l’arbre.',
         appui: 'e-torsion', boulon: 'Un levier d’un côté, un mur de l’autre. Le milieu n’a pas le choix.' },
       { id: 'i-scan1', nom: 'Forces sur la poutre', titre: 'Scanner : la poutre sous sa charge', scanner: true, zone: { x: 260, y: 338, r: 24 }, notions: ['c3-flexion'],
         resume: 'Le scanner montre la charge qui pousse au milieu et les appuis qui poussent aux bouts.',
-        texte: 'Le scanner montre une grande flèche qui pousse le milieu de la poutre vers le bas, et deux flèches aux bouts qui la soutiennent vers le haut. Les forces sont perpendiculaires à la poutre : elles la courbent. C’est de la flexion.',
+        texte: 'Le scanner montre une grande flèche qui pousse le milieu de la poutre vers le bas, et deux flèches aux bouts qui la soutiennent vers le haut. Les forces sont perpendiculaires à la poutre : elles la courbent.',
         appui: 'e-flexion', boulon: 'Les flèches ne mentent jamais.' },
       { id: 'i-scan2', nom: 'Forces sur l’arbre', titre: 'Scanner : l’arbre tordu', scanner: true, zone: { x: 770, y: 262, r: 22 }, notions: ['c3-torsion'],
         resume: 'Le scanner montre deux flèches opposées qui font tourner les deux bouts de l’arbre.',
-        texte: 'Le scanner montre une flèche au levier et une flèche opposée à la fixation du mur. Deux forces opposées qui font un mouvement de rotation : c’est ce qui tord l’arbre. C’est de la torsion.',
+        texte: 'Le scanner montre une flèche au levier et une flèche opposée à la fixation du mur. Deux forces opposées qui font tourner l’arbre.',
         appui: 'e-torsion', boulon: 'Les flèches ne mentent jamais.' }
     ],
     diagnostic: {
@@ -345,15 +345,15 @@ window.LM = window.LM || {};
         appui: ['e-ecart', 'e-graisse'], boulon: 'Deux consignes, deux oublis. On dirait qu’ils ont lu au hasard.' },
       { id: 'i-lames', nom: 'Lames', titre: 'Deux lames décalées de 2 cm', zone: { x: 196, y: 262, w: 120, h: 90 }, notions: ['c3-cisaillement'],
         resume: 'Les deux lames sont décalées de 2 cm l’une par rapport à l’autre.',
-        texte: 'La lame du haut descend à côté de la lame fixe, mais pas contre elle : une cote rouge indique un écart de 2 cm. Pour couper, il faut deux forces parallèles opposées, très proches l’une de l’autre.',
+        texte: 'La lame du haut descend à côté de la lame fixe, mais pas contre elle : une cote rouge indique un écart de 2 cm. Les deux lames passent côte à côte, sans se toucher.',
         appui: 'e-ecart', boulon: 'Deux centimètres. Sur une cisaille, c’est une falaise.' },
       { id: 'i-tole', nom: 'Tôle', titre: 'La tôle est pliée, pas coupée', zone: { x: 56, y: 336, w: 150, h: 46 }, notions: ['c3-flexion'],
         resume: 'La tôle d’aluminium est pliée vers le bas, intacte.',
-        texte: 'La tôle d’aluminium est pliée vers le bas au niveau des lames, mais elle est entière. Une courbure sous l’effet d’une force perpendiculaire : c’est de la flexion, pas du cisaillement.',
+        texte: 'La tôle d’aluminium est pliée vers le bas au niveau des lames, mais elle est entière. Elle s’est courbée sans être coupée.',
         appui: ['e-plie', 'e-ecart'], boulon: 'Une tôle pliée. Très bien pour un origami, moins pour une découpe.' },
       { id: 'i-plaquettes', nom: 'Plaquettes et disque', titre: 'Plaquettes et disque couverts de graisse', zone: { x: 770, y: 215, w: 114, h: 100 }, notions: ['c3-frottement'],
         resume: 'Les plaquettes et le disque luisent : ils sont couverts de graisse jaune.',
-        texte: 'Les plaquettes de frein brillent, couvertes d’une graisse jaune qui coule, et le disque est taché au même endroit. Une surface graissée glisse : le frottement, la force qui s’oppose au mouvement entre deux surfaces en contact, devient presque nul.',
+        texte: 'Les plaquettes de frein brillent, couvertes d’une graisse jaune qui coule, et le disque est taché au même endroit. Une surface graissée glisse : plus rien ne retient le disque.',
         appui: 'e-graisse', boulon: 'Des plaquettes glissantes. C’est un peu le contraire d’un frein.' },
       { id: 'i-chariot', nom: 'Chariot', titre: 'Le chariot continue de rouler', zone: { x: 808, y: 376, w: 114, h: 54 }, notions: ['c3-frottement'],
         resume: 'Même freiné, le chariot continue d’avancer.',
@@ -361,7 +361,7 @@ window.LM = window.LM || {};
         appui: 'e-graisse', boulon: 'Un chariot qui ne s’arrête pas. Il faudrait en parler aux plaquettes.' },
       { id: 'i-scan1', nom: 'Forces sur la cisaille', titre: 'Scanner : les deux forces de la cisaille', scanner: true, zone: { x: 150, y: 300, r: 22 }, notions: ['c3-cisaillement'],
         resume: 'Le scanner montre deux forces parallèles et opposées, mais trop éloignées l’une de l’autre.',
-        texte: 'Le scanner montre deux flèches parallèles qui vont en sens opposés : la lame vers le bas, le bord de la table vers le haut. C’est ce qu’il faut pour cisailler, mais elles sont trop éloignées : la tôle plie au lieu de se couper.',
+        texte: 'Le scanner montre deux flèches parallèles qui vont en sens opposés : la lame vers le bas, le bord de la table vers le haut. Mais elles sont trop éloignées l’une de l’autre : la tôle plie au lieu de se couper.',
         appui: 'e-ecart', boulon: 'Les flèches ne mentent jamais.' },
       { id: 'i-scan2', nom: 'Forces sur le frein', titre: 'Scanner : un frottement tout mou', scanner: true, zone: { x: 700, y: 180, r: 24 }, notions: ['c3-frottement'],
         resume: 'Le scanner montre une toute petite flèche de frottement sur le disque.',
@@ -399,10 +399,10 @@ window.LM = window.LM || {};
         reussite: 'Des lames serrées côte à côte coupent par cisaillement, et des plaquettes rugueuses sur un disque sec donnent un bon frottement. La presse est presque sauvée.',
         options: [
           { id: 'lames-serrees', titre: 'Lames serrées l’une contre l’autre', bon: true },
-          { id: 'lames-ecartees', titre: 'Lames écartées de 5 cm', pourquoi: 'Plus l’écart est grand, moins les deux forces sont alignées : la tôle plie au lieu d’être coupée. Pour cisailler, il faut des forces parallèles opposées très proches.' },
+          { id: 'lames-ecartees', titre: 'Lames bien écartées, d’environ 5 cm', pourquoi: 'Plus l’écart est grand, moins les deux forces sont alignées : la tôle plie au lieu d’être coupée. Pour cisailler, il faut des forces parallèles opposées très proches.' },
           { id: 'plaquettes-rugueuses', titre: 'Plaquettes rugueuses, disque sec', bon: true },
           { id: 'plaquettes-graissees', titre: 'Plaquettes enduites de graisse', pourquoi: 'La graisse fait glisser les surfaces l’une sur l’autre : le frottement devient presque nul, et le chariot ne s’arrête plus.' },
-          { id: 'disque-huile', titre: 'Disque poli et huilé', pourquoi: 'Un disque poli et huilé est très glissant : le frottement avec les plaquettes serait très faible, et le frein ne retiendrait rien.' }
+          { id: 'disque-huile', titre: 'Disque poli et soigneusement huilé', pourquoi: 'Un disque poli et huilé est très glissant : le frottement avec les plaquettes serait très faible, et le frein ne retiendrait rien.' }
         ]
       }
     ],
@@ -423,7 +423,7 @@ window.LM = window.LM || {};
   var testFinal = Object.assign({}, LM.enquete.etage2Final, {
     titre: 'La presse refait un cycle complet',
     intro: 'La presse est presque réparée. Dernier test : une bille part du début du rail et traverse six stations, une pour chaque force ou effet du chapitre. À chaque station, il faut nommer ce qui se passe : bonne réponse, et la station se remet en marche. Mauvaise réponse, la bille attend.',
-    boulonIntro: 'Six stations, six noms à retrouver. Tension, compression, flexion, torsion, cisaillement, frottement. Tu as le droit de te tromper, mais ça me fait de la peine.',
+    boulonIntro: 'Six stations, six noms à retrouver. Tu as le droit de te tromper, mais ça me fait de la peine.',
     boulonFin: 'Tout repart : le câble tire, le plateau presse, la poutre plie, l’arbre tourne, la cisaille coupe, le frein freine. La presse est réparée !',
     bonus: 40,
     stations: [

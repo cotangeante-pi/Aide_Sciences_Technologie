@@ -344,7 +344,7 @@ window.LM = window.LM || {};
       u.el('div', 'en-pl-dessin', null, s); u.el('div', 'en-pl-nom', noms[i], s);
       (function (i, s) { s.addEventListener('click', function () { if (fini) return; if (sel) { var id = sel; sel = null; poser(id, i); } else if (place[i]) { delete place[i]; u.son('clic'); rendre(); } }); })(i, s);
     }
-    var pool = u.el('div', 'en-pl-pool', null, racine);
+    var pool = u.el('div', 'en-pl-pool', null, racine), ordreEls = u.melanger(els);   // ordre mélangé : jamais la bonne réponse dans l'ordre
     function poser(id, i) {
       Object.keys(place).forEach(function (k) { if (place[k] === id) delete place[k]; });
       place[i] = id; u.son('clic'); rendre();
@@ -363,7 +363,7 @@ window.LM = window.LM || {};
     function rendre() {
       pool.innerHTML = '';
       var utilises = Object.keys(place).map(function (k) { return place[k]; });
-      els.forEach(function (e) { if (utilises.indexOf(e.id) < 0) pool.appendChild(puce(e)); });
+      ordreEls.forEach(function (e) { if (utilises.indexOf(e.id) < 0) pool.appendChild(puce(e)); });
       if (!pool.children.length) u.el('div', 'en-vide', 'Tout est en place. Vérifie, puis valide.', pool);
       slots.forEach(function (s, i) {
         s.querySelector('.en-pl-dessin').innerHTML = svgElement(place[i], !place[i]);

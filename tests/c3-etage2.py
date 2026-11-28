@@ -159,7 +159,7 @@ def main():
             valider(); page.wait_for_timeout(600); page.screenshot(path=CAP + "46-relier-faux.png"); page.wait_for_timeout(1700)
             relier("plaquettes de frein", "Frottement"); relier("guillotine", "Cisaillement")
             valider(); page.wait_for_selector(".en-grille", timeout=6000); page.wait_for_timeout(800); page.screenshot(path=CAP + "47-choisir-debut.png")
-            page.locator(".en-opt", has_text="Lames écartées").click(); page.locator(".en-opt", has_text="Plaquettes rugueuses").click(); valider(); page.wait_for_timeout(500); page.screenshot(path=CAP + "47-choisir-faux.png"); page.wait_for_timeout(1500)
+            page.locator(".en-opt", has_text="Lames bien écartées").click(); page.locator(".en-opt", has_text="Plaquettes rugueuses").click(); valider(); page.wait_for_timeout(500); page.screenshot(path=CAP + "47-choisir-faux.png"); page.wait_for_timeout(1500)
             page.locator(".en-opt", has_text="Lames serrées").click(); page.screenshot(path=CAP + "47-choisir-bon-select.png")
             valider(); page.wait_for_timeout(500)
             faire_test(4)

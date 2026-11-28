@@ -72,6 +72,13 @@ window.LM = window.LM || {};
     /* mode « sans indice » : option globale, pièces d'or x2 pour les pannes d'étage */
     sansIndice: function () { return !!lire('options.sansIndice', false); },
     definirSansIndice: function (v) { LM.etat.ecrire('options.sansIndice', !!v); },
+    /* mode présentation (démo) : tout est ouvert, sans toucher à la vraie progression (état séparé options.demo) */
+    demo: function () { return !!lire('options.demo', false); },
+    definirDemo: function (v) { LM.etat.ecrire('options.demo', !!v); LM.emettre('demo', !!v); },
+    /* la relance est ouverte : les 6 étages réparés pour de vrai, ou la démo */
+    relanceOuverte: function () { if (P.demo()) return true; for (var i = 1; i <= 6; i++) if (!P.etage(i).repare) return false; return true; },
+    /* le bac à sable est ouvert : étage 3 réparé, ou la démo */
+    bacOuvert: function () { return P.demo() || P.etage(3).repare; },
     multiplicateurOr: function (source) { return (P.sansIndice() && /^etage/.test(String(source || ''))) ? 2 : 1; },
     /* ajouterOr(n, source) : crédite n pièces (x2 en mode sans indice pour une source « etageN:… »), joue le « +n » qui vole vers le compteur.
        Renvoie le montant réellement crédité. */
@@ -128,7 +135,7 @@ window.LM = window.LM || {};
       return {
         numero: n, id: id, nom: (def && def.nom) || d.nom, court: d.court, couleur: d.couleur, sujet: d.sujet,
         chapitres: (def && def.chapitres) || d.chapitres, disponible: !!def,
-        debloque: n === 1 || P.etage(n - 1).repare, repare: repare,
+        debloque: n === 1 || P.demo() || P.etage(n - 1).repare, repare: repare,
         pannes: repare ? total : faites, pannesTotal: total, etoiles: etoiles, etoilesMax: total * 3,
         temps: Math.round(temps), meilleur: typeof meilleur === 'number' ? Math.round(meilleur) : null, chronoPanne: chronoPanne === null ? null : Math.round(chronoPanne), chronos: chr
       };

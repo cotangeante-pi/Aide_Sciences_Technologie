@@ -59,14 +59,23 @@ def main():
 
             def faire_test(num):
                 page.get_by_role("button", name="Lancer le test").wait_for(timeout=8000)
+                if num == 1: tuto(6, "Compris")
                 page.wait_for_timeout(400); page.screenshot(path=CAP + "%d7-test-avant.png" % num)
                 page.get_by_role("button", name="Lancer le test").click(); page.wait_for_timeout(3600)
                 page.screenshot(path=CAP + "%d8-test-milieu.png" % num)
                 page.wait_for_selector(".en-verdict.ok", timeout=12000); page.wait_for_timeout(500)
                 page.screenshot(path=CAP + "%d8-test-fin.png" % num)
 
+            def tuto(n, bouton="Suivant"):   # tutoriel guidé : seulement à la toute première panne du jeu
+                page.wait_for_selector(".en-tuto-bulle", timeout=5000); page.wait_for_timeout(300)
+                verifier(("%d / 6" % n) in page.locator(".en-tuto-bulle").inner_text(), "tutoriel : bulle %d / 6" % n)
+                page.screenshot(path=CAP + "tuto-%d.png" % n)
+                page.locator(".en-tuto-bulle .en-btn.principal").click(); page.wait_for_timeout(250)
+
             def fouille(num, clics, lurre_ok=True):
                 page.get_by_role("button", name="Enquêter").click(); page.wait_for_selector(".en-fouille canvas"); page.wait_for_timeout(500)
+                if num == 1:
+                    for n in (1, 2, 3): tuto(n)
                 cv = page.locator(".en-canvas-cadre canvas").first
                 def pt(x, y):
                     b = cv.bounding_box(); return b["x"] + x * b["width"] / 960, b["y"] + y * b["height"] / 540
@@ -94,6 +103,7 @@ def main():
 
             def tableau(num, faux, bons):
                 page.wait_for_selector(".en-planche"); page.wait_for_timeout(500)
+                if num == 1: tuto(4)
                 def lier(i, e):
                     page.locator(".en-ci[data-id=%s]" % i).click(position={"x": 60, "y": 20})
                     page.locator(".en-ce[data-id=%s]" % e).click(position={"x": 70, "y": 18}); page.wait_for_timeout(200)
@@ -111,7 +121,7 @@ def main():
             page.wait_for_selector(".en-intro"); page.wait_for_timeout(500); page.screenshot(path=CAP + "10-intro.png")
             fouille(1, [(656, 406, "tournevis", False), (776, 406, "minerai", False), (812, 406, "coton", False), (860, 406, "alu", False), (130, 195, "planchette", False), (565, 408, "gamelle", False)])
             tableau(1, ("i-minerai", "e-f1"), [("i-minerai", "e-mp"), ("i-coton", "e-mp"), ("i-tournevis", "e-materiel"), ("i-alu", "e-mat"), ("i-planchette", "e-mp")])
-            page.wait_for_selector(".en-bacs"); page.wait_for_timeout(600); page.screenshot(path=CAP + "16-trier-debut.png")
+            page.wait_for_selector(".en-bacs"); page.wait_for_timeout(600); tuto(5); page.screenshot(path=CAP + "16-trier-debut.png")
             def ranger(texte, bac):
                 page.locator(".en-pool-l .en-puce", has_text=texte).first.click(); page.locator(".en-bac[data-id=%s]" % bac).click(); page.wait_for_timeout(120)
             tout = [("Minerai de fer", "mp"), ("Pétrole brut", "mp"), ("Coton", "mp"), ("Feuille de plastique", "mat"), ("Barre d’aluminium", "mat"), ("Fil de nylon", "mat"),
@@ -132,22 +142,23 @@ def main():
                 if t in fautes and page.locator(".en-pool-l .en-puce", has_text=t).count(): ranger(t, b)
             page.get_by_role("button", name="Valider la réparation").click(); page.wait_for_timeout(500)
             faire_test(1); fiche_et_bilan(1)
+            verifier(page.evaluate("LM.etat.lire('enquete.tutoFait', false)") is True, "tutoriel : marqué fait après la 1re panne")
 
             # =============== PANNE 2 : la rampe ===============
             page.get_by_role("button", name="Panne suivante").click(); page.wait_for_selector(".en-intro"); page.wait_for_timeout(500); page.screenshot(path=CAP + "20-intro.png")
             fouille(2, [(140, 334, "carnet", False), (110, 195, "facture", False), (604, 268, "rouille", False), (489, 313, "caisse", False), (288, 416, "cone", False), (540, 340, "pente", True)])
             tableau(2, ("i-facture", "e-tek"), [("i-facture", "e-fin"), ("i-carnet", "e-cdc"), ("i-caisse", "e-cdc"), ("i-rouille", "e-tech"), ("i-pente", "e-tech")])
             page.wait_for_selector(".en-grille"); page.wait_for_timeout(800)
-            for t in ["Liste des pièces", "Croquis des forces", "Liste des outils"]: page.locator(".en-opt", has_text=t).click()
+            for t in ["Les pièces et leurs", "Un croquis avec", "Liste des outils"]: page.locator(".en-opt", has_text=t).click()
             page.get_by_role("button", name="Valider la réparation").click(); page.wait_for_timeout(500); page.screenshot(path=CAP + "26-choisir-faux.png")
             for t in ["Pouvoir charger", "Pente maximale", "Coût maximal"]: page.locator(".en-opt", has_text=t).click()
             page.screenshot(path=CAP + "26-choisir-bon-select.png")
             page.get_by_role("button", name="Valider la réparation").click(); page.wait_for_timeout(500); page.screenshot(path=CAP + "26-choisir-ok.png")
             page.wait_for_selector(".en-relier", timeout=6000); page.wait_for_timeout(700)
             def relier(g, d): page.locator(".en-c-g", has_text=g).click(); page.locator(".en-c-d", has_text=d).click(); page.wait_for_timeout(120)
-            relier("Pente maximale", "facture trois fois"); relier("Coût maximal", "rouille"); relier("Résistance à la pluie", "caisse reste coincée")
+            relier("Pente maximale", "comptable"); relier("Coût maximal", "rouille"); relier("Résistance à la pluie", "dévalent")
             page.get_by_role("button", name="Valider la réparation").click(); page.wait_for_timeout(500); page.screenshot(path=CAP + "27-relier-faux.png"); page.wait_for_timeout(1700)
-            relier("Pente maximale", "caisse reste coincée"); relier("Coût maximal", "facture trois fois"); relier("Résistance à la pluie", "rouille")
+            relier("Pente maximale", "dévalent"); relier("Coût maximal", "comptable"); relier("Résistance à la pluie", "rouille")
             page.screenshot(path=CAP + "27-relier-liens.png")
             page.get_by_role("button", name="Valider la réparation").click(); page.wait_for_timeout(400)
             faire_test(2); fiche_et_bilan(2)

@@ -23,7 +23,7 @@ window.LM = window.LM || {};
       function question() {
         var st = tf.stations[S.i]; zoneQ.innerHTML = '';
         var q = u.el('div', 'en-q', null, zoneQ);
-        u.el('small', '', 'STATION ' + (S.i + 1) + ' SUR ' + N + (st.nom ? ' · ' + st.nom.toUpperCase() : ''), q);
+        var petit = u.el('small', '', 'STATION ' + (S.i + 1) + ' SUR ' + N, q);   // le nom de la station n'est montré qu'APRÈS la bonne réponse (règle §9)
         u.el('h3', '', st.question, q);
         var g = u.el('div', 'en-q-choix', null, q);
         u.melanger(st.choix.map(function (t, k) { return k; })).forEach(function (k) {
@@ -32,7 +32,7 @@ window.LM = window.LM || {};
             if (b.disabled || S.mode !== 'question') return;
             if (k === st.bonne) {
               b.classList.add('bon'); Array.prototype.forEach.call(g.children, function (x) { x.disabled = true; });
-              q.classList.add('fini'); u.son('ok'); if (st.notion) u.reussi(st.notion);
+              q.classList.add('fini'); if (st.nom) petit.textContent += ' · ' + st.nom.toUpperCase(); u.son('ok'); if (st.notion) u.reussi(st.notion);
               if (st.fiche) { try { if (LM.savoir && LM.savoir.ficheDebloquee) LM.savoir.ficheDebloquee(st.fiche); } catch (e) {} }
               S.fait[S.i] = true; S.anim[S.i] = S.t; S.mode = 'declenche'; attente = u.reduit() ? 0.05 : 1.1;
               ctx.boulon.dire(st.reussite || 'Station déclenchée. La bille repart.', { humeur: 'content' });

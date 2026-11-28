@@ -253,7 +253,7 @@ window.LM = window.LM || {};
         function () { LM.etat.effacer(null, true); jouer(); });
     }, { style: commence ? null : 'principal', grand: true, icone: 'jouer' });
     var bOpt = LM.ui.bouton('Options', function () { LM.ecrans.aller('options'); }, { grand: true, icone: 'reglages' });
-    var bCred = LM.ui.bouton('Crédits', credits, { grand: true, icone: 'info', style: 'discret' });
+    var bCred = LM.ui.bouton('Crédits', function () { LM.ecrans.aller('credits', { retour: 'accueil' }); }, { grand: true, icone: 'info', style: 'discret' });
     if (commence) menu.appendChild(bContinuer);
     menu.appendChild(bJouer);
     if (!commence) menu.appendChild(bContinuer);
@@ -279,16 +279,6 @@ window.LM = window.LM || {};
       tRobot = setTimeout(parler, 11000);
     }
     tRobot = setTimeout(parler, reduit ? 600 : 3800);
-
-    function credits() {
-      var c1 = el('div', 'ac-credits');
-      [['Idée et direction', 'le propriétaire'], ['Programmation', 'Claude (Anthropic), en équipe de Codeurs'], ['Contenu', 'cours « L\'univers technologique »'], ['Technique', 'JavaScript écrit à la main · sons générés par le navigateur · aucun fichier externe'], ['Mascotte', 'BOULON, robot de maintenance (sec, mais sympa)']]
-        .forEach(function (p) { var l = el('div', 'ac-cred-ligne'); l.appendChild(el('span', 'lm-etiquette', p[0])); l.appendChild(el('span', null, p[1])); c1.appendChild(l); });
-      c1.appendChild(el('p', 'lm-texte2', 'Version ' + LM.version + '. Merci d\'avoir réveillé La Machine.'));
-      var f = LM.ui.fenetre({ titre: 'Crédits', contenu: c1, boutons: [{ texte: 'Fermer', style: 'principal' }] });
-      LM.robot.dire('Je ne figure pas dans les crédits en gras. Je note.', { humeur: 'ennuye', duree: 4500, position: 'droite' });
-      return f;
-    }
 
     racine._nettoyer = function () {
       vivant = false; cancelAnimationFrame(raf); clearTimeout(tRobot); clearTimeout(tSon);

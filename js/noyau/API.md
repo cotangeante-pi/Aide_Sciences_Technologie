@@ -83,3 +83,9 @@ Apprenti ; Technicien (1 étage, 6 étoiles) ; Ingénieur (3 étages, 24 étoile
 
 ### Aide
 Écran `aide` (params `{retour}`) : 8 pages illustrées. `LM.aide.ouvrir()` ouvre la même aide en FENÊTRE sur n'importe quel écran sans le quitter ; touche H ou ? partout (sauf dans un champ de texte ; le hub a la sienne qui ouvre l'écran).
+
+## C1-5 : polissage
+- Écran `credits` (params `{retour}`), ouvert par « Crédits » de l'accueil. Fichier `ecrans/credits.js`.
+- Hub : boutons « RELANCER LA MACHINE » (si `LM.profil.relanceOuverte()`) -> `relance {retour:'hub'}` et « Bac à sable » (verrouillé tant que `LM.profil.bacOuvert()` est faux) -> `bac-a-sable {retour:'hub'}` ; fenêtre « bientôt » si l'écran n'existe pas.
+- Mode démo (Options > Présentation) : `LM.profil.demo()`, `definirDemo(bool)`, état `options.demo` (la vraie progression n'est pas modifiée). En démo, `LM.profil.etage(n).debloque` est vrai pour tous les étages (`repare` reste le vrai état). Événement `LM.sur('demo', bool)`.
+- Chargement : `#lm-chargement` (index.html) apparaît si le démarrage dépasse 0,5 s, retiré par `demarrage.js` (`window.LM_PRET`). Navigateur sans canvas : message « Navigateur trop ancien » (`window.LM_VIEUX`).
