@@ -13,6 +13,22 @@ window.LM = window.LM || {};
     (ecoutes[nom] || []).slice().forEach(function (f) { try { f(d); } catch (e) { console.error(e); } });
   };
 
+  /* --- ajustement à la fenêtre : le jeu occupe toute la fenêtre ; tout ce qui est en rem (textes, boutons, panneaux)
+         est mis à l'échelle selon la taille (référence 1366x768, de 1024x600 à 1920x1080 et plus). Les canvas sont fluides. --- */
+  LM.ajuste = 1;
+  LM.ajuster = function () {
+    var w = window.innerWidth || 1366, h = window.innerHeight || 768;
+    var f = Math.min(w / 1366, h / 768);
+    f = Math.max(.72, Math.min(1.2, f));
+    f = Math.round(f * 100) / 100;
+    if (f > .95 && f < 1.05) f = 1;
+    LM.ajuste = f;
+    document.documentElement.style.setProperty('--ajuste', String(f));
+    LM.emettre('ajuste', { w: w, h: h, f: f });
+  };
+  LM.ajuster();
+  window.addEventListener('resize', function () { LM.ajuster(); });
+
   /* --- outils --- */
   LM.el = function (tag, classe, contenu) {
     var e = document.createElement(tag);

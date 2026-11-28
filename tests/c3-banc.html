@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banc d'essai et replay (C3)</title>
+<style>
+:root{--fond:#0b1220;--fond2:#111b2e;--ligne:#2b6ea6;--cyan:#35e0ff;--orange:#ff8a3d;--vert:#3dff9a;--rouge:#ff4d5e;--texte:#e8f1ff;--texte2:#9fb3cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:15px "Segoe UI",system-ui,sans-serif;padding:14px}
+h1{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+#liste{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+button{min-height:40px;padding:0 14px;font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--texte);background:#16365a;border:1px solid var(--cyan);border-radius:6px;cursor:pointer}
+button:hover,button.actif{background:#1d4a7a}
+#zone{width:1100px;max-width:100%}
+canvas{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--ligne);border-radius:6px;background:#060e1c}
+#res{margin-top:8px;font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--texte2)}
+</style></head><body>
+<h1>Banc d'essai et replay</h1>
+<div id="liste"></div>
+<div id="zone"><canvas id="cv" width="1440" height="810"></canvas></div>
+<div id="res">Choisis un scénario.</div>
+<script src="../js/meca/dessin.js"></script>
+<script src="../js/meca/base.js"></script>
+<script src="../js/meca/engrenages.js"></script>
+<script src="../js/meca/roues-friction.js"></script>
+<script src="../js/meca/chaine.js"></script>
+<script src="../js/meca/courroie.js"></script>
+<script src="../js/meca/cardan.js"></script>
+<script src="../js/meca/poulie.js"></script>
+<script src="../js/meca/levier.js"></script>
+<script src="../js/meca/plan-incline.js"></script>
+<script src="../js/meca/coin.js"></script>
+<script src="../js/meca/vis.js"></script>
+<script src="../js/meca/roue.js"></script>
+<script src="../js/meca/cabestan.js"></script>
+<script src="../js/meca/vis-ecrou.js"></script>
+<script src="../js/meca/pignon-cremaillere.js"></script>
+<script src="../js/meca/bielle-manivelle.js"></script>
+<script src="../js/meca/came.js"></script>
+<script src="../js/meca/vis-sans-fin.js"></script>
+<script src="../js/meca/pieces.js"></script>
+<script src="../js/meca/banc.js"></script>
+<script src="../js/meca/replay.js"></script>
+<script>
+(function () {
+  var SCENARIOS = [
+    { nom: '1. Tige en bois, flexion', attendu: 'permanente', cfg: { titre: 'Tige en bois sous une charge', source: 'poids', charge: { n: 120, label: '12 kg' }, pieces: [{ type: 'tige', materiau: 'bois', contrainte: 'flexion' }] } },
+    { nom: '2. Câble d\'acier, traction', attendu: 'tient', cfg: { titre: 'Câble d\'acier qui porte une charge', source: 'poids', charge: { n: 1500, label: '150 kg' }, pieces: [{ type: 'cable', materiau: 'acier', contrainte: 'traction' }] } },
+    { nom: '3. Poutre en plastique, flexion', attendu: 'rupture', cfg: { titre: 'Poutre en plastique', source: 'poids', charge: { n: 200, label: '20 kg' }, pieces: [{ type: 'poutre', materiau: 'plastique', contrainte: 'flexion' }] } },
+    { nom: '4. Ressort, compression', attendu: 'elastique', cfg: { titre: 'Ressort sous une presse', source: 'moteur', charge: { n: 250, label: '25 kg' }, pieces: [{ type: 'ressort', materiau: 'acier', contrainte: 'compression', taille: 0.1 }] } },
+    { nom: '5. Bielle-manivelle', attendu: 'mouvement-conforme', cfg: { titre: 'Rotation en translation', source: 'manivelle', mecanisme: { type: 'bielle-manivelle', attendu: { entree: 'rotation', sortie: 'translation' }, consigne: 'Il fallait transformer une rotation en translation.' } } },
+    { nom: '6. Engrenages au lieu d\'une crémaillère', attendu: 'mouvement-incorrect', cfg: { titre: 'Rotation en translation', source: 'moteur', mecanisme: { type: 'engrenages', attendu: { entree: 'rotation', sortie: 'translation' }, consigne: 'Il fallait transformer une rotation en translation.' } } },
+    { nom: '7. Bonus : trois matériaux', attendu: 'rupture', cfg: { titre: 'Trois tiges, même charge, torsion', source: 'main', charge: { n: 75, label: '7,5 kg' }, pieces: [{ type: 'tige', materiau: 'acier', contrainte: 'torsion' }, { type: 'tige', materiau: 'bois', contrainte: 'torsion' }, { type: 'tige', materiau: 'plastique', contrainte: 'torsion' }] } },
+    { nom: '8. Bonus : cisaillement', attendu: 'rupture', cfg: { titre: 'Boulon d\'aluminium en cisaillement', source: 'main', charge: { n: 1300, label: '130 kg' }, pieces: [{ type: 'boulon', materiau: 'aluminium', contrainte: 'cisaillement', taille: 0.5 }] } },
+    { nom: '9. Bonus : compression du bois', attendu: 'rupture', cfg: { titre: 'Colonne de bois sous la presse', source: 'moteur', charge: { n: 1100, label: '110 kg' }, pieces: [{ type: 'tige', materiau: 'bois', contrainte: 'compression', taille: 1 }] } }
+  ];
+  var cv = document.getElementById('cv'), res = document.getElementById('res'), liste = document.getElementById('liste'), courant = null, boutons = [];
+  var params = new URLSearchParams(location.search), vitesse = parseFloat(params.get('vitesse')) || 1;
+  window.DEMO = { dernier: null, lancer: lancer, scenarios: SCENARIOS, controleur: function () { return courant; } };
+  function lancer(i) {
+    if (courant) courant.arreter();
+    boutons.forEach(function (b, k) { b.className = k === i ? 'actif' : ''; });
+    var s = SCENARIOS[i], cfg = {}; for (var k in s.cfg) cfg[k] = s.cfg[k];
+    cfg.vitesse = vitesse; cfg.surFin = function (r) { window.DEMO.dernier = { index: i, reussi: r.reussi, resultat: r.resultat, contrainte: r.contrainte, attendu: s.attendu, images: r.enregistrement.images.length };
+      res.textContent = 'Résultat : ' + r.resultat + ' | réussi : ' + r.reussi + ' | contrainte : ' + r.contrainte + ' | attendu : ' + s.attendu; };
+    res.textContent = 'Test en cours…'; window.DEMO.dernier = null;
+    courant = LM.meca.banc(cv, cfg);
+  }
+  SCENARIOS.forEach(function (s, i) { var b = document.createElement('button'); b.textContent = s.nom; b.onclick = function () { lancer(i); }; liste.appendChild(b); boutons.push(b); });
+})();
+</script></body></html>

@@ -53,7 +53,7 @@ window.LM = window.LM || {};
       tb.appendChild(el("h1", "lm-titre", "Révision express"));
       tb.appendChild(el("span", "rv-sous", "Des questions nerveuses sur les notions les moins sues. Garde le combo, calme La Machine."));
       haut.appendChild(tb);
-      var or = el("div", "rv-or"); or.appendChild(ico("piece")); or.appendChild(el("b", "lm-mono", String(lire("savoir.or", 0) || 0)));
+      var or = el("div", "rv-or"); or.appendChild(ico("piece")); or.appendChild(el("b", "lm-mono", String(LM.savoir.orTotal())));
       LM.ui.infobulle && LM.ui.infobulle(or, "Tes pièces d'or de révision");
       haut.appendChild(or);
       scene.appendChild(haut);
@@ -205,13 +205,11 @@ window.LM = window.LM || {};
       var q = qs.filter(function (x) { return J.recentes.indexOf(x.id) < 0 && x.type !== J.dernierType; })[0]
         || qs.filter(function (x) { return J.recentes.indexOf(x.id) < 0; })[0] || qs[0];
       J.recentes.push(q.id); if (J.recentes.length > 25) J.recentes.shift();
-      J.dernierType = q.type; J.courante = q; J.attente = false; J.tQ = Date.now();
+      J.nq = (J.nq || 0) + 1; J.dernierType = q.type; J.courante = q; J.attente = false; J.tQ = Date.now();
       D.suite.style.visibility = "hidden";
       D.carte.className = "rv-carte"; D.carte.innerHTML = "";
       J.comp = S.poserQuestion(D.carte, q, repondu, { memoriser: false, explication: false });
       void D.carte.offsetWidth; D.carte.classList.add("rv-entre");
-      var n = S.notion(q.notion);
-      D.carte.insertBefore(el("div", "rv-notion", "Notion : " + n.terme), D.carte.firstChild);
     }
 
     function repondu(r) {
@@ -231,7 +229,7 @@ window.LM = window.LM || {};
         if (J.combo > 0 && J.combo % 3 === 0) { son("dzing"); flottant("COMBO ×" + mult() + " !", D.combo, "rv-fl-combo"); D.combo.classList.remove("rv-combo-pop"); void D.combo.offsetWidth; D.combo.classList.add("rv-combo-pop"); }
         robotDit(LM.piocher(MOTS_OK), "content");
         majHud();
-        tempo(continuer, reduit() ? 500 : 950);
+        var jeton = J.nq; tempo(function () { if (jeton === J.nq) continuer(); }, reduit() ? 500 : 950);
       } else {
         try { S.rate(q.notion); } catch (e) {}
         J.faux++; var perdu = J.combo; J.combo = 0; J.pression = Math.min(100, J.pression + 16);
@@ -271,7 +269,7 @@ window.LM = window.LM || {};
       D.combo.classList.toggle("rv-combo-chaud", J.combo >= 3);
       D.comboBarre.style.width = (mult() >= 5 ? 100 : (J.combo % 3) / 3 * 100) + "%";
       var p = Math.round(J.pression);
-      D.pBarre.style.width = p + "%"; D.pTxt.textContent = p + " %";
+      D.pBarre.style.width = p + "%"; D.pBarre.style.background = p < 40 ? "var(--vert)" : p < 70 ? "var(--jaune)" : p < 85 ? "var(--orange)" : "var(--rouge)"; D.pTxt.textContent = p + " %";
       var danger = p >= 70;
       D.pBarre.parentNode.classList.toggle("rv-danger", danger);
       scene.classList.toggle("rv-alerte", danger);
@@ -321,7 +319,7 @@ window.LM = window.LM || {};
         h.push({ t: Date.now(), duree: choix.duree, score: J.score, precision: Math.round(prec * 100), n: n, combo: J.meilleur, chapitres: choix.chapitres.slice() });
         ecrire("savoir.sessions", h.slice(-40));
         ecrire("savoir.revisions", (lire("savoir.revisions", 0) || 0) + 1);
-        if (or > 0) { try { LM.etat.ajouter("savoir.or", or); } catch (e) {} }
+        if (or > 0) { LM.savoir.crediterOr(or); }
       }
       var delai = (J.attente && raison === "pression") ? 1400 : 600;
       J.enSortie = true;
@@ -361,7 +359,7 @@ window.LM = window.LM || {};
         var liste = el("div", "rv-ratees");
         ids.forEach(function (id) {
           var nn = S.notion(id), b = el("button", "rv-ratee"); b.type = "button"; b.style.setProperty("--rv-c", COUL[(nn.chapitre - 1) % COUL.length]);
-          b.appendChild(el("b", null, nn.terme)); b.appendChild(el("span", null, "Chap. " + nn.chapitre + " · rater ×" + J.ratees[id]));
+          b.appendChild(el("b", null, nn.terme)); b.appendChild(el("span", null, "Chap. " + nn.chapitre + " · raté " + J.ratees[id] + " fois"));
           b.addEventListener("click", function () { vers("carnet", { retour: "revision", notion: id }); });
           liste.appendChild(b);
         });

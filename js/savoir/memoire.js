@@ -92,4 +92,24 @@ window.LM = window.LM || {};
     }
     return n;
   };
+  /* Pièces d'or : UNE seule caisse (LM.profil.ajouterOr). Repli : savoir.or si le profil n'existe pas.
+     L'ancien total savoir.or est migré une seule fois vers la caisse du profil. */
+  S.ficheAnimee = true;
+  S.migrerOr = function () {
+    if (!(LM.profil && LM.profil.ajouterOr)) return;
+    var ancien = +lire("savoir.or", 0) || 0;
+    if (ancien > 0 && !lire("savoir.orMigre", false)) {
+      ecrire("savoir.orMigre", true); ecrire("savoir.or", 0);
+      try { LM.profil.ajouterOr(ancien, "migration"); } catch (e) {}
+    }
+  };
+  S.orTotal = function () {
+    if (LM.profil && LM.profil.or) { S.migrerOr(); return LM.profil.or(); }
+    return +lire("savoir.or", 0) || 0;
+  };
+  S.crediterOr = function (n) {
+    if (!(n > 0)) return;
+    if (LM.profil && LM.profil.ajouterOr) { S.migrerOr(); try { LM.profil.ajouterOr(n, "revision"); return; } catch (e) {} }
+    try { LM.etat.ajouter("savoir.or", n); } catch (e2) {}
+  };
 })();

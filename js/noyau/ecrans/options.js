@@ -39,6 +39,10 @@ window.LM = window.LM || {};
       LM.ui.choix([{ valeur: 'normal', texte: 'Normal' }, { valeur: 'grand', texte: 'Grand' }, { valeur: 'tres-grand', texte: 'Très grand' }],
         LM.etat.lire('options.tailleTexte', 'normal'), function (v) { LM.etat.ecrire('options.tailleTexte', v); LM.appliquerOptions(); })));
 
+    p.appendChild(el('h2', 'lm-titre lm-orange', 'Défi')).style.marginTop = '1.4rem';
+    p.appendChild(LM.ui.ligneReglage('Mode sans indice', 'Plus de bouton d\'indice dans les enquêtes. En échange, les pièces d\'or des pannes sont doublées (×2) et tu gagnes des succès.',
+      LM.ui.interrupteur(LM.profil.sansIndice(), function (v) { LM.profil.definirSansIndice(v); LM.audio.jouer(v ? 'allume' : 'clic'); if (v) LM.ui.toast('Mode sans indice activé : pièces d\'or ×2 !', 'succes', 3000); }, 'Mode sans indice')));
+
     p.appendChild(el('h2', 'lm-titre lm-orange', 'Sauvegarde')).style.marginTop = '1.4rem';
     var bEff = LM.ui.bouton('Effacer la sauvegarde', function () {
       LM.ui.confirmer({

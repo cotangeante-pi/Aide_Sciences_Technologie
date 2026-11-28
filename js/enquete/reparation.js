@@ -26,7 +26,7 @@ window.LM = window.LM || {};
         var b = u.el('span', 'b', null, l), i = u.el('i', '', null, b); i.style.width = '0%';
         (function (i, v) { setTimeout(function () { i.style.width = v + '%'; }, 60); })(i, o.stats[s]);
       }
-      if (o.notions) u.chips(k, o.notions);
+      // (pas de puces de notions : elles donneraient la réponse avant que le joueur réponde)
       k.addEventListener('click', function (ev) {
         if (fini || k.classList.contains('mauvais')) return;
         if ((ev.target.className || '') === 'en-chip') return;
@@ -194,7 +194,127 @@ window.LM = window.LM || {};
     setTimeout(function () { liens.forEach(function (l) { trace(l); }); }, 50);
   };
 
+
+  /* ---------- TRIER : ranger des objets dans des bacs (bacs:[{id,titre,notion,couleur}], objets:[{id,texte,bac,pourquoi}]) ---------- */
+  types.trier = function (zone, etape, ctx, api) {
+    var bacs = etape.bacs, objets = etape.objets, N = objets.length, place = {}, verrou = {}, erreurs = 0, fini = false, sel = null;
+    var racine = u.el('div', 'en-trier', null, zone);
+    var rangeeBacs = u.el('div', 'en-bacs', null, racine), zb = {};
+    if (etape.colonnes) rangeeBacs.style.gridTemplateColumns = 'repeat(' + etape.colonnes + ',1fr)';
+    bacs.forEach(function (b) {
+      var k = u.el('div', 'en-bac', null, rangeeBacs); k.dataset.id = b.id; if (b.couleur) k.style.setProperty('--bc', b.couleur);
+      var h = u.el('div', 'en-bac-t', null, k); u.el('b', '', b.titre, h);
+      if (b.detail) u.el('small', '', b.detail, h);   // la définition du cours n'est montrée qu'après l'erreur (rappel)
+      zb[b.id] = u.el('div', 'en-bac-c', null, k);
+      k.addEventListener('click', function (ev) { if (sel && !fini) { var o = sel; sel = null; mettre(o, b.id); } });
+    });
+    var pool = u.el('div', 'en-pool', null, racine); u.el('h4', '', 'À ranger', pool);
+    var lot = u.el('div', 'en-pool-l', null, pool);
+    function obj(id) { for (var i = 0; i < N; i++) if (objets[i].id === id) return objets[i]; }
+    function mettre(id, bacId) { if (verrou[id]) return; place[id] = bacId; u.son('clic'); rendre(); }
+    function reprendre(id) { if (verrou[id]) return; delete place[id]; u.son('clic'); rendre(); }
+    function puce(o) {
+      var t = u.el('div', 'en-tuile en-puce' + (verrou[o.id] ? ' ok' : '') + (sel === o.id ? ' sel' : ''));
+      u.el('b', '', o.texte, t); if (o.detail) u.el('span', '', o.detail, t); t.dataset.id = o.id;
+      if (!verrou[o.id]) u.glisser(t, {
+        actif: function () { return !fini; },
+        bouge: function (ev) { var c = document.elementFromPoint(ev.clientX, ev.clientY); Array.prototype.forEach.call(rangeeBacs.children, function (k) { k.classList.toggle('cible', !!c && k.contains(c)); }); },
+        fin: function (ev, c) {
+          Array.prototype.forEach.call(rangeeBacs.children, function (k) { k.classList.remove('cible'); });
+          var k = c && c.closest && c.closest('.en-bac');
+          if (k) { sel = null; mettre(o.id, k.dataset.id); } else if (c && c.closest && c.closest('.en-pool')) { sel = null; reprendre(o.id); }
+        },
+        clic: function () { if (place[o.id]) { if (sel) { var s2 = sel; sel = null; mettre(s2, place[o.id]); } else reprendre(o.id); } else { sel = (sel === o.id ? null : o.id); u.son('clic'); rendre(); } }
+      });
+      return t;
+    }
+    var ordre = u.melanger(objets.map(function (o) { return o.id; }));
+    function rendre() {
+      lot.innerHTML = ''; bacs.forEach(function (b) { zb[b.id].innerHTML = ''; });
+      ordre.forEach(function (id) { var o = obj(id); if (!place[id]) lot.appendChild(puce(o)); else zb[place[id]].appendChild(puce(o)); });
+      if (!lot.children.length) u.el('div', 'en-vide', 'Tout est rangé. Vérifie, puis valide.', lot);
+      api.etat(Object.keys(place).length === N);
+    }
+    rendre();
+    api.valider = function () {
+      if (fini) return;
+      if (Object.keys(place).length < N) { ctx.boulon.dire('Il reste des objets sur le tapis : range-les tous avant de valider.', { humeur: 'pense' }); return; }
+      var faux = objets.filter(function (o) { return !verrou[o.id] && place[o.id] !== o.bac; });
+      objets.forEach(function (o) { if (!verrou[o.id] && place[o.id] === o.bac) verrou[o.id] = true; });
+      rendre();
+      if (!faux.length) {
+        fini = true; u.son('ok'); notionsReussi(etape); bacs.forEach(function (b) { if (b.notion) u.reussi(b.notion); });
+        ctx.boulon.dire(etape.reussite || 'Tout est bien rangé !', { humeur: 'content' }); api.fini(erreurs); return;
+      }
+      erreurs++; u.son('erreur');
+      faux.forEach(function (o) { var t = zone.querySelector('.en-tuile[data-id="' + o.id + '"]'); if (t) { t.classList.add('faux'); secouer(t); } });
+      var o0 = faux[0], bonBac = bacs.filter(function (b) { return b.id === o0.bac; })[0];
+      faux.forEach(function (o) { var b = bacs.filter(function (x) { return x.id === o.bac; })[0]; if (b && b.notion) u.rate(b.notion); });
+      ctx.boulon.dire((o0.pourquoi || ('« ' + o0.texte + ' » ne va pas dans ce bac.')) + (bonBac && bonBac.notion ? ' Rappel du cours — ' + u.definition(bonBac.notion) : ''), { humeur: 'triste' });
+      setTimeout(function () { faux.forEach(function (o) { delete place[o.id]; }); rendre(); }, u.reduit() ? 0 : 1300);
+      if (ctx.surErreur) ctx.surErreur();
+    };
+  };
+
+  /* ---------- COMPLETER : un texte à trous (texte avec {a}, {b}…, trous:{a:'idMot'}, mots:[{id,texte}]) ---------- */
+  types.completer = function (zone, etape, ctx, api) {
+    var trous = etape.trous, mots = etape.mots, rempli = {}, verrou = {}, erreurs = 0, fini = false, sel = null, cles = Object.keys(trous);
+    var racine = u.el('div', 'en-completer', null, zone);
+    var feuille = u.el('div', 'en-note', null, racine);
+    if (etape.entete) u.el('div', 'en-note-t', etape.entete, feuille);
+    var corps = u.el('p', 'en-note-c', null, feuille), els = {};
+    String(etape.texte).split(/(\{[a-z0-9]+\})/).forEach(function (m) {
+      var mm = /^\{([a-z0-9]+)\}$/.exec(m);
+      if (!mm) { corps.appendChild(document.createTextNode(m)); return; }
+      var id = mm[1], t = u.el('span', 'en-trou', null, corps); t.dataset.id = id; els[id] = t;
+      t.addEventListener('click', function () { if (fini || verrou[id]) return; if (rempli[id]) { delete rempli[id]; u.son('clic'); rendre(); } else if (sel) { poser(sel, id); } });
+    });
+    var banque = u.el('div', 'en-mots', null, racine);
+    function mot(id) { for (var i = 0; i < mots.length; i++) if (mots[i].id === id) return mots[i]; }
+    function poser(mid, tid) {
+      Object.keys(rempli).forEach(function (k) { if (rempli[k] === mid) delete rempli[k]; });
+      if (rempli[tid] && !verrou[tid]) delete rempli[tid];
+      rempli[tid] = mid; sel = null; u.son('clic'); rendre();
+    }
+    var ordre = u.melanger(mots.map(function (m) { return m.id; }));
+    function rendre() {
+      banque.innerHTML = '';
+      var utilises = Object.keys(rempli).map(function (k) { return rempli[k]; });
+      ordre.forEach(function (id) {
+        if (utilises.indexOf(id) >= 0) return;
+        var m = mot(id), b = u.el('div', 'en-mot' + (sel === id ? ' sel' : ''), m.texte, banque); b.dataset.id = id;
+        u.glisser(b, {
+          actif: function () { return !fini; },
+          bouge: function (ev) { var c = document.elementFromPoint(ev.clientX, ev.clientY); cles.forEach(function (k) { els[k].classList.toggle('cible', !!c && (c === els[k])); }); },
+          fin: function (ev, c) { cles.forEach(function (k) { els[k].classList.remove('cible'); }); var t = c && c.closest && c.closest('.en-trou'); if (t && !verrou[t.dataset.id]) poser(id, t.dataset.id); },
+          clic: function () { sel = (sel === id ? null : id); u.son('clic'); rendre(); }
+        });
+      });
+      cles.forEach(function (k) {
+        var t = els[k]; t.textContent = rempli[k] ? mot(rempli[k]).texte : '';
+        t.className = 'en-trou' + (rempli[k] ? ' plein' : '') + (verrou[k] ? ' ok' : '') + (sel && !rempli[k] ? ' attend' : '');
+      });
+      api.etat(cles.every(function (k) { return !!rempli[k]; }));
+    }
+    rendre();
+    api.valider = function () {
+      if (fini) return;
+      if (!cles.every(function (k) { return !!rempli[k]; })) { ctx.boulon.dire('Il reste des trous : remplis-les tous avant de valider.', { humeur: 'pense' }); return; }
+      var faux = cles.filter(function (k) { return rempli[k] !== trous[k]; });
+      cles.forEach(function (k) { if (rempli[k] === trous[k]) verrou[k] = true; });
+      rendre();
+      if (!faux.length) { fini = true; u.son('ok'); notionsReussi(etape); ctx.boulon.dire(etape.reussite || 'La note est reconstituée !', { humeur: 'content' }); api.fini(erreurs); return; }
+      erreurs++; u.son('erreur'); notionsRate(etape);
+      faux.forEach(function (k) { els[k].classList.add('faux'); secouer(els[k]); });
+      var k0 = faux[0], pq = etape.pourquoi && etape.pourquoi[k0];
+      ctx.boulon.dire((pq || 'Ce mot ne va pas ici : relis la définition.') + defDe(etape.notions), { humeur: 'triste' });
+      setTimeout(function () { faux.forEach(function (k) { delete rempli[k]; }); rendre(); }, u.reduit() ? 0 : 1300);
+      if (ctx.surErreur) ctx.surErreur();
+    };
+  };
+
   E.reparation = {
+    types: types,   // permet aux étages d'ajouter leurs propres types (ex. « placer » dans etage3-dessins.js)
     // ctx : { boulon, surFin({erreurs}), surErreur }
     creer: function (conteneur, etape, ctx) {
       var vue = u.el('div', 'en-vue en-repar', null, conteneur);

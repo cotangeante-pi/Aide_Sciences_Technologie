@@ -63,6 +63,8 @@ Commun : `titre, consigne, notions:[ids], reussite:'texte', boulon, boutonValide
 - **ordre** (gamme de fabrication) : `elements:[{ id, texte, detail, indice }]` DANS LE BON ORDRE (le jeu les mélange).
 - **relier** (intrant / procédé / extrant / commande…) : `paires:[{ gauche, droite, pourquoi, detailG, detailD }]`.
 - **chaine** (chaîne d'énergie) : `depart, arrivee, elements:[{ id, texte, detail }]` dans le bon ordre.
+- **trier** (bacs) : `bacs:[{id,titre,notion|detail,couleur}]`, `objets:[{id,texte,bac,pourquoi}]`, `colonnes` (nombre de bacs par rangée, défaut 3 ; 4 pour un tableau 2 x 2).
+- **placer** (étage 3, défini dans `etage3-dessins.js`) : placer trois éléments sur les emplacements d'une planche (levier) : `elements:[{id:'appui'|'motrice'|'resistante', texte, detail}]`, `noms:['À gauche','Au milieu','À droite']`, `evaluer(place) -> {ok, pourquoi, notions}` où `place[i]` = id de l'élément posé à l'emplacement i. `LM.enquete.reparation.types` permet à un étage d'ajouter son propre type.
 Glisser-déposer ET clic partout.
 
 ## Test au banc

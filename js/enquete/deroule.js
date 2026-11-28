@@ -136,7 +136,7 @@ window.LM = window.LM || {};
       c.surCompte = function (n, tot, req) { tIndices.textContent = 'Indices ' + n + '/' + tot; p.trouves = module ? module.trouves() : p.trouves; if (bSuite) { bSuite.disabled = n < req; bSuite.textContent = n >= req ? 'Ouvrir le tableau d’enquête ▸' : 'Encore ' + (req - n) + ' indice' + (req - n > 1 ? 's' : '') + ' à trouver'; } };
       c.surTrouve = function () { p.trouves = module.trouves(); };
       module = E.fouille.creer(centre, pa, c);
-      bSuite = action('Encore ' + module.requis + ' indices à trouver', function () { p.trouves = module.trouves(); tableau(); }, { desactive: true });
+      bSuite = action('Encore ' + module.requis + ' indice' + (module.requis > 1 ? 's' : '') + ' à trouver', function () { p.trouves = module.trouves(); tableau(); }, { desactive: true });
       c.surCompte(module.trouves().length, module.total, module.requis);
     }
     function tableau() {
@@ -173,28 +173,29 @@ window.LM = window.LM || {};
       var fait = false, tDebut = 0;
       function fin(ok) {
         if (fait) return; fait = true;
-        verdict.className = 'en-verdict ' + (ok ? 'ok' : 'ko'); verdict.textContent = ok ? (te.reussite || 'TEST RÉUSSI') : 'TEST RATÉ';
+        verdict.className = 'en-verdict ' + (ok ? 'ok' : 'ko'); verdict.textContent = ok ? (te.reussite || 'TEST RÉUSSI') : 'TEST RATÉ'; if (te.surReussite) { try { te.surReussite(); } catch (e) {} }
         u.son(ok ? 'victoire' : 'casse');
         ecran.appendChild(u.el('div', 'en-flash'));
         setTimeout(function () { var f = ecran.querySelector('.en-flash'); if (f) f.remove(); }, 900);
         boulon.dire(te.boulonReussite || 'Ça tient ! Joli travail, apprenti.', { humeur: 'content' });
         zoneAction.innerHTML = ''; action('Continuer ▸', function () { fiche(); });
       }
-      var bancOk = false;
+      var bancOk = false, perso = te.type === 'perso' && typeof te.scene === 'function';
       if (te.banc && LM.meca && LM.meca.banc) {
         try { LM.meca.banc(cv, { pieces: te.banc.pieces || te.banc, duree: te.duree || 6, surFin: function (r) { fin(!r || r.ok !== false); } }); bancOk = true; } catch (e) { bancOk = false; }
       }
-      boulon.dire('Banc d’essai prêt. On vérifie que la réparation tient.');
+      boulon.dire(te.boulonAvant || 'Banc d’essai prêt. On vérifie que la réparation tient.');
       function boucle(now) {
         if (!actif) return;
         if (!bancOk && tDebut) {
-          var t = (now - tDebut) / 1000, ph = (te.type === 'flexion' ? dessinTige : dessinGenerique)(c, t, now / 1000, info);
-          if (t > 5 && !fait) fin(true);
-        } else if (!bancOk) { (te.type === 'flexion' ? dessinTige : dessinGenerique)(c, 4.6, now / 1000, info); }
+          var t = (now - tDebut) / 1000;
+          if (perso) te.scene(c, t, now / 1000, info); else (te.type === 'flexion' ? dessinTige : dessinGenerique)(c, t, now / 1000, info);
+          if (t > (te.duree || 5) && !fait) fin(true);
+        } else if (!bancOk) { if (perso) te.scene(c, 0, now / 1000, info); else (te.type === 'flexion' ? dessinTige : dessinGenerique)(c, 4.6, now / 1000, info); }
         raf = requestAnimationFrame(boucle);
       }
       raf = requestAnimationFrame(boucle);
-      if (!bancOk) action('Lancer le test', function (b) { b.disabled = true; tDebut = performance.now(); u.son('vrrr'); boulon.dire('Test en cours… regarde bien la tige.', { humeur: 'pense' }); });
+      if (!bancOk) action('Lancer le test', function (b) { b.disabled = true; tDebut = performance.now(); u.son('vrrr'); boulon.dire(te.boulonPendant || 'Test en cours… regarde bien la tige.', { humeur: 'pense' }); });
     }
     function fiche() {
       var pa = pannes[idx], ids = pa.fiches || pa.notionsDebloquees || []; vider();
@@ -202,9 +203,15 @@ window.LM = window.LM || {};
       boulon.dire('Une fiche vient de se recoller dans ton carnet.', { humeur: 'content' });
       var fait = false;
       function suite() { if (fait) return; fait = true; bilan(); }
-      try { ids.forEach(function (id) { if (LM.savoir && LM.savoir.ficheDebloquee) LM.savoir.ficheDebloquee(id); }); } catch (e) {}
+      var S = LM.savoir || {}, animee = !!S.ficheAnimee, aMontrer = [];
+      ids.forEach(function (id) {
+        var deja = false; try { deja = !!(S.estDebloquee && S.estDebloquee(id)); } catch (e) {}
+        if (!animee || deja) aMontrer.push(id);
+      });
+      try { ids.forEach(function (id) { if (S.ficheDebloquee) S.ficheDebloquee(id); }); } catch (e) {}
+      if (animee && aMontrer.length < ids.length) u.el('h1', '', 'Fiche' + (ids.length - aMontrer.length > 1 ? 's' : '') + ' recollée' + (ids.length - aMontrer.length > 1 ? 's' : '') + ' dans le carnet', v);
       var rangee = u.el('div', 'en-fiches', null, v);
-      if (!(LM.savoir && LM.savoir.ficheAnimee)) ids.forEach(function (id) {
+      aMontrer.forEach(function (id) {
         var n = u.notion(id), f = u.el('div', 'en-fiche', null, rangee);
         u.el('div', 'en-ruban', null, f); u.el('small', '', 'FICHE DU CARNET', f); u.el('h2', '', n.terme, f); u.el('p', '', n.definition || '', f);
         if (n.exemple) u.el('p', 'ex', 'Exemple : ' + n.exemple, f);
@@ -218,6 +225,7 @@ window.LM = window.LM || {};
       var fautes = p.erreurs + p.indices, et = fautes === 0 ? 3 : fautes <= 2 ? 2 : 1;
       var pieces = 20 + et * 15 + (pa.pieces || 0);
       total.etoiles += et; total.pieces += pieces; total.erreurs += p.erreurs;
+      try { if (LM.profil && LM.profil.ajouterOr) LM.profil.ajouterOr(pieces, etage.id + ':' + pa.id); } catch (e) {}
       vider(); var v = u.el('div', 'en-vue en-bilan', null, centre);
       u.el('h1', '', 'Panne réparée !', v);
       var st = u.el('div', 'en-etoiles', null, v);
@@ -231,16 +239,37 @@ window.LM = window.LM || {};
       if (opts.surPanne) { try { opts.surPanne({ etage: etage.id, panne: pa.id, etoiles: et, pieces: pieces, temps: secondes, erreurs: p.erreurs }); } catch (e) {} }
       boulon.dire(et === 3 ? 'Zéro faute. Je vais devoir te trouver un vrai défi.' : 'Panne réparée. ' + (p.erreurs ? 'On peut faire plus propre, mais ça tourne.' : 'Propre !'), { humeur: 'content' });
       if (idx + 1 < P) action('Panne suivante ▸', function () { demarrerPanne(idx + 1); });
+      else if (etage.testFinal && E.chaineFinale) action('Test de fin d’étage ▸', testFinal);
       else action('Terminer l’étage ▸', finEtage);
       action('Rejouer cette panne', function () { demarrerPanne(idx); }, { secondaire: true });
     }
+    function testFinal() {
+      var tf = etage.testFinal; vider(); chronoOn = false;
+      ['fouille', 'tableau', 'repar', 'test'].forEach(function (n) { pl[n].className = 'en-etape fait'; });
+      tPanne.textContent = 'Test de fin d’étage'; tIndices.textContent = '';
+      var v = u.el('div', 'en-vue en-final-intro', null, centre);
+      u.el('div', 'num', 'TEST DE FIN D’ÉTAGE', v); u.el('h1', '', tf.titre || 'La réaction en chaîne', v); u.el('p', '', tf.intro || '', v);
+      boulon.dire(tf.boulonIntro || 'Dernier test : la bille doit aller jusqu’au bout.');
+      action('C’est parti ▸', function () {
+        vider();
+        var c = ctxBase();
+        c.surFin = function (info) {
+          total.erreurs += info.erreurs; total.bonus = (total.bonus || 0) + info.bonus; total.pieces += info.bonus;
+          u.ecrire('etages.' + etage.id + '.testFinal', { erreurs: info.erreurs });
+          try { var P2 = LM.profil; if (P2) { if (P2.ajouterOr) P2.ajouterOr(info.bonus, etage.id + ':test'); else if (P2.gagner) P2.gagner(info.bonus); } } catch (e) {}
+          zoneAction.innerHTML = ''; action('Terminer l’étage ▸', finEtage);
+        };
+        module = E.chaineFinale.creer(centre, tf, c);
+      });
+    }
     function finEtage() {
       u.ecrire('etages.' + etage.id + '.termine', true);
+      if (etage.numero) u.ecrire('etages.e' + etage.numero + '.repare', true);
       if (opts.surFin) { opts.surFin(total); return; }
       vider(); var v = u.el('div', 'en-vue en-bilan', null, centre);
       u.el('h1', '', 'Étage réparé !', v);
       var rc = u.el('div', 'en-recomp', null, v);
-      [['Étoiles', total.etoiles + ' / ' + (P * 3)], ['Pièces d’or', '+' + total.pieces], ['Erreurs', String(total.erreurs)]].forEach(function (x) { var d = u.el('div', '', null, rc); u.el('small', '', x[0], d); u.el('strong', '', x[1], d); });
+      [['Étoiles', total.etoiles + ' / ' + (P * 3)], ['Pièces d’or', '+' + total.pieces], ['Erreurs', String(total.erreurs)]].concat(total.bonus ? [['Bonus du test', '+' + total.bonus]] : []).forEach(function (x) { var d = u.el('div', '', null, rc); u.el('small', '', x[0], d); u.el('strong', '', x[1], d); });
       u.son('victoire'); boulon.dire('L’étage s’allume. La Machine ronronne un peu plus fort.', { humeur: 'content' });
       if (LM.ecrans && LM.ecrans.aller && !opts.local) action('Retour à La Machine ▸', function () { LM.ecrans.aller('hub'); });
       else action('Rejouer l’étage', function () { total = { etoiles: 0, pieces: 0, erreurs: 0 }; demarrerPanne(0); });
@@ -264,7 +293,7 @@ window.LM = window.LM || {};
       ouvrir: function (racine, params) {
         params = params || {};
         racine.innerHTML = '';
-        session = E.jouer(racine, params.etage || params.id || (LM.etages.liste()[0] || {}).id, { panne: params.panne });
+        session = E.jouer(racine, params.etage || params.id || (params.numero ? 'etage' + params.numero : null) || (LM.etages.liste()[0] || {}).id, { panne: params.panne });
       },
       fermer: function () { if (session) session.detruire(); session = null; }
     });

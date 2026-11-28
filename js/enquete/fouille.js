@@ -370,6 +370,7 @@ window.LM = window.LM || {};
       var bScan = u.el('button', 'en-btn', 'Scanner', barre); bScan.title = 'Le scanner montre les forces sur une pièce';
       var bHint = u.el('button', 'en-btn', 'Un indice ?', barre);
       if (ctx.sansIndice) bHint.style.display = 'none';
+      if (panne.sansScanner) bScan.style.display = 'none';
       var compte = u.el('div', 'en-compte', '', barre);
       var zone = u.el('div', 'en-scene-zone', null, col);
       var cadre = u.el('div', 'en-canvas-cadre', null, zone);
@@ -383,7 +384,7 @@ window.LM = window.LM || {};
       var vide = u.el('div', 'en-vide', 'Explore la scène : survole les objets et clique sur ce qui te semble louche.', liste);
       var total = indices.length, requis = panne.minimum != null ? panne.minimum : indices.filter(function (i) { return !i.leurre; }).length;
 
-      function majCompte() { compte.textContent = 'INDICES ' + ordre.length + ' / ' + total; if (ctx.surCompte) ctx.surCompte(ordre.length, total, requis); }
+      function majCompte() { compte.textContent = 'INDICES ' + ordre.length + ' / ' + total + (requis < total ? ' · minimum ' + requis : ''); if (ctx.surCompte) ctx.surCompte(ordre.length, total, requis); }
       majCompte();
 
       function ajuster() {

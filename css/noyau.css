@@ -24,7 +24,7 @@
 
 * { box-sizing: border-box; }
 html {
-  font-size: calc(16px * var(--echelle));
+  font-size: calc(16px * var(--echelle) * var(--ajuste, 1));
   background: var(--fond);
   height: 100%;
 }
@@ -220,7 +220,7 @@ h1.lm-titre { font-size: 2rem; } h2.lm-titre { font-size: 1.5rem; } h3.lm-titre 
 @keyframes lm-replie { to { opacity: 0; transform: translateY(12px) scale(.96); } }
 
 /* ---------- toasts ---------- */
-.lm-toasts { position: fixed; top: 16px; right: 16px; z-index: 8000; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
+.lm-toasts { position: fixed; top: 78px; right: 16px; z-index: 8000; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
 .lm-toast {
   --c: var(--cyan); display: flex; align-items: center; gap: .7rem; max-width: 380px; padding: .7rem 1.1rem;
   background: rgba(11, 18, 32, .95); border: 1px solid var(--c); border-left: 6px solid var(--c); border-radius: 8px;

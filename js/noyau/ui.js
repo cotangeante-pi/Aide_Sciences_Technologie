@@ -17,6 +17,8 @@ window.LM = window.LM || {};
     aide: 'M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.5',
     fermer: 'M5 5l14 14M19 5L5 19', cadenas: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3',
     alerte: 'M12 3L2 20h20zM12 10v5M12 17.5v.5', engrenage: 'M12 9a3 3 0 100 6 3 3 0 000-6zM10 2h4l.6 3 2 .9 2.6-1.7 2.8 2.8-1.7 2.6.9 2 3 .6v4l-3 .6-.9 2 1.7 2.6-2.8 2.8-2.6-1.7-2 .9-.6 3h-4l-.6-3-2-.9-2.6 1.7-2.8-2.8 1.7-2.6-.9-2-3-.6v-4l3-.6.9-2-1.7-2.6 2.8-2.8 2.6 1.7 2-.9z',
+    plus: 'M12 5v14M5 12h14', moins: 'M5 12h14', ensemble: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+    trophee: 'M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a3 3 0 003 3M16 6h4v1a3 3 0 01-3 3M12 13v4M8 20h8M9 17h6', eclair: 'M13 2L4 14h7l-1 8 9-12h-7z', chrono: 'M12 6a8 8 0 100 16 8 8 0 000-16zM12 10v5l3 2M9 2h6',
     maison: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6', accueil: 'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6'
   };
   var PLEINES = { jouer: 1 };
@@ -153,7 +155,7 @@ window.LM = window.LM || {};
       var t = typeof texte === 'function' ? texte() : texte;
       if (!t) return;
       if (!bulleInfo) { bulleInfo = el('div', 'lm-infobulle'); bulleInfo.setAttribute('role', 'tooltip'); document.body.appendChild(bulleInfo); }
-      bulleInfo.textContent = t; bulleInfo.classList.add('lm-visible'); placer(e);
+      bulleInfo.textContent = t; bulleInfo._cible = cible; bulleInfo.classList.add('lm-visible'); placer(e);
     }
     function placer(e) {
       if (!bulleInfo) return;
@@ -173,6 +175,11 @@ window.LM = window.LM || {};
     cible.addEventListener('click', cacher);
     return cible;
   }
+
+  /* une infobulle ne doit jamais rester collée quand son élément disparaît (changement d'écran, fenêtre fermée) */
+  function cacherInfobulle() { if (bulleInfo) bulleInfo.classList.remove('lm-visible'); }
+  document.addEventListener('mousemove', function () { if (bulleInfo && bulleInfo.classList.contains('lm-visible') && bulleInfo._cible && !bulleInfo._cible.isConnected) cacherInfobulle(); }, true);
+  if (LM.sur) LM.sur('ecran', cacherInfobulle);
 
   /* ---------- réglages ---------- */
   /* LM.ui.interrupteur(valeur, surChangement(bool)) → <button role=switch> */

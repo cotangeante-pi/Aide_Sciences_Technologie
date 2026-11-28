@@ -134,8 +134,7 @@ def main():
                 elif nom == "relier":
                     paires = [("Intrant", "Électricité"), ("Procédé", "Incandescence"), ("Extrant", "Lumière"), ("Commande", "Interrupteur")]
                     # d'abord une erreur
-                    page.locator(".en-c-g", has_text="Intrant").click(); page.locator(".en-c-d", has_text="Lumière").click()
-                    for g, d in paires[1:]:
+                    for g, d in [("Intrant", "Incandescence"), ("Procédé", "Électricité"), ("Extrant", "Lumière"), ("Commande", "Interrupteur")]:
                         page.locator(".en-c-g", has_text=g).click(); page.locator(".en-c-d", has_text=d).click(); page.wait_for_timeout(100)
                     page.get_by_role("button", name="Valider la réparation").click(); page.wait_for_timeout(500)
                     page.screenshot(path=CAP + "c4-32-relier-faux.png"); page.wait_for_timeout(1700)

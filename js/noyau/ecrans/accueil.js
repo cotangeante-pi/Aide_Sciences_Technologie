@@ -244,7 +244,7 @@ window.LM = window.LM || {};
     var commence = !!LM.etat.lire('profil.commence', false);
     function jouer() {
       LM.etat.ecrire('profil.commence', true);
-      LM.ecrans.aller('hub', { intro: true });
+      LM.ecrans.aller(LM.ecrans.existe('intro') ? 'intro' : 'hub', { intro: true });
     }
     var bContinuer = LM.ui.bouton('Continuer', function () { LM.ecrans.aller('hub'); }, { style: 'principal', grand: true, icone: 'continuer', desactive: !commence, titre: commence ? '' : 'Aucune partie en cours' });
     var bJouer = LM.ui.bouton(commence ? 'Nouvelle partie' : 'Jouer', function () {
