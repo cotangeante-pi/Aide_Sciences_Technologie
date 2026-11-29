@@ -480,7 +480,8 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
    // les autres bulles de la même case (pour ne pas les traverser)
    var autres=[];
    Array.prototype.forEach.call(par.querySelectorAll('.bulle'),function(o){ if(o!==b && getComputedStyle(o).position==='absolute'){ var m=o.clientWidth*.08, n=o.clientHeight*.08; autres.push({l:o.offsetLeft+m,r:o.offsetLeft+o.offsetWidth-m,t:o.offsetTop+n,b:o.offsetTop+o.offsetHeight-n}); } });
-   var gap=Math.max(fs*.9,W*.012), Lmin=fs*(pense?2.4:1.6), Lmax=Math.max(fs*6,W*.34), best=null;
+   var rv=parseFloat(xy[2]); if(!(rv>=0)) rv=9; /* rayon du visage en % de la largeur de la case : la pointe s'arrête avant */
+   var gap=Math.max(fs*.9,W*rv/100), Lmin=fs*(pense?2.4:1.2), Lmax=Math.max(fs*6,W*.34), best=null;
    for(var i=0;i<72;i++){
     var th=i/72*2*Math.PI, ax=cx+a*Math.cos(th), ay=cy+c*Math.sin(th);
     var dx=tx-ax, dy=ty-ay, d=Math.sqrt(dx*dx+dy*dy); if(d<1) continue;
