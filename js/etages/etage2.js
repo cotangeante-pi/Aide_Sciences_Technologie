@@ -114,7 +114,7 @@ window.LM = window.LM || {};
   var piliers = {
     id: 'piliers-presse', titre: 'Les piliers de la presse se sont écrasés',
     intro: 'Les piliers de la presse sont bombés et fissurés, et le plateau a descendu de 20 cm.',
-    boulonIntro: 'Des piliers qui se raccourcissent, c’est rare. Regarde-les de près.',
+    boulonIntro: 'Des piliers abîmés et un plateau qui descend. Regarde-les de près.',
     remarqueDebut: 'Regarde les piliers, le plateau, le mètre-ruban et l’étiquette sous la base. Le scanner te montrera les forces.',
     minimum: 5,
     scene: {

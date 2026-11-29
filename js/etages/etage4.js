@@ -144,7 +144,7 @@ window.LM = window.LM || {};
     ],
     diagnostic: {
       question: 'que manque-t-il à ce système pour qu’il fonctionne ?',
-      intro: 'Fais l’inventaire du système : intrants, procédé, extrants… et ce qui manque. Attention aux fausses pistes.',
+      intro: 'Fais l’inventaire du système, caractéristique par caractéristique, et repère ce qui manque. Attention aux fausses pistes.',
       explications: [
         { id: 'e-intrants', texte: 'Les intrants sont bien présents.', notions: ['c5-intrant'] },
         { id: 'e-procede', texte: 'Le procédé est intact.', notions: ['c5-procede'] },

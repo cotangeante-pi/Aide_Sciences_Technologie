@@ -218,7 +218,7 @@ window.LM = window.LM || {};
   var levier = {
     id: 'bras-levier', titre: 'Le bras ne soulève pas la caisse',
     intro: 'Le vérin pousse fort, le bout de la planche file en l’air… et la caisse de 40 kg ne décolle pas.',
-    boulonIntro: 'Un levier qui va vite, mais pas fort. Regarde où tout est placé.',
+    boulonIntro: 'Un levier qui ne soulève rien. Regarde où tout est placé.',
     remarqueDebut: 'Un levier a trois éléments : le point d’appui, la force motrice et la force résistante. Repère où est chacun, et surtout lequel est au milieu.',
     minimum: 5,
     scene: {

@@ -95,7 +95,7 @@ window.LM = window.LM || {};
   var porte = {
     id: 'porte-coulissante', titre: 'La porte coulissante est bloquée',
     intro: 'Le moteur tourne, les roues dentées aussi, mais la porte ne bouge pas d’un millimètre.',
-    boulonIntro: 'Une porte qui reste fermée. Ici, regarde du côté du mouvement.',
+    boulonIntro: 'Une porte qui reste fermée. Regarde ce que devient le mouvement du moteur.',
     remarqueDebut: 'Regarde ce qui sort du moteur, puis ce qui devrait bouger au bout de la chaîne.',
     minimum: 4,
     scene: {
@@ -193,8 +193,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var courroie = {
     id: 'courroie-patine', titre: 'La courroie patine',
-    intro: 'La meule tourne à moitié moins vite que le moteur, et ça sent le caoutchouc chaud.',
-    boulonIntro: 'Ça sent le chaud : quelque chose frotte ou glisse.',
+    intro: 'La meule tourne deux fois moins vite que le moteur, et ça sent le caoutchouc chaud.',
+    boulonIntro: 'Une odeur de chaud et une meule trop lente. Regarde le lien entre le moteur et la meule.',
     remarqueDebut: 'Compare ce qui tourne à l’entrée et à la sortie, et regarde la courroie de près.',
     minimum: 4,
     scene: {
@@ -280,7 +280,7 @@ window.LM = window.LM || {};
   var pompe = {
     id: 'pompe-piston', titre: 'La pompe au piston coincé',
     intro: 'La pompe ne pompe plus : ça force, ça chauffe, et le piston ne bouge pas.',
-    boulonIntro: 'Une pompe en panne : regarde les arbres et leur angle.',
+    boulonIntro: 'Une pompe en panne : regarde ce qui relie le moteur au piston.',
     remarqueDebut: 'Regarde le joint entre le moteur et la pompe, puis ce que fait le piston.',
     minimum: 4,
     scene: {

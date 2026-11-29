@@ -106,7 +106,7 @@ window.LM = window.LM || {};
   V("c2-cahier-des-charges", "Le cahier des charges est un dessin technique détaillé qui montre les pièces et les dimensions.", false, "Ça, c'est le schéma de construction. Le cahier des charges liste les besoins et les exigences.");
   Q("c2-cahier-des-charges", "Ton téléphone doit coûter moins de 500 $. Dans quel document écris-tu cette exigence financière ?", "Le cahier des charges", ["Le schéma de principe", "Le schéma de construction", "Le matériel"]);
   E("c2-schema-principe", ["Schéma de construction", "Cahier des charges", "Matériau"]);
-  Q("c2-schema-principe", "Qu'est-ce qu'un schéma de principe montre surtout ?", "Comment l'objet fonctionne (forces et mouvements)", ["Les dimensions exactes de chaque pièce", "Le prix de l'objet", "Les étapes pour le fabriquer"]);
+  Q("c2-schema-principe", "Qu'est-ce qu'un schéma de principe montre surtout ?", "Son fonctionnement (forces et mouvements)", ["Les dimensions exactes de chaque pièce", "Le prix de vente de l'objet", "Les étapes pour le fabriquer"]);
   V("c2-schema-principe", "Un schéma de principe est un dessin simplifié.", true, "Il explique le fonctionnement de l'objet de façon simplifiée.");
   E("c2-schema-construction", ["Schéma de principe", "Cahier des charges", "Matériau"]);
   V("c2-schema-construction", "Un schéma de construction montre les pièces, les dimensions et les matériaux nécessaires.", true);
@@ -154,7 +154,7 @@ window.LM = window.LM || {};
   Q("c3-deformation-permanente", "Quelle est la différence entre déformation élastique et déformation permanente ?", "Élastique : le matériau reprend sa forme ; permanente : il reste déformé",
     ["Élastique : le matériau reste déformé ; permanente : il reprend sa forme", "Élastique : le matériau se brise ; permanente : il reprend sa forme", "Il n'y a aucune différence"]);
   E("c3-rupture", ["Déformation permanente", "Déformation élastique", "Frottement"]);
-  Q("c3-rupture", "Quand la force exercée est trop grande, que finit-il par arriver au matériau ?", "Il se brise : c'est la rupture", ["Il reprend toujours sa forme initiale", "Il reste simplement déformé", "Il s'allonge sans limite"]);
+  Q("c3-rupture", "Quand la force exercée est trop grande, que finit-il par arriver au matériau ?", "Il se brise", ["Il reprend toujours sa forme", "Il reste simplement déformé", "Il s'allonge sans fin"]);
   I("c3-rupture", "Trouve l'intrus : lequel n'est PAS une conséquence sur les matériaux ?", "Torsion", ["Déformation élastique", "Déformation permanente", "Rupture"], "La torsion est un effet (contrainte) des forces, pas une conséquence sur le matériau.");
 
   /* ---------- Chapitre 4 ---------- */
@@ -246,7 +246,7 @@ window.LM = window.LM || {};
   Q("c8-thermique", "Quelle forme d'énergie est de la chaleur ?", "Thermique", ["Mécanique", "Lumineuse", "Électrique"]);
   V("c8-thermique", "L'énergie thermique est l'énergie transportée par la lumière.", false, "Ça, c'est l'énergie lumineuse.");
   E("c8-lumineuse", ["Énergie thermique", "Énergie mécanique", "Énergie électrique"]);
-  Q("c8-lumineuse", "Les rayons du soleil qui arrivent sur la Terre transportent quelle forme d'énergie ?", "Lumineuse", ["Thermique", "Mécanique", "Électrique"]);
+  Q("c8-lumineuse", "La lumière émise par l'écran d'une télévision transporte quelle forme d'énergie ?", "Lumineuse", ["Thermique", "Mécanique", "Électrique"]);
   V("c8-lumineuse", "L'énergie lumineuse est liée au déplacement des électrons dans un conducteur.", false, "Ça, c'est l'énergie électrique.");
   E("c8-electrique", ["Énergie mécanique", "Énergie thermique", "Énergie lumineuse"]);
   Q("c8-electrique", "L'énergie électrique est liée au déplacement de quoi ?", "Des électrons dans un conducteur", ["Des atomes d'uranium", "De la lumière dans l'air", "De l'eau dans un tuyau"]);
