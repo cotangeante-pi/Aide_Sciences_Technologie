@@ -104,8 +104,9 @@ html.lm-reduit .rl-etoile { transition: none; }
 /* téléphone (C1, audit 2026-11-28) : l'en-tête passe sur deux lignes */
 @media (max-width: 600px) {
   .rl-hud { flex-wrap: wrap; gap: 6px 8px; padding: 6px 10px; }
-  .rl-hud-titre { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; letter-spacing: .08em; }
-  .rl-stats { order: 5; flex: 1 1 auto; gap: 6px; font-size: .85rem; }
+  .rl-hud-titre { flex: 1 1 auto; min-width: 0; font-size: .78rem; letter-spacing: .06em; }
+  .rl-hud .lm-btn { font-size: .85rem; }
+  .rl-stats { order: 5; flex: 1 1 100%; gap: 6px; font-size: .85rem; }
   .rl-stat { padding: 3px 7px; }
   .rl-hud .lm-btn { min-height: 40px; padding-left: .7rem; padding-right: .7rem; }
   .rl-passer { order: 6; }

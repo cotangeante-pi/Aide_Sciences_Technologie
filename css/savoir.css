@@ -459,3 +459,11 @@
 .pg-faible-rangee .pg-notion { padding-left: .6rem; padding-right: .6rem; font-size: .9rem; }
 .pg-serie { padding: .2rem .5rem; font-size: .85rem; }
 @media (max-width: 599px) { .pg-col-d .pg-bloc:not(:first-child) { display: block; } .pg-col-d .pg-histo { display: block; } }
+
+/* téléphone (C2, 2026-11-28) : le titre de la révision passe sous le bouton Retour */
+@media (max-width: 600px) {
+  .rv-haut { flex-wrap: wrap; gap: .4rem .7rem; }
+  .rv-titre { order: 3; flex: 1 1 100%; }
+  .rv-titre h1 { font-size: 1.3rem; overflow-wrap: anywhere; }
+  .rv-sous { font-size: .8rem; }
+}
