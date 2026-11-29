@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz : L'univers technologique</title>
+<style>
+:root{
+  --fond:#0b1220;--fond2:#111b2e;--plan:#0e2a47;--ligne:#2b6ea6;--cyan:#35e0ff;--orange:#ff8a3d;
+  --vert:#3dff9a;--rouge:#ff4d5e;--jaune:#ffd23d;--texte:#e8f1ff;--texte2:#9fb3cf;
+  --police:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1200px 600px at 50% -10%,#16294a 0,var(--fond) 60%) var(--fond);color:var(--texte);font-family:var(--police);font-size:17px;line-height:1.4;min-height:100vh;min-height:100dvh;display:flex;justify-content:center}
+#app{width:100%;max-width:820px;padding:14px 16px 20px;display:flex;flex-direction:column}
+h1{margin:0;font-size:clamp(1.5rem,4.5vw,2.2rem);line-height:1.15;color:var(--cyan)}
+h1 small{display:block;color:var(--orange);font-size:.5em;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3em}
+h2{margin:.9rem 0 .5rem;font-size:1rem;color:var(--texte2);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.carte{background:linear-gradient(180deg,var(--fond2),#0d1626);border:1px solid var(--ligne);border-radius:14px;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.45);animation:entre .35s ease both}
+@keyframes entre{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.choix-grille{display:flex;flex-wrap:wrap;gap:8px}
+.puce{font:inherit;color:var(--texte);background:var(--plan);border:2px solid var(--ligne);border-radius:999px;padding:.5em 1em;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.puce:hover:not(:disabled){transform:translateY(-1px);border-color:var(--cyan)}
+.puce[aria-pressed="true"]{background:var(--cyan);color:#06121f;border-color:var(--cyan);font-weight:700}
+.puce:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px}
+.gros{font:inherit;font-weight:700;font-size:1.1rem;border:0;border-radius:12px;padding:.8em 1.6em;cursor:pointer;background:var(--orange);color:#1b0d00;transition:transform .15s,filter .2s;box-shadow:0 4px 0 #b4561c}
+.gros:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.gros:active{transform:translateY(2px);box-shadow:0 2px 0 #b4561c}
+.gros.sec{background:var(--plan);color:var(--texte);box-shadow:0 4px 0 #0a1b2e;border:2px solid var(--ligne)}
+.meilleur{color:var(--jaune);margin:.8rem 0 0;min-height:1.4em}
+.intro{color:var(--texte2);margin:.6rem 0 0}
+.barre-haut{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-weight:600}
+.barre-haut .score{color:var(--vert);white-space:nowrap}
+.barre-haut .num{color:var(--texte2);white-space:nowrap}
+.progres{flex:1;height:12px;background:var(--plan);border:1px solid var(--ligne);border-radius:99px;overflow:hidden}
+.progres i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--orange));transition:width .5s ease}
+.chap{color:var(--orange);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;margin:0 0 6px}
+.question{font-size:clamp(1.1rem,2.6vw,1.4rem);font-weight:600;margin:0 0 14px;line-height:1.3}
+.reps{display:grid;gap:9px}
+.rep{font:inherit;text-align:left;color:var(--texte);background:var(--plan);border:2px solid var(--ligne);border-radius:12px;padding:.7em .9em;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:54px;transition:transform .15s,background .25s,border-color .25s,opacity .3s}
+.rep .l{flex:none;width:2em;height:2em;border-radius:8px;background:#0b1a2d;border:1px solid var(--ligne);display:grid;place-items:center;font-weight:800;color:var(--cyan)}
+.rep:hover:not(:disabled){border-color:var(--cyan);transform:translateX(3px)}
+.rep:disabled{cursor:default}
+.rep.bon{background:#0f4a2f;border-color:var(--vert);animation:pop .35s ease}
+.rep.bon .l{background:var(--vert);color:#02170c;border-color:var(--vert)}
+.rep.mauvais{background:#51161f;border-color:var(--rouge);animation:secoue .35s ease}
+.rep.mauvais .l{background:var(--rouge);color:#220309;border-color:var(--rouge)}
+.rep.terne{opacity:.45}
+@keyframes pop{50%{transform:scale(1.025)}}
+@keyframes secoue{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.retour{margin-top:12px;border-radius:12px;padding:.7em .9em;border:1px solid var(--ligne);background:#0b1a2d;animation:entre .3s ease both}
+.retour b.ok{color:var(--vert)}.retour b.ko{color:var(--rouge)}
+.retour p{margin:.25em 0}
+.suite{margin-top:12px;display:flex;justify-content:flex-end}
+.pct{font-size:clamp(2.6rem,10vw,4rem);font-weight:800;color:var(--cyan);line-height:1}
+.scoreg{font-size:1.3rem;margin:.2rem 0 .4rem}
+.msg{color:var(--jaune);font-size:1.1rem;margin:.4rem 0 .8rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:.6rem 0}
+.rate{border-left:4px solid var(--rouge);background:#0b1a2d;border-radius:8px;padding:.6em .9em;margin:8px 0}
+.rate p{margin:.2em 0}.rate .q{font-weight:600}.rate .b{color:var(--vert)}.rate .t{color:var(--texte2);font-size:.92rem}
+.liste{max-height:none}
+.parfait{color:var(--vert);font-weight:600}
+.pied{margin-top:auto;padding-top:12px;color:var(--texte2);font-size:.8rem;text-align:center}
+@media (max-width:520px){body{font-size:16px}#app{padding:10px 12px 16px}.carte{padding:12px}.rep{min-height:50px}}
+@media (max-height:800px) and (min-width:700px){#app{padding-top:8px}.question{margin-bottom:10px}.rep{min-height:46px;padding:.5em .9em}.reps{gap:7px}.retour{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:8px 16px;font:14px system-ui,sans-serif"><a href="../" style="color:#9fb3cf;text-decoration:none">← Retour au projet</a></p>
+<div id="app"></div>
+<script>
+var CHAPITRES = [
+  "La technologie et les techniques",
+  "La conception d'un objet technique",
+  "Forces, contraintes et effets",
+  "Mouvements, liaisons et guidages",
+  "Le système technologique",
+  "Composantes et sous-systèmes",
+  "La gamme de fabrication",
+  "L'énergie et ses transformations",
+  "Les machines simples",
+  "Transmission du mouvement",
+  "Transformation du mouvement"
+];
+var BANQUE = [];
+function Q(c, q, ok, mal, e){ BANQUE.push({c:c, q:q, ok:ok, mal:mal, e:e}); }
+var DEF = "Quel mot correspond à : ";
+
+/* 1. Technologie et techniques */
+Q(0, DEF+"« Étude de l'ensemble des outils, des machines, des procédés et des techniques » ?", "La technologie", ["Le cahier des charges","La gamme de fabrication","Le schéma de principe"], "La technologie : étude de l'ensemble des outils, des machines, des procédés et des techniques.");
+Q(0, DEF+"« Méthodes et moyens pratiques utilisés pour fabriquer des objets ou réaliser un projet » ?", "Les techniques", ["La technologie","Les matières premières","Les contraintes"], "Les techniques : méthodes et moyens pratiques utilisés pour fabriquer des objets ou réaliser un projet.");
+Q(0, "Le soudage au laser, le moulage par injection plastique et le tressage sont des exemples de quoi ?", "De techniques", ["De matières premières","De formes d'énergie","De liaisons"], "Les techniques : méthodes et moyens pratiques utilisés pour fabriquer des objets. Exemples : le soudage au laser, le moulage par injection plastique ou le tressage.");
+Q(0, "L'étude de la robotique ou l'analyse des systèmes de télécommunication est un exemple de quoi ?", "De technologie", ["De gamme de fabrication","De guidage","De déformation"], "La technologie : étude de l'ensemble des outils, des machines, des procédés et des techniques. Exemple : l'étude de la robotique ou l'analyse des systèmes de télécommunication.");
+
+/* 2. Conception */
+Q(1, DEF+"« Document qui liste les besoins, les exigences techniques, financières et les contraintes à respecter » ?", "Le cahier des charges", ["Le schéma de principe","Le schéma de construction","La gamme de fabrication"], "Cahier des charges : document qui liste les besoins, les exigences techniques, financières et les contraintes à respecter.");
+Q(1, "Un document précise qu'un nouveau téléphone doit résister à l'eau jusqu'à 2 mètres et coûter moins de 500 $. De quel document s'agit-il ?", "D'un cahier des charges", ["D'un schéma de principe","D'un schéma de construction","D'une gamme de fabrication"], "Le cahier des charges liste les besoins, les exigences techniques, financières et les contraintes à respecter. Exemple : un téléphone qui résiste à l'eau jusqu'à 2 mètres et coûte moins de 500 $.");
+Q(1, DEF+"« Dessin simplifié qui explique le fonctionnement de l'objet (forces et mouvements) » ?", "Le schéma de principe", ["Le cahier des charges","Le schéma de construction","La gamme de fabrication"], "Schéma de principe : dessin simplifié qui explique le fonctionnement de l'objet (forces et mouvements).");
+Q(1, DEF+"« Dessin technique détaillé qui montre les pièces, les dimensions et les matériaux nécessaires » ?", "Le schéma de construction", ["Le schéma de principe","Le cahier des charges","La gamme de fabrication"], "Schéma de construction : dessin technique détaillé qui montre les pièces, les dimensions et les matériaux nécessaires.");
+Q(1, "Un croquis montre comment la gâchette d'un pistolet à eau pousse le piston pour éjecter l'eau. De quel document s'agit-il ?", "D'un schéma de principe", ["D'un schéma de construction","D'un cahier des charges","D'une gamme de fabrication"], "Le schéma de principe est un dessin simplifié qui explique le fonctionnement de l'objet (forces et mouvements), comme la gâchette qui pousse le piston.");
+Q(1, "Un plan en vue éclatée indique qu'il faut une vis en acier de 5 mm et un panneau de plastique de 10 cm. De quel document s'agit-il ?", "D'un schéma de construction", ["D'un schéma de principe","D'un cahier des charges","D'une gamme de fabrication"], "Le schéma de construction est un dessin technique détaillé qui montre les pièces, les dimensions et les matériaux nécessaires.");
+Q(1, DEF+"« Substance naturelle qui n'a pas encore été transformée » ?", "La matière première", ["Le matériau","Le matériel","L'extrant"], "Matière première : substance naturelle qui n'a pas encore été transformée.");
+Q(1, DEF+"« Substance transformée par l'humain, prête à être utilisée pour fabriquer un objet » ?", "Le matériau", ["La matière première","Le matériel","La composante"], "Matériau : substance transformée par l'humain, prête à être utilisée pour fabriquer un objet.");
+Q(1, DEF+"« Ensemble des outils, des machines et des instruments servant à la fabrication » ?", "Le matériel", ["Le matériau","La matière première","Le schéma de construction"], "Matériel : ensemble des outils, machines et instruments servant à la fabrication.");
+Q(1, "Le minerai de fer encore dans le sol est :", "Une matière première", ["Un matériau","Du matériel","Un schéma de principe"], "Le pétrole brut dans le sol, le minerai de fer ou le coton dans les champs sont des matières premières : substances naturelles qui n'ont pas encore été transformées.");
+Q(1, "Une barre d'aluminium est :", "Un matériau", ["Une matière première","Du matériel","Un cahier des charges"], "Un matériau est une substance transformée par l'humain, prête à être utilisée pour fabriquer un objet. Exemples : une feuille de plastique expansé, une barre d'aluminium ou un fil de nylon.");
+Q(1, "Une imprimante 3D, un tournevis électrique ou un fer à souder sont des exemples de :", "Matériel", ["Matière première","Matériaux","Schémas de principe"], "Le matériel est l'ensemble des outils, machines et instruments servant à la fabrication. Exemples : une imprimante 3D, un tournevis électrique, un établi de menuisier ou un fer à souder.");
+Q(1, "Le coton qui pousse dans les champs est :", "Une matière première", ["Un matériau","Du matériel","Une composante"], "Le coton dans les champs est une matière première : une substance naturelle qui n'a pas encore été transformée.");
+Q(1, "Un fil de nylon est :", "Un matériau", ["Une matière première","Du matériel","Une commande"], "Un fil de nylon est un matériau : une substance transformée par l'humain, prête à être utilisée pour fabriquer un objet.");
+
+/* 3. Forces */
+Q(2, DEF+"« Force qui tire sur un corps pour l'étirer » ?", "La tension (traction)", ["La compression","Le frottement","Le cisaillement"], "Tension (traction) : force qui tire sur un corps pour l'étirer.");
+Q(2, DEF+"« Force qui pousse sur un corps pour l'écraser » ?", "La compression", ["La tension (traction)","Le frottement","La torsion"], "Compression : force qui pousse sur un corps pour l'écraser.");
+Q(2, DEF+"« Force qui s'oppose au mouvement entre deux surfaces en contact » ?", "Le frottement", ["La tension (traction)","La compression","La flexion"], "Frottement : force qui s'oppose au mouvement entre deux surfaces en contact.");
+Q(2, "Les câbles métalliques qui soutiennent un pont suspendu subissent quelle force ?", "La tension (traction)", ["La compression","Le frottement","Le cisaillement"], "Tension (traction) : force qui tire sur un corps pour l'étirer. Exemple : la force exercée par les câbles métalliques qui soutiennent un pont suspendu.");
+Q(2, "Le poids du toit appuie verticalement sur les piliers en béton d'une maison. Quelle force les piliers subissent-ils ?", "La compression", ["La tension (traction)","Le frottement","Le cisaillement"], "Compression : force qui pousse sur un corps pour l'écraser. Exemple : le poids du toit qui appuie verticalement sur les piliers en béton d'une maison.");
+Q(2, "Les plaquettes de frein serrent le disque d'une voiture pour la stopper. Quelle force agit entre les plaquettes et le disque en mouvement ?", "Le frottement", ["La tension (traction)","La compression","Le cisaillement"], "Frottement : force qui s'oppose au mouvement entre deux surfaces en contact. Exemple : l'action des plaquettes de frein qui serrent le disque métallique.");
+Q(2, DEF+"« Augmentation de la longueur sous l'effet d'une tension » ?", "L'allongement", ["L'écrasement","La flexion","La torsion"], "Allongement : augmentation de la longueur sous l'effet d'une tension.");
+Q(2, DEF+"« Diminution d'une dimension sous l'effet d'une compression » ?", "L'écrasement", ["L'allongement","La flexion","Le cisaillement"], "Écrasement : diminution d'une dimension sous l'effet d'une compression.");
+Q(2, DEF+"« Courbure d'un objet sous l'effet d'une force perpendiculaire » ?", "La flexion", ["L'allongement","L'écrasement","La torsion"], "Flexion : courbure d'un objet sous l'effet d'une force perpendiculaire.");
+Q(2, DEF+"« Effet produit lorsque deux forces opposées effectuent un mouvement de rotation » ?", "La torsion", ["La flexion","Le cisaillement","L'allongement"], "Torsion : effet produit lorsque deux forces opposées effectuent un mouvement de rotation.");
+Q(2, DEF+"« Effet produit par deux forces parallèles opposées qui coupent ou déchirent » ?", "Le cisaillement", ["La torsion","La flexion","L'écrasement"], "Cisaillement : effet produit par deux forces parallèles opposées qui coupent ou déchirent.");
+Q(2, "Un plongeur saute avec un câble élastique de bungee attaché à ses chevilles. Au bas de la chute, quel effet de force le câble subit-il ?", "L'allongement", ["L'écrasement","La flexion","Le cisaillement"], "Allongement : augmentation de la longueur sous l'effet d'une tension. Exemple : un câble élastique de bungee qui s'étire au maximum.");
+Q(2, "On marche avec le pied sur une canette en aluminium vide. Quel effet de force subit-elle ?", "L'écrasement", ["L'allongement","La torsion","Le cisaillement"], "Écrasement : diminution d'une dimension sous l'effet d'une compression. Exemple : une canette en aluminium vide sur laquelle on marche.");
+Q(2, "Un plongeoir plie sous le poids d'un athlète prêt à sauter. Quel effet de force subit-il ?", "La flexion", ["L'allongement","L'écrasement","Le cisaillement"], "Flexion : courbure d'un objet sous l'effet d'une force perpendiculaire. Exemple : un plongeoir qui plie sous le poids d'un athlète.");
+Q(2, "On essore une serviette mouillée en tournant les mains en sens inverse. Quel effet de force subit-elle ?", "La torsion", ["La flexion","Le cisaillement","L'écrasement"], "Torsion : effet produit lorsque deux forces opposées effectuent un mouvement de rotation. Exemple : essorer manuellement une serviette mouillée.");
+Q(2, "Les lames d'une guillotine industrielle coupent une plaque de métal. Quel effet de force est en jeu ?", "Le cisaillement", ["La torsion","La flexion","L'écrasement"], "Cisaillement : effet produit par deux forces parallèles opposées qui coupent ou déchirent. Exemple : les lames d'une guillotine industrielle.");
+Q(2, "Quel effet est produit par une compression ?", "L'écrasement", ["L'allongement","La torsion","Le cisaillement"], "Écrasement : diminution d'une dimension sous l'effet d'une compression.");
+Q(2, "Quel effet est produit par une tension ?", "L'allongement", ["L'écrasement","La flexion","Le cisaillement"], "Allongement : augmentation de la longueur sous l'effet d'une tension.");
+Q(2, DEF+"« Le matériau change de forme temporairement et reprend sa forme initiale » ?", "La déformation élastique", ["La déformation permanente","La rupture","Le cisaillement"], "Déformation élastique : le matériau change de forme temporairement et reprend sa forme initiale.");
+Q(2, DEF+"« Le matériau reste déformé même après l'arrêt de la force » ?", "La déformation permanente", ["La déformation élastique","La rupture","La flexion"], "Déformation permanente : le matériau reste déformé même après l'arrêt de la force.");
+Q(2, DEF+"« Le matériau se brise car la force exercée est trop grande » ?", "La rupture", ["La déformation élastique","La déformation permanente","L'écrasement"], "Rupture : le matériau se brise car la force exercée est trop grande.");
+Q(2, "Un arc fléchit quand on tire la corde, puis redevient droit après le tir. Quelle conséquence sur le matériau ?", "Une déformation élastique", ["Une déformation permanente","Une rupture","Un cisaillement"], "Déformation élastique : le matériau change de forme temporairement et reprend sa forme initiale. Exemple : un arc de tir à l'arc.");
+Q(2, "La carrosserie d'une voiture reste enfoncée après un impact léger contre un poteau. Quelle conséquence sur le matériau ?", "Une déformation permanente", ["Une déformation élastique","Une rupture","Un allongement"], "Déformation permanente : le matériau reste déformé même après l'arrêt de la force. Exemple : la carrosserie qui reste enfoncée.");
+Q(2, "Une branche d'arbre sèche casse net sous le poids de la neige accumulée. Quelle conséquence sur le matériau ?", "Une rupture", ["Une déformation élastique","Une déformation permanente","Un allongement"], "Rupture : le matériau se brise car la force exercée est trop grande. Exemple : une branche d'arbre sèche qui casse net.");
+
+/* 4. Mouvements, liaisons, guidages */
+Q(3, DEF+"« Déplacement en ligne droite » ?", "La translation", ["La rotation","Le mouvement hélicoïdal","La flexion"], "Translation : déplacement en ligne droite.");
+Q(3, DEF+"« Déplacement circulaire autour d'un axe fixe » ?", "La rotation", ["La translation","Le mouvement hélicoïdal","La torsion"], "Rotation : déplacement circulaire autour d'un axe fixe.");
+Q(3, DEF+"« Combinaison d'une rotation et d'une translation le long du même axe » ?", "Le mouvement hélicoïdal", ["La translation seule","La rotation seule","Le cisaillement"], "Hélicoïdal : combinaison d'une rotation et d'une translation le long du même axe.");
+Q(3, "La cabine d'un ascenseur monte et descend le long de sa cage verticale. Quel type de mouvement fait-elle ?", "Une translation", ["Une rotation","Un mouvement hélicoïdal","Une torsion"], "Translation : déplacement en ligne droite. Exemple : la cabine d'un ascenseur le long de sa cage verticale.");
+Q(3, "Les pales d'une éolienne en fonctionnement font quel type de mouvement ?", "Une rotation", ["Une translation","Un mouvement hélicoïdal","Un cisaillement"], "Rotation : déplacement circulaire autour d'un axe fixe. Exemples : les pales d'une éolienne ou les aiguilles d'une horloge murale.");
+Q(3, "Le bouchon d'une bouteille d'eau que l'on tourne pour l'ouvrir monte en même temps. Quel type de mouvement fait-il ?", "Un mouvement hélicoïdal", ["Une flexion","Une compression","Un cisaillement"], "Hélicoïdal : combinaison d'une rotation et d'une translation le long du même axe. Exemple : le bouchon d'une bouteille d'eau que l'on tourne pour l'ouvrir.");
+Q(3, "Que signifie une liaison « fixe » entre deux pièces ?", "Aucun mouvement n'est possible entre elles", ["Les pièces peuvent bouger l'une par rapport à l'autre","On ne peut pas les séparer sans rien briser","On peut les séparer facilement"], "Fixe : aucun mouvement possible entre les pièces liées.");
+Q(3, "Que signifie une liaison « mobile » entre deux pièces ?", "Les pièces peuvent bouger l'une par rapport à l'autre", ["Aucun mouvement n'est possible entre elles","On ne peut pas les séparer sans rien briser","On les sépare toujours avec un outil"], "Mobile : les pièces peuvent bouger les unes par rapport aux autres.");
+Q(3, "Que signifie une liaison « permanente » entre deux pièces ?", "On ne peut pas les séparer sans endommager l'objet", ["Les pièces peuvent bouger l'une par rapport à l'autre","Les pièces se séparent facilement","Les pièces sont toujours en rotation"], "Permanente : on ne peut pas séparer les pièces sans endommager l'objet ou la liaison.");
+Q(3, "Que signifie une liaison « non permanente » entre deux pièces ?", "On peut les séparer facilement sans rien briser", ["On ne peut pas les séparer sans endommager l'objet","Aucun mouvement n'est possible entre elles","Les pièces sont soudées ensemble"], "Non permanente : les pièces peuvent être séparées facilement sans rien briser.");
+Q(3, "Deux morceaux de plastique sont soudés à chaud dans un boîtier de télécommande. Quelle liaison les unit ?", "Une liaison permanente", ["Une liaison non permanente","Une liaison mobile","Un guidage en rotation"], "Permanente : on ne peut pas séparer les pièces sans endommager l'objet ou la liaison. Exemple : deux morceaux de plastique soudés à chaud.");
+Q(3, "Les pieds d'une table en bois sont collés et vissés solidement au plateau. Quelle liaison les unit au plateau ?", "Une liaison fixe", ["Une liaison mobile","Un guidage en translation","Un mouvement de rotation"], "Fixe : aucun mouvement possible entre les pièces liées. Exemple : les pieds d'une table collés et vissés solidement au plateau.");
+Q(3, "Les deux branches métalliques d'une paire de pinces de cuisine sont reliées entre elles. Quelle liaison est-ce ?", "Une liaison mobile", ["Une liaison fixe","Un guidage hélicoïdal","Une déformation permanente"], "Mobile : les pièces peuvent bouger les unes par rapport aux autres. Exemple : les deux branches d'une paire de pinces de cuisine.");
+Q(3, DEF+"« Organe ou dispositif qui force une pièce mobile à suivre une trajectoire précise » ?", "Le guidage", ["La liaison fixe","La commande","Le procédé"], "Guidage : organe ou dispositif qui force une pièce mobile à suivre une trajectoire précise.");
+Q(3, "Les deux rainures métalliques latérales d'une fenêtre coulissante assurent un guidage de quel type ?", "En translation", ["En rotation","Hélicoïdal","En torsion"], "Exemple de guidage en translation : les deux rainures métalliques latérales d'une fenêtre coulissante.");
+Q(3, "L'axe central en acier qui passe au milieu de la roue d'une brouette assure un guidage de quel type ?", "En rotation", ["En translation","Hélicoïdal","En compression"], "Exemple de guidage en rotation : l'axe central en acier passant au milieu de la roue d'une brouette.");
+Q(3, "Les filets intérieurs gravés dans le goulot d'une bouteille de boisson gazeuse assurent un guidage de quel type ?", "Hélicoïdal", ["En translation","En flexion","En cisaillement"], "Exemple de guidage hélicoïdal : les filets intérieurs gravés dans le goulot d'une bouteille de boisson gazeuse.");
+
+/* 5. Système */
+Q(4, DEF+"« Ensemble d'éléments assemblés pour accomplir une fonction précise » ?", "Un système", ["Un matériau","Une matière première","Un cahier des charges"], "Un système est un ensemble d'éléments assemblés pour accomplir une fonction précise.");
+Q(4, DEF+"« Ce que le système doit accomplir » ?", "La fonction globale", ["L'intrant","Le procédé","L'extrant"], "Fonction globale : ce que le système doit accomplir.");
+Q(4, DEF+"« Tout ce qui entre dans le système pour le faire fonctionner » ?", "L'intrant", ["L'extrant","Le procédé","La commande"], "Intrant : tout ce qui entre dans le système pour le faire fonctionner.");
+Q(4, DEF+"« Les actions ou transformations physiques ou chimiques réalisées par le système » ?", "Le procédé", ["L'intrant","L'extrant","La commande"], "Procédé : les actions ou transformations physiques ou chimiques réalisées par le système.");
+Q(4, DEF+"« Ce qui sort du système après son fonctionnement » ?", "L'extrant", ["L'intrant","Le procédé","La commande"], "Extrant : ce qui sort du système après son fonctionnement.");
+Q(4, DEF+"« Dispositif permettant de contrôler, d'allumer ou de régler le système » ?", "La commande", ["L'intrant","Le procédé","L'extrant"], "Commande : dispositif permettant de contrôler, d'allumer ou de régler le système.");
+Q(4, "Dans une cafetière électrique, l'eau froide, les grains de café moulus et l'électricité branchée au mur sont :", "Des intrants", ["Des extrants","Des commandes","Des procédés"], "Intrant : tout ce qui entre dans le système pour le faire fonctionner. Exemple : l'eau froide, les grains de café moulus et l'électricité branchée au mur.");
+Q(4, "Dans une cafetière électrique, le café liquide chaud, le marc de café usagé et la vapeur d'eau sont :", "Des extrants", ["Des intrants","Des commandes","Des procédés"], "Extrant : ce qui sort du système après son fonctionnement. Exemple : le café liquide chaud, le marc de café usagé et la vapeur d'eau.");
+Q(4, "Dans une cafetière électrique, le chauffage de l'eau suivi de l'infusion à travers le filtre de papier est :", "Le procédé", ["L'intrant","L'extrant","La commande"], "Procédé : les actions ou transformations réalisées par le système. Exemple : le chauffage de l'eau suivi de l'infusion à travers le filtre de papier.");
+Q(4, "Sur une cafetière électrique, le bouton-poussoir lumineux marche-arrêt est :", "La commande", ["L'intrant","Le procédé","L'extrant"], "Commande : dispositif permettant de contrôler, d'allumer ou de régler le système. Exemple : le bouton-poussoir lumineux marche-arrêt.");
+Q(4, "Quelle est la fonction globale d'une cafetière électrique ?", "Brasser du café chaud", ["Chauffer l'eau du robinet","Moudre les grains de café","Produire de la vapeur d'eau"], "Pour une cafetière électrique, la fonction globale est de brasser du café chaud.");
+Q(4, "Dans le système d'éclairage donné en exemple dans le cours, quel est l'intrant ?", "L'électricité", ["La lumière","L'interrupteur","L'éclairage"], "Système d'éclairage : fonction globale = éclairer ; intrant = électricité ; procédé = incandescence ; extrant = lumière ; commande = interrupteur.");
+Q(4, "Dans le système d'éclairage donné en exemple dans le cours, quel est l'extrant ?", "La lumière", ["L'électricité","L'interrupteur","L'incandescence"], "Système d'éclairage : fonction globale = éclairer ; intrant = électricité ; procédé = incandescence ; extrant = lumière ; commande = interrupteur.");
+Q(4, "Dans le système d'éclairage donné en exemple dans le cours, quelle est la commande ?", "L'interrupteur", ["L'électricité","La lumière","L'incandescence"], "Système d'éclairage : fonction globale = éclairer ; intrant = électricité ; procédé = incandescence ; extrant = lumière ; commande = interrupteur.");
+Q(4, "Dans le système d'éclairage donné en exemple dans le cours, quel est le procédé ?", "L'incandescence", ["L'électricité","La lumière","L'interrupteur"], "Système d'éclairage : fonction globale = éclairer ; intrant = électricité ; procédé = incandescence ; extrant = lumière ; commande = interrupteur.");
+
+/* 6. Composantes */
+Q(5, DEF+"« Pièce, mécanisme ou élément individuel qui fait partie d'un système » ?", "Une composante", ["Un sous-système","Un intrant","Un matériau"], "Composante : pièce, mécanisme ou élément individuel qui fait partie d'un système.");
+Q(5, DEF+"« Ensemble de composantes qui remplissent une fonction secondaire à l'intérieur d'un système plus grand » ?", "Un sous-système", ["Une composante","Un extrant","Une commande"], "Sous-système : ensemble de composantes qui remplissent une fonction secondaire à l'intérieur d'un système plus grand.");
+Q(5, "Le joint d'étanchéité en caoutchouc ou la résistance chauffante d'une bouilloire électrique sont :", "Des composantes", ["Des sous-systèmes","Des extrants","Des gammes de fabrication"], "Composante : pièce, mécanisme ou élément individuel qui fait partie d'un système. Exemple : le joint d'étanchéité en caoutchouc ou la résistance chauffante d'une bouilloire électrique.");
+Q(5, "Le système de distribution de glaçons automatique situé à l'intérieur d'un grand réfrigérateur est :", "Un sous-système", ["Une composante","Un intrant","Un matériau"], "Sous-système : ensemble de composantes qui remplissent une fonction secondaire à l'intérieur d'un système plus grand. Exemple : le système de distribution de glaçons automatique d'un grand réfrigérateur.");
+
+/* 7. Gamme */
+Q(6, DEF+"« Document technique détaillant la suite d'étapes à suivre pour fabriquer une pièce spécifique » ?", "Une gamme de fabrication", ["Un cahier des charges","Un schéma de principe","Un schéma de construction"], "Une gamme de fabrication est un document technique détaillant la suite d'étapes à suivre pour fabriquer une pièce spécifique.");
+Q(6, DEF+"« Prendre les mesures sur le matériau brut et dessiner les lignes de repère » ?", "Le mesurage et traçage", ["L'usinage et formage","La finition","Le guidage"], "Mesurage et traçage : prendre les mesures sur le matériau brut et dessiner les lignes de repère.");
+Q(6, DEF+"« Couper, percer, plier ou façonner le matériau » ?", "L'usinage et formage", ["Le mesurage et traçage","La finition","La rupture"], "Usinage et formage : couper, percer, plier ou façonner le matériau.");
+Q(6, DEF+"« Poncer, peindre, décorer ou vérifier les dimensions finales » ?", "La finition", ["Le mesurage et traçage","L'usinage et formage","La commande"], "Finition : poncer, peindre, décorer ou vérifier les dimensions finales.");
+Q(6, "On utilise une équerre et un crayon de plomb pour tracer un rectangle de 10 cm par 20 cm sur une planche de contreplaqué. De quelle étape de la gamme s'agit-il ?", "Du mesurage et traçage", ["De l'usinage et formage","De la finition","Du guidage"], "Mesurage et traçage : prendre les mesures sur le matériau brut et dessiner les lignes de repère.");
+Q(6, "On utilise une scie sauteuse électrique pour suivre le trait rectangulaire tracé. De quelle étape de la gamme s'agit-il ?", "De l'usinage et formage", ["Du mesurage et traçage","De la finition","De la matière première"], "Usinage et formage : couper, percer, plier ou façonner le matériau.");
+Q(6, "On frotte les rebords coupés avec du papier de verre fin pour enlever les éclats de bois dangereux. De quelle étape de la gamme s'agit-il ?", "De la finition", ["Du mesurage et traçage","De l'usinage et formage","Du cahier des charges"], "Finition : poncer, peindre, décorer ou vérifier les dimensions finales.");
+Q(6, "Dans la gamme de fabrication du tablier de pont, quel matériel sert à couper le bois sur la ligne ?", "Une scie à bois", ["Une règle et un crayon","Un bloc à poncer","Un fer à souder"], "Dans la gamme du tablier de pont : opération 2.1, couper le bois sur la ligne avec une scie à bois (15 minutes).");
+Q(6, "Dans la gamme de fabrication du tablier de pont, quelles sont les dimensions du rectangle à tracer ?", "50 cm par 20 cm", ["10 cm par 20 cm","50 cm par 50 cm","20 cm par 20 cm"], "Dans la gamme du tablier de pont : opération 1.1, tracer un rectangle de 50 cm par 20 cm avec une règle et un crayon (5 minutes).");
+Q(6, "Dans la gamme de fabrication du tablier de pont, combien de temps est prévu pour couper le bois ?", "15 minutes", ["5 minutes","10 minutes","30 minutes"], "Dans la gamme du tablier de pont : 1.1 tracer = 5 minutes ; 2.1 couper le bois = 15 minutes ; 3.1 poncer les côtés = 10 minutes.");
+
+/* 8. Énergie */
+Q(7, DEF+"« Énergie liée au mouvement ou à la position d'un objet » ?", "L'énergie mécanique", ["L'énergie thermique","L'énergie lumineuse","L'énergie électrique"], "Mécanique : liée au mouvement ou à la position d'un objet.");
+Q(7, DEF+"« Énergie sous forme de chaleur » ?", "L'énergie thermique", ["L'énergie mécanique","L'énergie lumineuse","L'énergie électrique"], "Thermique : énergie sous forme de chaleur.");
+Q(7, DEF+"« Énergie transportée par la lumière » ?", "L'énergie lumineuse", ["L'énergie mécanique","L'énergie thermique","L'énergie électrique"], "Lumineuse : énergie transportée par la lumière.");
+Q(7, DEF+"« Énergie liée au déplacement des électrons dans un conducteur » ?", "L'énergie électrique", ["L'énergie mécanique","L'énergie thermique","L'énergie lumineuse"], "Électrique : liée au déplacement des électrons dans un conducteur.");
+Q(7, "L'eau qui s'écoule avec force du haut d'une chute d'eau naturelle possède quelle forme d'énergie ?", "Mécanique", ["Thermique","Lumineuse","Électrique"], "Mécanique : liée au mouvement ou à la position d'un objet. Exemple : l'eau qui s'écoule avec force du haut d'une chute d'eau naturelle.");
+Q(7, "Les éléments radiants en céramique d'un four grille-pain dégagent une chaleur intense. Quelle forme d'énergie est-ce ?", "Thermique", ["Mécanique","Lumineuse","Électrique"], "Thermique : énergie sous forme de chaleur. Exemple : la chaleur intense dégagée par les éléments radiants en céramique d'un four grille-pain.");
+Q(7, "Les diodes électroluminescentes d'un écran de télévision émettent des rayons de lumière. Quelle forme d'énergie est-ce ?", "Lumineuse", ["Mécanique","Thermique","Électrique"], "Lumineuse : énergie transportée par la lumière. Exemple : les rayons de lumière émis par les diodes électroluminescentes d'un écran de télévision.");
+Q(7, "Le courant circule de la prise murale jusqu'au bloc d'alimentation d'une console de jeu. Quelle forme d'énergie est-ce ?", "Électrique", ["Mécanique","Thermique","Lumineuse"], "Électrique : liée au déplacement des électrons dans un conducteur. Exemple : le courant circulant de la prise murale jusqu'au bloc d'alimentation d'une console de jeu.");
+Q(7, "Un panneau solaire photovoltaïque transforme quelle énergie en quelle énergie ?", "Lumineuse en électrique", ["Électrique en lumineuse","Thermique en mécanique","Mécanique en thermique"], "Un panneau solaire photovoltaïque transforme l'énergie lumineuse du soleil en énergie électrique.");
+Q(7, "Dans une centrale hydroélectrique, l'énergie mécanique de l'eau fait tourner les turbines. Quel élément génère l'énergie électrique ?", "L'alternateur", ["Le barrage","Le réacteur","Le générateur de vapeur"], "Une centrale hydroélectrique utilise l'énergie mécanique de l'eau pour faire tourner ses turbines et générer de l'énergie électrique par l'alternateur.");
+Q(7, "Dans la centrale thermique nucléaire du cours, quel élément reçoit l'énergie mécanique pour produire l'énergie électrique ?", "L'alternateur", ["Le réacteur","Le générateur de vapeur","L'uranium"], "Diagramme du cours : Uranium (énergie nucléaire) → Réacteur (énergie thermique) → Générateur de vapeur (énergie mécanique) → Alternateur → énergie électrique.");
+Q(7, "Dans la centrale thermique nucléaire du cours, quelle énergie le réacteur fournit-il au générateur de vapeur ?", "L'énergie thermique", ["L'énergie nucléaire","L'énergie mécanique","L'énergie électrique"], "Diagramme du cours : Uranium → (énergie nucléaire) → Réacteur → (énergie thermique) → Générateur de vapeur → (énergie mécanique) → Alternateur → énergie électrique.");
+Q(7, "Dans la centrale thermique nucléaire du cours, quelle énergie le générateur de vapeur fournit-il à l'alternateur ?", "L'énergie mécanique", ["L'énergie nucléaire","L'énergie thermique","L'énergie lumineuse"], "Diagramme du cours : Uranium → (énergie nucléaire) → Réacteur → (énergie thermique) → Générateur de vapeur → (énergie mécanique) → Alternateur → énergie électrique.");
+
+/* 9. Machines simples */
+Q(8, DEF+"« Dispositif mécanique comprenant peu de pièces qui permet de réduire la force nécessaire pour accomplir un travail » ?", "Une machine simple", ["Un système technologique","Un sous-système","Une composante"], "Une machine simple est un dispositif mécanique comprenant peu de pièces qui permet de réduire la force nécessaire pour accomplir un travail.");
+Q(8, DEF+"« Surface en pente qui réduit l'effort requis pour monter une charge » ?", "Le plan incliné", ["Le levier","La poulie","La roue"], "Plan incliné : surface en pente qui réduit l'effort requis pour monter une charge.");
+Q(8, "La rampe d'accès en métal à l'arrière d'un camion de livraison de meubles est :", "Un plan incliné", ["Un levier","Une poulie","Une roue"], "Plan incliné : surface en pente qui réduit l'effort requis pour monter une charge. Exemple : la rampe d'accès en métal d'un camion de livraison.");
+Q(8, "Une hache métallique sert à fendre des blocs de bois de chauffage. Quelle machine simple est-ce ?", "Un coin", ["Un levier","Une poulie","Une roue"], "Le coin (un plan incliné) : une hache métallique utilisée pour fendre des blocs de bois de chauffage.");
+Q(8, "Un tire-bouchon hélicoïdal s'enfonce sans effort dans un bouchon de liège. Quelle machine simple est-ce ?", "Une vis", ["Un levier","Une poulie","Une roue"], "La vis (un plan incliné) : un tire-bouchon hélicoïdal utilisé pour s'enfoncer sans effort dans un bouchon de liège.");
+Q(8, DEF+"« Pièce rigide pivotant autour d'un point d'appui fixe » ?", "Le levier", ["La poulie","La roue","Le plan incliné"], "Levier : pièce rigide pivotant autour d'un point d'appui fixe.");
+Q(8, "Un pied-de-biche en métal sert à arracher un vieux clou rouillé d'une planche. Quelle machine simple est-ce ?", "Un levier", ["Une poulie","Un plan incliné","Une roue"], "Levier : pièce rigide pivotant autour d'un point d'appui fixe. Exemple : un pied-de-biche en métal.");
+Q(8, DEF+"« Roue rainurée recevant une corde, facilitant le levage d'une charge en changeant la direction de la force » ?", "La poulie", ["Le levier","La roue","Le coin"], "Poulie : roue rainurée recevant une corde, facilitant le levage d'une charge en changeant la direction de la force.");
+Q(8, "Le mécanisme situé en haut d'un mât de drapeau permet de lever la bannière depuis le sol. Quelle machine simple est-ce ?", "Une poulie", ["Un levier","Une roue","Un plan incliné"], "Poulie : roue rainurée recevant une corde, facilitant le levage d'une charge en changeant la direction de la force. Exemple : le mécanisme en haut d'un mât de drapeau.");
+Q(8, DEF+"« Utilise la différence de taille entre l'axe et le tambour pour multiplier la force ou la distance » ?", "La roue", ["La poulie","Le levier","Le coin"], "Roue : utilise la différence de taille entre l'axe et le tambour pour multiplier la force ou la distance.");
+Q(8, "Le volant de direction d'un autobus facilite le virage des roues lourdes par le conducteur. Quelle machine simple est-ce ?", "Une roue", ["Une poulie","Un levier","Une vis"], "Roue : utilise la différence de taille entre l'axe et le tambour pour multiplier la force ou la distance. Exemple : le volant de direction d'un autobus.");
+Q(8, "En appliquant une force sur le contour d'une roue, on exerce indirectement une grande force sur l'essieu. De quel appareil de bateau est-ce le principe ?", "Du cabestan", ["Du cardan","Du pignon","De la bielle"], "En appliquant une force sur le contour de la roue, on peut exercer indirectement une grande force sur l'essieu. C'est le principe du cabestan.");
+Q(8, "Un levier possède toujours trois éléments clés. Quel est le nom du pivot ?", "Le point d'appui", ["La force motrice","La force résistante","Le frottement"], "Un levier a trois éléments : le point d'appui (le pivot), la force motrice (l'effort appliqué) et la force résistante (la charge à déplacer).");
+Q(8, "Dans un levier, comment s'appelle l'effort appliqué ?", "La force motrice", ["Le point d'appui","La force résistante","La force de frottement"], "Un levier a trois éléments : le point d'appui (le pivot), la force motrice (l'effort appliqué) et la force résistante (la charge à déplacer).");
+Q(8, "Dans un levier, comment s'appelle la charge à déplacer ?", "La force résistante", ["Le point d'appui","La force motrice","La force de tension"], "Un levier a trois éléments : le point d'appui (le pivot), la force motrice (l'effort appliqué) et la force résistante (la charge à déplacer).");
+Q(8, "Le nom d'un levier dépend toujours de quel élément ?", "De celui qui se trouve au milieu", ["De celui qui est à gauche","De la matière dont il est fait","De sa longueur totale"], "Le nom du levier dépend toujours de l'élément qui se trouve au milieu.");
+Q(8, "Dans quel levier le point d'appui est-il situé au milieu, entre la force motrice et la force résistante ?", "Le levier inter-appui", ["Le levier inter-résistant","Le levier inter-moteur","Le levier inter-roue"], "Levier inter-appui : le point d'appui est situé au milieu, entre la force motrice et la force résistante.");
+Q(8, "Dans quel levier la force résistante (la charge) est-elle située au milieu, entre le point d'appui et la force motrice ?", "Le levier inter-résistant", ["Le levier inter-appui","Le levier inter-moteur","Le levier inter-roue"], "Levier inter-résistant : la force résistante (la charge) est située au milieu, entre le point d'appui et la force motrice.");
+Q(8, "Dans quel levier la force motrice (l'effort) est-elle située au milieu, entre le point d'appui et la force résistante ?", "Le levier inter-moteur", ["Le levier inter-appui","Le levier inter-résistant","Le levier inter-roue"], "Levier inter-moteur : la force motrice (l'effort) est située au milieu, entre le point d'appui et la force résistante.");
+Q(8, "Une paire de ciseaux ou une balançoire à bascule sont des leviers de quel type ?", "Inter-appui", ["Inter-résistant","Inter-moteur","Inter-vis"], "Levier inter-appui : le point d'appui est au milieu. Exemples : une paire de ciseaux ou une balançoire à bascule.");
+Q(8, "Une brouette ou un casse-noix sont des leviers de quel type ?", "Inter-résistant", ["Inter-appui","Inter-moteur","Inter-vis"], "Levier inter-résistant : la charge est au milieu. Exemples : une brouette ou un casse-noix.");
+Q(8, "Une pince à épiler ou un bâton de hockey sont des leviers de quel type ?", "Inter-moteur", ["Inter-appui","Inter-résistant","Inter-vis"], "Levier inter-moteur : la force motrice (l'effort) est au milieu. Exemples : une pince à épiler ou un bâton de hockey.");
+Q(8, "Quel levier augmente la vitesse et l'amplitude du mouvement ?", "Le levier inter-moteur", ["Le levier inter-appui","Le levier inter-résistant","Le levier inter-roue"], "Levier inter-moteur : il augmente la vitesse et l'amplitude du mouvement.");
+
+/* 10. Transmission */
+Q(9, "Les mécanismes de transmission du mouvement ont quelle caractéristique ?", "Ils transmettent le même type de mouvement d'une pièce à une autre", ["Ils changent la rotation en translation","Ils transforment toujours un mouvement en chaleur","Ils arrêtent le mouvement des pièces"], "Les mécanismes de transmission transmettent le même type de mouvement d'une pièce à une autre.");
+Q(9, DEF+"« Deux roues lisses en contact direct qui tournent en sens inverse par adhérence » ?", "Les roues de friction", ["Les engrenages","Les poulies et courroie","Le cardan"], "Roues de friction : deux roues lisses en contact direct qui tournent en sens inverse par adhérence.");
+Q(9, DEF+"« Roues dentées s'emboîtant directement pour éviter tout glissement » ?", "Les engrenages", ["Les roues de friction","Les poulies et courroie","Le cardan"], "Engrenages : roues dentées s'emboîtant directement pour éviter tout glissement.");
+Q(9, DEF+"« Transmission de rotation entre des roues éloignées à l'aide d'une chaîne » ?", "Les roues dentées et chaîne", ["Les engrenages","Les roues de friction","Le cardan"], "Roues dentées et chaîne : transmission de rotation entre des roues éloignées à l'aide d'une chaîne.");
+Q(9, DEF+"« Transmission de rotation entre des roues lisses éloignées à l'aide d'une courroie flexible » ?", "Les poulies et courroie", ["Les roues dentées et chaîne","Les roues de friction","Les engrenages"], "Poulies et courroie : transmission de rotation entre des roues lisses éloignées à l'aide d'une courroie flexible.");
+Q(9, DEF+"« Permet de transmettre une rotation entre deux axes dont l'alignement change » ?", "Le cardan", ["Les engrenages","Les poulies et courroie","Les roues de friction"], "Cardan : permet de transmettre une rotation entre deux axes dont l'alignement change.");
+Q(9, "Le galet rotatif d'une dynamo de vélo tourne en appuyant contre le flanc en caoutchouc du pneu. Quel mécanisme de transmission est-ce ?", "Des roues de friction", ["Des engrenages","Des poulies et courroie","Un cardan"], "Roues de friction : deux roues lisses en contact direct qui tournent en sens inverse par adhérence. Exemple : le galet d'une dynamo de vélo.");
+Q(9, "Le mécanisme interne métallique d'une montre mécanique classique à aiguilles utilise quel mécanisme de transmission ?", "Des engrenages", ["Des roues de friction","Des poulies et courroie","Un cardan"], "Engrenages : roues dentées s'emboîtant directement pour éviter tout glissement. Exemple : le mécanisme interne d'une montre mécanique.");
+Q(9, "Le dérailleur d'un vélo relie le pédalier à la roue arrière. Quel mécanisme de transmission est-ce ?", "Des roues dentées et chaîne", ["Des engrenages","Des poulies et courroie","Un cardan"], "Roues dentées et chaîne : transmission de rotation entre des roues éloignées à l'aide d'une chaîne. Exemple : le système de dérailleur d'un vélo.");
+Q(9, "Une courroie en caoutchouc relie l'arbre d'un moteur électrique au tambour d'une sécheuse domestique. Quel mécanisme de transmission est-ce ?", "Des poulies et courroie", ["Des roues dentées et chaîne","Des roues de friction","Un cardan"], "Poulies et courroie : transmission de rotation entre des roues lisses éloignées à l'aide d'une courroie flexible. Exemple : la courroie reliant le moteur au tambour d'une sécheuse.");
+Q(9, "L'arbre d'entraînement sous un tracteur agricole relie le moteur aux outils de coupe mobiles. Quel mécanisme de transmission est-ce ?", "Un cardan", ["Des engrenages","Des roues de friction","Des poulies et courroie"], "Cardan : permet de transmettre une rotation entre deux axes dont l'alignement change. Exemple : l'arbre d'entraînement sous un tracteur agricole.");
+Q(9, "Deux poulies sont reliées par une courroie droite. Dans quel sens tournent-elles ?", "Dans le même sens", ["En sens inverse","L'une tourne, l'autre translate","L'une est toujours immobile"], "Avec une courroie droite, les deux poulies A et B tournent dans le même sens (horaire).");
+Q(9, "Deux poulies sont reliées par une courroie croisée. Dans quel sens tournent-elles ?", "En sens inverse", ["Dans le même sens","L'une tourne, l'autre translate","L'une est toujours immobile"], "Avec une courroie croisée, A tourne dans le sens horaire et B dans le sens anti-horaire : elles tournent en sens inverse.");
+
+/* 11. Transformation */
+Q(10, "Que fait un mécanisme de transformation du mouvement ?", "Il modifie la nature du mouvement", ["Il garde toujours le même type de mouvement","Il supprime le mouvement","Il ne marche qu'avec des liquides"], "Les mécanismes de transformation modifient la nature du mouvement lorsqu'il passe d'une pièce à une autre (par exemple une rotation en translation, ou inversement).");
+Q(10, "Dans un système à pignon et crémaillère, quel mouvement fait la crémaillère quand le pignon tourne ?", "Une translation", ["Une rotation","Un mouvement hélicoïdal","Une flexion"], "Pignon et crémaillère : la rotation du pignon se transforme en translation de la crémaillère. Ce système est réversible.");
+Q(10, "Le mécanisme de direction d'une automobile ou le système d'ouverture d'une barrière coulissante automatique utilisent quel système ?", "Le pignon et crémaillère", ["La vis et écrou","La bielle et manivelle","La came et tige-poussoir"], "Pignon et crémaillère : une roue dentée (le pignon) s'enclenche dans une barre dentée droite (la crémaillère). Exemple : le mécanisme de direction d'une automobile.");
+Q(10, "Un bâton de baume à lèvres que l'on tourne fait monter le produit. Quel système est utilisé ?", "La vis et écrou", ["Le pignon et crémaillère","La bielle et manivelle","La came et tige-poussoir"], "Vis et écrou : la rotation de la vis entraîne le déplacement en ligne droite (translation) de l'écrou. Exemple : un bâton de baume à lèvres que l'on tourne.");
+Q(10, "Les pistons à l'intérieur d'un moteur de voiture à essence ou les roues des anciennes locomotives à vapeur utilisent quel système ?", "La bielle et manivelle", ["La vis et écrou","La came et tige-poussoir","La vis sans fin et roue dentée (crémaillère)"], "Bielle et manivelle : transforme une rotation continue en une translation de va-et-vient (ou vice-versa). Exemples : les pistons d'un moteur de voiture à essence, les roues des anciennes locomotives à vapeur.");
+Q(10, "Les automates en bois dont les figurines montent et descendent utilisent quel système ?", "La came et tige-poussoir", ["Le pignon et crémaillère","La bielle et manivelle","La vis et écrou"], "Came et tige-poussoir : la rotation de la came se transforme en mouvement de va-et-vient linéaire de la tige. Exemple : les automates en bois ou les valves d'un moteur thermique.");
+Q(10, "Les systèmes lourds de levage de barrières de sécurité utilisent quel système ?", "La vis sans fin et roue dentée (crémaillère)", ["La bielle et manivelle","La came et tige-poussoir","Les roues de friction"], "Vis sans fin et roue dentée (crémaillère) : la rotation de la vis déplace la crémaillère en ligne droite. Exemples : réglage précis de machines industrielles, levage de barrières de sécurité.");
+Q(10, DEF+"« Une vis dont les filets ressemblent à une spirale infinie » ?", "Une vis sans fin", ["Une vis et écrou","Une came","Une bielle"], "Une vis sans fin est une vis dont les filets ressemblent à une spirale infinie ; elle s'engrène directement sur les dents d'une crémaillère rectiligne.");
+Q(10, "Dans le système à vis sans fin et roue dentée (crémaillère), que fait la crémaillère quand la vis tourne ?", "Elle se déplace en ligne droite", ["Elle tourne sur place","Elle fait un mouvement hélicoïdal","Elle reste immobile"], "La rotation de la vis déplace la crémaillère en ligne droite. Ce système est non réversible.");
+Q(10, "Lequel de ces systèmes est réversible ?", "Le pignon et crémaillère", ["La vis et écrou","La came et tige-poussoir","La vis sans fin et roue dentée (crémaillère)"], "Réversibles : pignon et crémaillère, bielle et manivelle. Non réversibles : vis et écrou, came et tige-poussoir, vis sans fin et roue dentée (crémaillère).");
+Q(10, "Lequel de ces systèmes est réversible ?", "La bielle et manivelle", ["La vis et écrou","La came et tige-poussoir","La vis sans fin et roue dentée (crémaillère)"], "Réversibles : pignon et crémaillère, bielle et manivelle. Non réversibles : vis et écrou, came et tige-poussoir, vis sans fin et roue dentée (crémaillère).");
+Q(10, "Lequel de ces systèmes n'est PAS réversible ?", "La vis et écrou", ["Le pignon et crémaillère","La bielle et manivelle","La poulie et corde"], "La vis et écrou est non réversible. Le pignon et crémaillère, la bielle et manivelle (et la poulie et corde du tableau) sont réversibles.");
+Q(10, "Lequel de ces systèmes n'est PAS réversible ?", "La came et tige-poussoir", ["Le pignon et crémaillère","La bielle et manivelle","La poulie et corde"], "La came et tige-poussoir est non réversible. Le pignon et crémaillère, la bielle et manivelle (et la poulie et corde du tableau) sont réversibles.");
+Q(10, "Lequel de ces systèmes n'est PAS réversible ?", "La vis sans fin et roue dentée (crémaillère)", ["Le pignon et crémaillère","La bielle et manivelle","La poulie et corde"], "La vis sans fin et roue dentée (crémaillère) est non réversible. Le pignon et crémaillère, la bielle et manivelle (et la poulie et corde du tableau) sont réversibles.");
+Q(10, "Une rotation continue se transforme en translation de va-et-vient grâce à une tige rigide reliée à un piston. De quel système s'agit-il ?", "De la bielle et manivelle", ["De la vis et écrou","De la came et tige-poussoir","Des roues de friction"], "Bielle et manivelle : une pièce rotative (la manivelle) est reliée à une tige rigide (la bielle), elle-même connectée à un piston. Système réversible.");
+
+/* ===== Jeu ===== */
+var CLE = "quiz-univers-techno-meilleur";
+var app = document.getElementById("app");
+var LETTRES = ["A","B","C","D"];
+var cfg = {chap:-1, nb:10};
+var etat = null;
+
+function melange(t){ var a=t.slice(), i, j, x; for(i=a.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e; }
+function lireMeilleurs(){ try{ return JSON.parse(localStorage.getItem(CLE)||"{}")||{}; }catch(e){ return {}; } }
+function ecrireMeilleur(k, v){ try{ var m=lireMeilleurs(); m[k]=v; localStorage.setItem(CLE, JSON.stringify(m)); }catch(e){} }
+function cleCfg(){ return cfg.chap+"|"+cfg.nb; }
+function dispo(){ return BANQUE.filter(function(q){ return cfg.chap<0 || q.c===cfg.chap; }); }
+
+function accueil(){
+  etat = null; app.innerHTML = "";
+  var c = el("div","carte");
+  var h = el("h1"); var s = el("small","","Révision · Sciences et technologie"); h.appendChild(s); h.appendChild(document.createTextNode("Quiz : L'univers technologique"));
+  c.appendChild(h);
+  c.appendChild(el("p","intro","Choisis un sujet et le nombre de questions. Après chaque réponse, tu vois la correction tirée du cours."));
+  c.appendChild(el("h2","","Sujet"));
+  var g1 = el("div","choix-grille"); g1.setAttribute("role","group"); g1.setAttribute("aria-label","Sujet");
+  var sujets = [{c:-1,t:"Tout le cours"}].concat(CHAPITRES.map(function(t,i){ return {c:i,t:(i+1)+". "+t}; }));
+  sujets.forEach(function(su){
+    var b = el("button","puce",su.t); b.type="button"; b.setAttribute("aria-pressed", cfg.chap===su.c ? "true":"false");
+    b.onclick = function(){ cfg.chap=su.c; if(cfg.nb>dispo().length && cfg.nb!==0) cfg.nb=0; accueil(); };
+    g1.appendChild(b);
+  });
+  c.appendChild(g1);
+  c.appendChild(el("h2","","Nombre de questions"));
+  var n = dispo().length;
+  var g2 = el("div","choix-grille"); g2.setAttribute("role","group"); g2.setAttribute("aria-label","Nombre de questions");
+  [10,20,0].forEach(function(v){
+    var b = el("button","puce", v===0 ? "Toutes ("+n+")" : String(v)); b.type="button";
+    var off = v>0 && v>=n; b.disabled = off;
+    b.setAttribute("aria-pressed", (cfg.nb===v || (cfg.nb>=n && v===0) ) && !off ? "true":"false");
+    b.onclick = function(){ cfg.nb=v; accueil(); };
+    g2.appendChild(b);
+  });
+  if(cfg.nb>0 && cfg.nb>=n) cfg.nb=0;
+  c.appendChild(g2);
+  var m = lireMeilleurs()[cleCfg()];
+  var mp = el("p","meilleur", m ? "Meilleur score (ce choix) : "+m.score+" / "+m.total+" ("+m.pct+" %)" : "Pas encore de meilleur score pour ce choix.");
+  c.appendChild(mp);
+  var go = el("button","gros","Commencer"); go.type="button"; go.id="go"; go.onclick = demarrer; c.appendChild(go);
+  app.appendChild(c);
+  app.appendChild(el("div","pied","Clavier : 1 à 4 ou A à D pour répondre, Entrée pour continuer."));
+  go.focus({preventScroll:true});
+}
+
+function demarrer(){
+  var liste = melange(dispo());
+  if(cfg.nb>0 && cfg.nb<liste.length) liste = liste.slice(0,cfg.nb);
+  lancer(liste, false);
+}
+function lancer(liste, revoir){
+  etat = { liste: liste, i:0, score:0, rates:[], repondu:false, revoir:revoir, ordre:null };
+  question();
+}
+
+function question(){
+  var q = etat.liste[etat.i];
+  var choix = melange([q.ok].concat(q.mal));
+  etat.ordre = choix; etat.repondu = false;
+  app.innerHTML = "";
+  var top = el("div","barre-haut");
+  top.appendChild(el("span","num","Question "+(etat.i+1)+" / "+etat.liste.length));
+  var pr = el("div","progres"); pr.setAttribute("role","progressbar"); pr.setAttribute("aria-valuemin","0"); pr.setAttribute("aria-valuemax", String(etat.liste.length)); pr.setAttribute("aria-valuenow", String(etat.i));
+  var bar = el("i"); pr.appendChild(bar); top.appendChild(pr);
+  top.appendChild(el("span","score","Score : "+etat.score));
+  app.appendChild(top);
+  var c = el("div","carte");
+  c.appendChild(el("p","chap",CHAPITRES[q.c]));
+  var qq = el("p","question",q.q); qq.id="enonce"; c.appendChild(qq);
+  var reps = el("div","reps"); reps.setAttribute("role","group"); reps.setAttribute("aria-labelledby","enonce");
+  choix.forEach(function(t,k){
+    var b = el("button","rep"); b.type="button";
+    b.appendChild(el("span","l",LETTRES[k])); b.appendChild(el("span","t",t));
+    b.onclick = function(){ repondre(k); };
+    reps.appendChild(b);
+  });
+  c.appendChild(reps);
+  var retour = el("div"); retour.id="retour"; retour.setAttribute("aria-live","polite"); c.appendChild(retour);
+  var suite = el("div","suite"); suite.id="suite"; c.appendChild(suite);
+  app.appendChild(c);
+  requestAnimationFrame(function(){ bar.style.width = (etat.i/etat.liste.length*100)+"%"; });
+}
+
+function repondre(k){
+  if(!etat || etat.repondu) return;
+  etat.repondu = true;
+  var q = etat.liste[etat.i];
+  var btns = app.querySelectorAll(".rep");
+  var bonne = etat.ordre.indexOf(q.ok);
+  var juste = (k===bonne);
+  btns.forEach(function(b,i){
+    b.disabled = true;
+    if(i===bonne) b.classList.add("bon");
+    else if(i===k) b.classList.add("mauvais");
+    else b.classList.add("terne");
+  });
+  if(juste) etat.score++; else etat.rates.push(q);
+  var r = document.getElementById("retour"); r.innerHTML=""; r.className="retour";
+  var p1 = el("p"); var gras = el("b", juste?"ok":"ko", juste ? "Bonne réponse !" : "Pas tout à fait."); p1.appendChild(gras);
+  if(!juste) p1.appendChild(document.createTextNode(" La bonne réponse est : "+LETTRES[bonne]+". "+q.ok+"."));
+  r.appendChild(p1); r.appendChild(el("p","",q.e));
+  var sc = app.querySelector(".barre-haut .score"); sc.textContent = "Score : "+etat.score;
+  var bar = app.querySelector(".progres i"); bar.style.width = ((etat.i+1)/etat.liste.length*100)+"%";
+  var dernier = etat.i+1>=etat.liste.length;
+  var nx = el("button","gros", dernier ? "Voir mon bilan" : "Question suivante"); nx.type="button"; nx.id="suivante";
+  nx.onclick = suivante;
+  document.getElementById("suite").appendChild(nx);
+  nx.focus({preventScroll:true});
+  if(nx.scrollIntoView) nx.scrollIntoView({block:"nearest"});
+}
+function suivante(){
+  if(!etat || !etat.repondu) return;
+  etat.i++;
+  if(etat.i>=etat.liste.length) bilan(); else question();
+}
+
+function bilan(){
+  var total = etat.liste.length, s = etat.score, pct = Math.round(s/total*100);
+  var nouveau = false;
+  if(!etat.revoir){
+    var m = lireMeilleurs()[cleCfg()];
+    if(!m || pct>m.pct || (pct===m.pct && s>m.score)){ nouveau = true; ecrireMeilleur(cleCfg(), {score:s,total:total,pct:pct}); }
+  }
+  app.innerHTML = "";
+  var c = el("div","carte");
+  c.appendChild(el("h1","","Bilan"));
+  c.appendChild(el("div","pct",pct+" %"));
+  c.appendChild(el("p","scoreg","Score : "+s+" / "+total));
+  var msg = pct===100 ? "Parfait ! Tu maîtrises ce sujet !" : pct>=80 ? "Excellent travail, continue comme ça !" : pct>=60 ? "Bien joué ! Encore un petit effort et ce sera parfait." : pct>=40 ? "Tu progresses. Relis les corrections ci-dessous et réessaie !" : "Pas de panique : relis le cours, puis reviens t'entraîner !";
+  c.appendChild(el("p","msg",msg));
+  if(nouveau) c.appendChild(el("p","meilleur","Nouveau meilleur score pour ce choix !"));
+  var a = el("div","actions");
+  var r1 = el("button","gros","Recommencer"); r1.type="button"; r1.id="recommencer";
+  r1.onclick = function(){ var l = melange(etat.revoir ? etat.liste : dispo()); if(!etat.revoir && cfg.nb>0 && cfg.nb<l.length) l=l.slice(0,cfg.nb); lancer(l, etat.revoir); };
+  a.appendChild(r1);
+  if(etat.rates.length){
+    var r2 = el("button","gros sec","Revoir seulement mes erreurs ("+etat.rates.length+")"); r2.type="button"; r2.id="erreurs";
+    var rates = etat.rates.slice();
+    r2.onclick = function(){ lancer(melange(rates), true); };
+    a.appendChild(r2);
+  }
+  var r3 = el("button","gros sec","Menu"); r3.type="button"; r3.id="menu"; r3.onclick = accueil; a.appendChild(r3);
+  c.appendChild(a);
+  if(etat.rates.length){
+    c.appendChild(el("h2","","Questions ratées"));
+    var L = el("div","liste");
+    etat.rates.forEach(function(q){
+      var d = el("div","rate");
+      d.appendChild(el("p","q",q.q)); d.appendChild(el("p","b","Bonne réponse : "+q.ok)); d.appendChild(el("p","t",q.e));
+      L.appendChild(d);
+    });
+    c.appendChild(L);
+  } else c.appendChild(el("p","parfait","Aucune erreur : bravo !"));
+  app.appendChild(c);
+  r1.focus({preventScroll:true}); window.scrollTo(0,0);
+}
+
+document.addEventListener("keydown", function(ev){
+  if(ev.ctrlKey||ev.metaKey||ev.altKey) return;
+  var k = ev.key;
+  if(etat && !etat.repondu && document.querySelector(".rep")){
+    var idx = "1234".indexOf(k); if(idx<0){ idx = "abcd".indexOf(k.toLowerCase()); if(k.length!==1) idx=-1; }
+    if(idx>=0 && idx<4){ ev.preventDefault(); repondre(idx); }
+  } else if(etat && etat.repondu && k==="Enter" && document.getElementById("suivante") && document.activeElement!==document.getElementById("suivante")){
+    ev.preventDefault(); suivante();
+  }
+});
+accueil();
+</script>
+</body>
+</html>
