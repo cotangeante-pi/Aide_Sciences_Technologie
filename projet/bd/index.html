@@ -31,18 +31,15 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
  font-family:"Comic Sans MS","Chalkboard SE","Marker Felt","Segoe Print","Trebuchet MS",sans-serif;
  font-size:max(10.5px,2.35cqw);z-index:2;box-shadow:2px 2px 0 rgba(0,0,0,.25)}
 .bulle.pense{border-radius:58% 42% 55% 45%/50% 55% 45% 50%;font-style:italic;font-weight:600;border-style:solid}
-/* pointe : un point d'ancrage sur le bord, tourné de --r */
-.pointe{position:absolute;width:0;height:0;transform-origin:0 0}
-.pointe.b{top:100%;transform:rotate(var(--r))}
-.pointe.t{top:0;transform:rotate(calc(180deg + var(--r)))}
-.pointe.l{left:0;transform:rotate(calc(90deg + var(--r)))}
-.pointe.r{left:100%;transform:rotate(calc(-90deg + var(--r)))}
+/* pointe : posée par le script de fin de page (data-vers="x,y" = cible en % de la case) ; le triangle part de (0,0), pointe vers le bas, longueur --L, tourné de --r */
+.pointe{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;transform:rotate(var(--r,0deg));display:none}
+.pointe.ok{display:block}
 .pointe::before,.pointe::after{content:"";position:absolute;left:-.8em;width:1.6em;top:0}
-.pointe::before{background:var(--encre);height:calc(1.5em + 3px);clip-path:polygon(0 0,100% 0,50% 100%)}
-.pointe::after{background:#fff;left:calc(-.8em + 3.5px);width:calc(1.6em - 7px);top:-2px;height:calc(1.5em - 1px);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pointe::before{background:var(--encre);height:calc(var(--L,1.5em) + 3px);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pointe::after{background:#fff;left:calc(-.8em + 3.5px);width:calc(1.6em - 7px);top:-2px;height:calc(var(--L,1.5em) - 1px);clip-path:polygon(0 0,100% 0,50% 100%)}
 .pense .pointe::before,.pense .pointe::after{clip-path:none;border-radius:50%;background:#fff;border:2px solid var(--encre)}
-.pense .pointe::before{width:.8em;height:.8em;left:-.4em;top:.35em}
-.pense .pointe::after{width:.5em;height:.5em;left:-.25em;top:1.25em}
+.pense .pointe::before{width:.8em;height:.8em;left:-.4em;top:calc(var(--L)*.28 - .4em)}
+.pense .pointe::after{width:.5em;height:.5em;left:-.25em;top:calc(var(--L)*.78 - .25em)}
 /* ---- fiche technique ---- */
 .fiche{margin-top:14px;border:4px solid var(--encre);background:#fff3c4;padding:14px 18px;font-family:"Segoe UI",system-ui,sans-serif}
 .fiche h3{margin:0 0 8px;font-family:"Comic Sans MS","Chalkboard SE",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:18px;background:var(--encre);color:#fff3c4;display:inline-block;padding:3px 12px}
@@ -150,44 +147,44 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
 <figure class="case c1" id="case1">
   <!-- cadrage de l'image : object-position (x% y%) -->
   <img src="img/planche01-case1.jpg" alt="Alice, Thomas et Félix devant l'affiche de la course" style="object-position:50% 50%">
-  <!-- BULLES de la case 1 : --x = gauche en %, --y = haut en %, --w = largeur en % ; la pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:30;--y:3;--w:20">Trois semaines.<span class="pointe b" style="left:85%;--r:25deg"></span></div><div class="bulle dit" style="--x:2;--y:12;--w:30">Une caisse à savon ! Ça descend, ça va vite, ça fait du bruit !<span class="pointe b" style="left:85%;--r:-10deg"></span></div>
+  <!-- BULLES de la case 1 : --x = gauche en %, --y = haut en %, --w = largeur en % ; data-vers="x,y" = où la pointe doit viser (bouche du personnage, en % de la case ; "hors" = voix hors champ, pas de pointe) -->
+  <div class="bulle dit" style="--x:30;--y:3;--w:20" data-vers="51,47">Trois semaines.<span class="pointe"></span></div><div class="bulle dit" style="--x:2;--y:12;--w:30" data-vers="34,60">Une caisse à savon ! Ça descend, ça va vite, ça fait du bruit !<span class="pointe"></span></div>
 </figure>
 <figure class="case c2" id="case2">
   <!-- cadrage de l'image : object-position (x% y%) -->
   <img src="img/planche01-case2.jpg" alt="Thomas rêve d'une caisse à savon" style="object-position:50% 50%">
-  <!-- BULLES de la case 2 : --x = gauche en %, --y = haut en %, --w = largeur en % ; la pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:47;--y:69;--w:51">On prend des planches, on scie, on visse, et on gagne !<span class="pointe t" style="left:12%;--r:35deg"></span></div><div class="bulle pense" style="--x:1;--y:2;--w:29">Quelle équipe de rêve...<span class="pointe b" style="left:80%;--r:-15deg"></span></div>
+  <!-- BULLES de la case 2 : --x = gauche en %, --y = haut en %, --w = largeur en % ; data-vers="x,y" = où la pointe doit viser (bouche du personnage, en % de la case ; "hors" = voix hors champ, pas de pointe) -->
+  <div class="bulle dit" style="--x:47;--y:69;--w:51" data-vers="40,62">On prend des planches, on scie, on visse, et on gagne !<span class="pointe"></span></div><div class="bulle pense" style="--x:1;--y:2;--w:29" data-vers="27,32">Quelle équipe de rêve...<span class="pointe"></span></div>
 </figure>
 <figure class="case c3" id="case3">
   <!-- cadrage de l'image : object-position (x% y%) -->
   <img src="img/planche01-case3.jpg" alt="Alice arrête Thomas, Félix sourit" style="object-position:50% 50%">
-  <!-- BULLES de la case 3 : --x = gauche en %, --y = haut en %, --w = largeur en % ; la pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:2;--y:3;--w:28">Réfléchir, c&#x27;est long...<span class="pointe b" style="left:80%;--r:-20deg"></span></div><div class="bulle dit" style="--x:29;--y:2;--w:25">Stop. D&#x27;abord, on réfléchit.<span class="pointe b" style="left:92%;--r:-30deg"></span></div><div class="bulle dit" style="--x:72;--y:20;--w:27">Moins long que de tout recommencer.<span class="pointe b" style="left:45%;--r:0deg"></span></div>
+  <!-- BULLES de la case 3 : --x = gauche en %, --y = haut en %, --w = largeur en % ; data-vers="x,y" = où la pointe doit viser (bouche du personnage, en % de la case ; "hors" = voix hors champ, pas de pointe) -->
+  <div class="bulle dit" style="--x:2;--y:3;--w:28" data-vers="33,48">Réfléchir, c&#x27;est long...<span class="pointe"></span></div><div class="bulle dit" style="--x:29;--y:2;--w:25" data-vers="56,48">Stop. D&#x27;abord, on réfléchit.<span class="pointe"></span></div><div class="bulle dit" style="--x:72;--y:20;--w:27" data-vers="82,60">Moins long que de tout recommencer.<span class="pointe"></span></div>
 </figure>
 <figure class="case c4" id="case4">
   <!-- cadrage de l'image : object-position (x% y%) -->
   <img src="img/planche01-case4.jpg" alt="Mamie Jo ouvre le portail de son garage" style="object-position:50% 50%">
-  <!-- BULLES de la case 4 : --x = gauche en %, --y = haut en %, --w = largeur en % ; la pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:2;--y:3;--w:34">Vous cherchez un endroit pour construire, les jeunes ?<span class="pointe b" style="left:88%;--r:-15deg"></span></div><div class="bulle dit" style="--x:40;--y:3;--w:22">Comment vous savez ?<span class="pointe b" style="left:75%;--r:0deg"></span></div><div class="bulle dit" style="--x:63;--y:3;--w:35">Un écureuil qui mime une scie au milieu de la rue, ça se remarque.<span class="pointe b" style="left:5%;--r:40deg"></span></div>
+  <!-- BULLES de la case 4 : --x = gauche en %, --y = haut en %, --w = largeur en % ; data-vers="x,y" = où la pointe doit viser (bouche du personnage, en % de la case ; "hors" = voix hors champ, pas de pointe) -->
+  <div class="bulle dit" style="--x:2;--y:3;--w:34" data-vers="38,41">Vous cherchez un endroit pour construire, les jeunes ?<span class="pointe"></span></div><div class="bulle dit" style="--x:40;--y:3;--w:22" data-vers="74,55">Comment vous savez ?<span class="pointe"></span></div><div class="bulle dit" style="--x:63;--y:3;--w:35" data-vers="38,41">Un écureuil qui mime une scie au milieu de la rue, ça se remarque.<span class="pointe"></span></div>
 </figure>
 <figure class="case c5" id="case5">
   <!-- cadrage de l'image : object-position (x% y%) -->
   <img src="img/planche01-case5.jpg" alt="Mamie Jo distribue des casques dans l'atelier" style="object-position:50% 50%">
-  <!-- BULLES de la case 5 : --x = gauche en %, --y = haut en %, --w = largeur en % ; la pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:24;--y:3;--w:27">C&#x27;est quoi, tout ça ?<span class="pointe b" style="left:30%;--r:10deg"></span></div><div class="bulle dit" style="--x:65;--y:2;--w:34">Des outils, des machines, des procédés, des techniques. Quand on étudie tout ça, ça s&#x27;appelle la technologie.<span class="pointe b" style="left:5%;--r:30deg"></span></div><div class="bulle dit" style="--x:1;--y:67;--w:44">Règle numéro un : casque, lunettes, gants. Règle numéro deux : les outils électriques, c&#x27;est moi.<span class="pointe r" style="top:40%;--r:-10deg"></span></div><div class="bulle dit" style="--x:73;--y:70;--w:25">Écrou n&#x27;a pas de règle. Il dort.<span class="pointe l" style="top:40%;--r:0deg"></span></div>
+  <!-- BULLES de la case 5 : --x = gauche en %, --y = haut en %, --w = largeur en % ; data-vers="x,y" = où la pointe doit viser (bouche du personnage, en % de la case ; "hors" = voix hors champ, pas de pointe) -->
+  <div class="bulle dit" style="--x:24;--y:3;--w:27" data-vers="21,36">C&#x27;est quoi, tout ça ?<span class="pointe"></span></div><div class="bulle dit" style="--x:65;--y:2;--w:34" data-vers="52,32">Des outils, des machines, des procédés, des techniques. Quand on étudie tout ça, ça s&#x27;appelle la technologie.<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:67;--w:44" data-vers="52,32">Règle numéro un : casque, lunettes, gants. Règle numéro deux : les outils électriques, c&#x27;est moi.<span class="pointe"></span></div><div class="bulle dit" style="--x:73;--y:70;--w:25" data-vers="52,32">Écrou n&#x27;a pas de règle. Il dort.<span class="pointe"></span></div>
 </figure>
 <figure class="case c6" id="case6">
   <!-- cadrage de l'image : object-position (x% y%) -->
   <img src="img/planche01-case6.jpg" alt="Mamie Jo montre une roue sur l'établi" style="object-position:50% 50%">
-  <!-- BULLES de la case 6 : --x = gauche en %, --y = haut en %, --w = largeur en % ; la pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:3;--w:29">Quelqu&#x27;un sait comment on appelle ce que je fais ?<span class="pointe r" style="top:70%;--r:-15deg"></span></div><div class="bulle dit" style="--x:59;--y:70;--w:21">Une soudure ?<span class="pointe r" style="top:40%;--r:-10deg"></span></div><div class="bulle dit" style="--x:69;--y:0;--w:30">Une soudure, c&#x27;est une méthode pratique pour fabriquer un objet. Une technique.<span class="pointe l" style="top:75%;--r:0deg"></span></div>
+  <!-- BULLES de la case 6 : --x = gauche en %, --y = haut en %, --w = largeur en % ; data-vers="x,y" = où la pointe doit viser (bouche du personnage, en % de la case ; "hors" = voix hors champ, pas de pointe) -->
+  <div class="bulle dit" style="--x:1;--y:3;--w:29" data-vers="42,41">Quelqu&#x27;un sait comment on appelle ce que je fais ?<span class="pointe"></span></div><div class="bulle dit" style="--x:59;--y:70;--w:21" data-vers="83,69">Une soudure ?<span class="pointe"></span></div><div class="bulle dit" style="--x:69;--y:0;--w:30" data-vers="42,41">Une soudure, c&#x27;est une méthode pratique pour fabriquer un objet. Une technique.<span class="pointe"></span></div>
 </figure>
 <figure class="case c7" id="case7">
   <!-- cadrage de l'image : object-position (x% y%) -->
   <img src="img/planche01-case7.jpg" alt="Félix tresse une corde, Thomas est emmêlé, Écrou joue" style="object-position:50% 50%">
-  <!-- BULLES de la case 7 : --x = gauche en %, --y = haut en %, --w = largeur en % ; la pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:29;--y:2;--w:34">Et le tressage ? Bravo ! Souder, tresser : des techniques. Les étudier : la technologie.<span class="pointe b" style="left:35%;--r:0deg"></span></div><div class="bulle dit" style="--x:70;--y:0;--w:29">Je peux étudier la technologie... en dehors de ma corde ?<span class="pointe b" style="left:15%;--r:30deg"></span></div><div class="bulle dit" style="--x:1;--y:2;--w:25;padding:.7em 1em">Quand tu seras libre : j&#x27;ai ça. Cet après-midi, ici ?<span class="pointe b" style="left:95%;--r:-10deg"></span></div><div class="bulle dit" style="--x:22;--y:73;--w:24">Je ferai du thé.<span class="pointe t" style="left:70%;--r:0deg"></span></div>
+  <!-- BULLES de la case 7 : --x = gauche en %, --y = haut en %, --w = largeur en % ; data-vers="x,y" = où la pointe doit viser (bouche du personnage, en % de la case ; "hors" = voix hors champ, pas de pointe) -->
+  <div class="bulle dit" style="--x:29;--y:2;--w:34" data-vers="hors">Et le tressage ? Bravo ! Souder, tresser : des techniques. Les étudier : la technologie.</div><div class="bulle dit" style="--x:70;--y:0;--w:29" data-vers="73,49">Je peux étudier la technologie... en dehors de ma corde ?<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:2;--w:25;padding:.7em 1em" data-vers="28,29">Quand tu seras libre : j&#x27;ai ça. Cet après-midi, ici ?<span class="pointe"></span></div><div class="bulle dit" style="--x:22;--y:73;--w:24" data-vers="hors">Je ferai du thé.</div>
 </figure>
  </div>
  <aside class="fiche">
@@ -203,38 +200,38 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
  <div class="grille">
 <figure class="case demi" id="p2case1">
   <div class="vue"><img src="img/planche02-case1.jpg" alt="Alice lit le règlement, Félix tient le crayon, Thomas mange une pomme, Écrou dort sur la feuille" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 1 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:3;--w:27">Article 1 : pas de moteur.<span class="pointe b" style="left:85%;--r:-45deg"></span></div><div class="bulle dit" style="--x:50;--y:2;--w:28">Même un tout petit ?<span class="pointe b" style="left:75%;--r:-10deg"></span></div><div class="bulle dit" style="--x:1;--y:47;--w:24">Même un tout petit.<span class="pointe r" style="top:35%;--r:15deg"></span></div>
+  <!-- BULLES de la case 1 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:3;--w:27" data-vers="47,34">Article 1 : pas de moteur.<span class="pointe"></span></div><div class="bulle dit" style="--x:50;--y:2;--w:28" data-vers="74,53">Même un tout petit ?<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:47;--w:24" data-vers="47,34">Même un tout petit.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p2case2">
   <div class="vue"><img src="img/planche02-case2.jpg" alt="Gros plan sur le règlement de la course, avec ses petits dessins" style="object-position:50% 50%"><span class="etiq " style="--x:57;--y:19;--rot:-8deg">2 m max</span><span class="etiq " style="--x:47;--y:37;--rot:-8deg">Freins</span><span class="etiq " style="--x:49;--y:49;--rot:-8deg">50 $</span><span class="etiq " style="--x:52;--y:58;--rot:-8deg">Casque</span><span class="etiq " style="--x:57;--y:70;--rot:-8deg">3 semaines</span><span class="etiq " style="--x:59;--y:82;--rot:-8deg">Les Fusées</span></div>
-  <!-- BULLES de la case 2 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:29">Max 2 mètres. Freins obligatoires. Budget : 50 $. Casque obligatoire.<span class="pointe b" style="left:30%;--r:-15deg"></span></div><div class="bulle dit" style="--x:71;--y:3;--w:28">50 $ ? Pour toute la voiture ?<span class="pointe b" style="left:20%;--r:10deg"></span></div><div class="bulle dit" style="--x:1;--y:60;--w:27">Pour toute la voiture.<span class="pointe b" style="left:60%;--r:-10deg"></span></div>
+  <!-- BULLES de la case 2 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:29" data-vers="hors">Max 2 mètres. Freins obligatoires. Budget : 50 $. Casque obligatoire.</div><div class="bulle dit" style="--x:71;--y:3;--w:28" data-vers="hors">50 $ ? Pour toute la voiture ?</div><div class="bulle dit" style="--x:1;--y:60;--w:27" data-vers="hors">Pour toute la voiture.</div>
 </figure>
 <figure class="case pf" id="p2case3">
   <div class="vue"><img src="img/planche02-case3.jpg" alt="Mamie Jo tient une tasse de thé, les trois amis la regardent, un point d&#x27;interrogation flotte au-dessus d&#x27;eux" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 3 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:1;--w:35">Ce règlement, c&#x27;est celui des autres. Et votre voiture, elle doit faire quoi ?<span class="pointe r" style="top:60%;--r:15deg"></span></div><div class="bulle dit" style="--x:45;--y:2;--w:24">Descendre la côte avec un pilote... et freiner !<span class="pointe b" style="left:80%;--r:5deg"></span></div><div class="bulle dit" style="--x:71;--y:80;--w:28">Et tourner, sinon elle finit dans le fossé.<span class="pointe t" style="left:35%;--r:0deg"></span></div>
+  <!-- BULLES de la case 3 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:1;--w:35" data-vers="37,38">Ce règlement, c&#x27;est celui des autres. Et votre voiture, elle doit faire quoi ?<span class="pointe"></span></div><div class="bulle dit" style="--x:45;--y:2;--w:24" data-vers="60,43">Descendre la côte avec un pilote... et freiner !<span class="pointe"></span></div><div class="bulle dit" style="--x:71;--y:80;--w:28" data-vers="88,59">Et tourner, sinon elle finit dans le fossé.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p2case4">
   <div class="vue"><img src="img/planche02-case4.jpg" alt="Alice écrit « Cahier des charges » sur une feuille neuve, Félix lit par-dessus son épaule" style="object-position:50% 50%"><span class="etiq enc" style="--x:46;--y:76;--rot:-4deg"><b>CAHIER DES CHARGES</b><br>Besoins</span></div>
-  <!-- BULLES de la case 4 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:38">Besoins : descendre la pente, freiner, tourner, transporter un pilote.<span class="pointe r" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:69;--y:30;--w:30">Ça, c&#x27;est pas un besoin, c&#x27;est un rêve.<span class="pointe b" style="left:70%;--r:-15deg"></span></div>
+  <!-- BULLES de la case 4 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:38" data-vers="53,50">Besoins : descendre la pente, freiner, tourner, transporter un pilote.<span class="pointe"></span></div><div class="bulle dit" style="--x:69;--y:30;--w:30" data-vers="hors">Ça, c&#x27;est pas un besoin, c&#x27;est un rêve.</div>
 </figure>
 <figure class="case demi" id="p2case5">
   <div class="vue"><img src="img/planche02-case5.jpg" alt="Alice écrit, Thomas tend la patte vers le crayon" style="object-position:50% 50%"><span class="etiq enc" style="--x:33;--y:66;--rot:-3deg"><b>CAHIER DES CHARGES</b><br>Exigences techniques<br>Exigences financières</span></div>
-  <!-- BULLES de la case 5 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:3;--w:25">Moins de 2 mètres. Moins de 50 $.<span class="pointe r" style="top:50%;--r:10deg"></span></div><div class="bulle dit" style="--x:55;--y:1;--w:43">Je rajoute : des flammes peintes dessus !<span class="pointe b" style="left:70%;--r:0deg"></span></div>
+  <!-- BULLES de la case 5 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:3;--w:25" data-vers="38,42">Moins de 2 mètres. Moins de 50 $.<span class="pointe"></span></div><div class="bulle dit" style="--x:55;--y:1;--w:43" data-vers="74,56">Je rajoute : des flammes peintes dessus !<span class="pointe"></span></div>
 </figure>
 <figure class="case pf" id="p2case6">
   <div class="vue"><img src="img/planche02-case6.jpg" alt="Mamie Jo pointe la dernière ligne de la feuille, Alice et Félix écoutent" style="object-position:50% 50%"><span class="etiq enc" style="--x:62;--y:84;--rot:-3deg"><b>CAHIER DES CHARGES</b><br>Contraintes</span></div>
-  <!-- BULLES de la case 6 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:33;--y:1;--w:25">Et ce qu&#x27;on ne peut pas changer, comment vous l&#x27;appelez ?<span class="pointe r" style="top:75%;--r:40deg"></span></div><div class="bulle dit" style="--x:1;--y:24;--w:20">Des contraintes ! Le temps, le règlement, la sécurité.<span class="pointe r" style="top:60%;--r:10deg"></span></div><div class="bulle dit" style="--x:38;--y:70;--w:26">On ne les discute pas : on les respecte.<span class="pointe t" style="left:30%;--r:0deg"></span></div>
+  <!-- BULLES de la case 6 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:33;--y:1;--w:25" data-vers="66,38">Et ce qu&#x27;on ne peut pas changer, comment vous l&#x27;appelez ?<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:24;--w:20" data-vers="32,41">Des contraintes ! Le temps, le règlement, la sécurité.<span class="pointe"></span></div><div class="bulle dit" style="--x:38;--y:70;--w:26" data-vers="45,48">On ne les discute pas : on les respecte.<span class="pointe"></span></div>
 </figure>
 <figure class="case pf" id="p2case7">
   <div class="vue"><img src="img/planche02-case7.jpg" alt="Les trois amis signent la feuille, Écrou dort dessus, Mamie Jo sourit" style="object-position:50% 50%"><span class="etiq enc" style="--x:30;--y:79;--rot:-2deg"><b>CAHIER DES CHARGES</b><br>Besoins · Exigences techniques<br>Exigences financières · Contraintes</span></div>
-  <!-- BULLES de la case 7 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:36;--y:2;--w:32">Besoins, exigences techniques et financières, contraintes : voilà votre cahier des charges.<span class="pointe r" style="top:60%;--r:0deg"></span></div><div class="bulle dit" style="--x:1;--y:24;--w:20">La patte d&#x27;Écrou fait office de signature officielle. Demain, on dessine !<span class="pointe r" style="top:60%;--r:5deg"></span></div><div class="bulle dit" style="--x:85;--y:82;--w:13">...mrrp.<span class="pointe l" style="top:40%;--r:-20deg"></span></div>
+  <!-- BULLES de la case 7 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:36;--y:2;--w:32" data-vers="77,25">Besoins, exigences techniques et financières, contraintes : voilà votre cahier des charges.<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:24;--w:20" data-vers="32,40">La patte d&#x27;Écrou fait office de signature officielle. Demain, on dessine !<span class="pointe"></span></div><div class="bulle dit" style="--x:85;--y:82;--w:13" data-vers="76,80">...mrrp.<span class="pointe"></span></div>
 </figure>
  </div>
  <aside class="fiche">
@@ -248,38 +245,38 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
  <div class="grille">
 <figure class="case pf" id="p3case1">
   <div class="vue"><img src="img/planche03-case1.jpg" alt="Félix, assis à la table, trace un dessin à la règle ; Alice, Thomas et Mamie Jo l&#x27;entourent" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 1 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:31;--y:2;--w:26">Je n&#x27;ai pas encore mes crayons de couleur : alors les flèches seront noires.<span class="pointe b" style="left:25%;--r:-10deg"></span></div><div class="bulle dit" style="--x:57;--y:2;--w:16">On va faire une œuvre d&#x27;art ?<span class="pointe b" style="left:30%;--r:15deg"></span></div><div class="bulle dit" style="--x:40;--y:78;--w:30">Non. On va faire comprendre.<span class="pointe t" style="left:15%;--r:0deg"></span></div>
+  <!-- BULLES de la case 1 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:31;--y:2;--w:26" data-vers="44,54">Je n&#x27;ai pas encore mes crayons de couleur : alors les flèches seront noires.<span class="pointe"></span></div><div class="bulle dit" style="--x:57;--y:2;--w:16" data-vers="59,47">On va faire une œuvre d&#x27;art ?<span class="pointe"></span></div><div class="bulle dit" style="--x:40;--y:78;--w:30" data-vers="44,54">Non. On va faire comprendre.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p3case2">
   <div class="vue"><img src="img/planche03-case2.jpg" alt="Gros plan sur un croquis : une voiture sur une pente et trois flèches noires" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 2 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:40">La voiture descend, elle avance, et le levier de frein appuie sur la roue.<span class="pointe b" style="left:60%;--r:10deg"></span></div><div class="bulle dit" style="--x:44;--y:3;--w:22">C&#x27;est tout ?<span class="pointe b" style="left:20%;--r:-10deg"></span></div><div class="bulle dit" style="--x:62;--y:66;--w:36">C&#x27;est le schéma de principe.<span class="pointe b" style="left:30%;--r:0deg"></span></div>
+  <!-- BULLES de la case 2 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:40" data-vers="hors">La voiture descend, elle avance, et le levier de frein appuie sur la roue.</div><div class="bulle dit" style="--x:44;--y:3;--w:22" data-vers="hors">C&#x27;est tout ?</div><div class="bulle dit" style="--x:62;--y:66;--w:36" data-vers="hors">C&#x27;est le schéma de principe.</div>
 </figure>
 <figure class="case demi" id="p3case3">
   <div class="vue"><img src="img/planche03-case3.jpg" alt="Thomas arrose une plante ; Félix montre un dessin d&#x27;arrosoir à pompe avec des flèches" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 3 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:38;--y:1;--w:32">C&#x27;est comme l&#x27;arrosoir à pompe : on appuie, ça pousse, l&#x27;eau sort.<span class="pointe b" style="left:85%;--r:15deg"></span></div><div class="bulle dit" style="--x:1;--y:3;--w:20">Pchiii !<span class="pointe b" style="left:50%;--r:10deg"></span></div><div class="bulle dit" style="--x:1;--y:64;--w:32">On y voit les forces et les mouvements, pas les mesures.<span class="pointe r" style="top:30%;--r:-10deg"></span></div>
+  <!-- BULLES de la case 3 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:38;--y:1;--w:32" data-vers="76,47">C&#x27;est comme l&#x27;arrosoir à pompe : on appuie, ça pousse, l&#x27;eau sort.<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:3;--w:20" data-vers="31,44">Pchiii !<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:64;--w:32" data-vers="76,47">On y voit les forces et les mouvements, pas les mesures.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p3case4">
   <div class="vue"><img src="img/planche03-case4.jpg" alt="Alice, perplexe, tient une feuille de dessin ; un point d&#x27;interrogation flotte au-dessus d&#x27;elle" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 4 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:3;--w:42">Combien de vis ? Quelle longueur de planche ?<span class="pointe b" style="left:70%;--r:-10deg"></span></div><div class="bulle dit" style="--x:1;--y:68;--w:28">Il me faut un deuxième dessin.<span class="pointe b" style="left:30%;--r:0deg"></span></div>
+  <!-- BULLES de la case 4 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:3;--w:42" data-vers="60,44">Combien de vis ? Quelle longueur de planche ?<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:68;--w:28" data-vers="hors">Il me faut un deuxième dessin.</div>
 </figure>
 <figure class="case demi" id="p3case5">
   <div class="vue"><img src="img/planche03-case5.jpg" alt="Félix dessine un plan en vue éclatée : plancher, essieux, roues, siège, volant et levier de frein séparés" style="object-position:50% 50%"><span class="etiq" style="--x:40;--y:90;--rot:0deg">plancher 150 × 45 cm</span><span class="etiq" style="--x:33;--y:55;--rot:0deg">contreplaqué 12 mm</span><span class="etiq" style="--x:68;--y:59;--rot:0deg">essieux alu 25 mm</span><span class="etiq" style="--x:22;--y:83;--rot:0deg">vis acier 5 mm</span></div>
-  <!-- BULLES de la case 5 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:1;--w:27">Pièces, dimensions, matériaux.<span class="pointe b" style="left:70%;--r:10deg"></span></div><div class="bulle dit" style="--x:30;--y:1;--w:32">Là, je peux faire ma liste de courses.<span class="pointe b" style="left:30%;--r:0deg"></span></div><div class="bulle dit" style="--x:64;--y:2;--w:34">C&#x27;est le schéma de construction.<span class="pointe b" style="left:30%;--r:0deg"></span></div>
+  <!-- BULLES de la case 5 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:1;--w:27" data-vers="37,45">Pièces, dimensions, matériaux.<span class="pointe"></span></div><div class="bulle dit" style="--x:30;--y:1;--w:32" data-vers="hors">Là, je peux faire ma liste de courses.</div><div class="bulle dit" style="--x:64;--y:2;--w:34" data-vers="37,45">C&#x27;est le schéma de construction.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p3case6">
   <div class="vue"><img src="img/planche03-case6.jpg" alt="Mamie Jo pose côte à côte le croquis et le plan et regarde Thomas par-dessus ses lunettes" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 6 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit pt" style="--x:1;--y:1;--w:29">Le premier, c&#x27;est le « comment ça marche ». Le deuxième, c&#x27;est le « comment on le fait ».<span class="pointe b" style="left:40%;--r:0deg"></span></div><div class="bulle dit" style="--x:1;--y:76;--w:24">Exactement.<span class="pointe t" style="left:70%;--r:-20deg"></span></div>
+  <!-- BULLES de la case 6 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit pt" style="--x:54;--y:1;--w:40" data-vers="70,40">Le premier, c&#x27;est le « comment ça marche ». Le deuxième, c&#x27;est le « comment on le fait ».<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:76;--w:24" data-vers="39,33">Exactement.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p3case7">
   <div class="vue"><img src="img/planche03-case7.jpg" alt="Thomas a dessiné une fusée couverte d&#x27;étoiles sur le plan ; Écrou est assis dessus, Mamie Jo rit au fond" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 7 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:1;--w:26">J&#x27;ai ajouté le côté... propulsion.<span class="pointe b" style="left:90%;--r:15deg"></span></div><div class="bulle dit" style="--x:38;--y:1;--w:28">On n&#x27;a pas de moteur, Thomas.<span class="pointe b" style="left:30%;--r:0deg"></span></div><div class="bulle dit pt" style="--x:70;--y:58;--w:29">Mardi, après l&#x27;école : fouille de mon fond d&#x27;atelier !<span class="pointe t" style="left:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 7 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:1;--w:26" data-vers="30,28">J&#x27;ai ajouté le côté... propulsion.<span class="pointe"></span></div><div class="bulle dit" style="--x:38;--y:1;--w:28" data-vers="50,35">On n&#x27;a pas de moteur, Thomas.<span class="pointe"></span></div><div class="bulle dit pt" style="--x:70;--y:58;--w:29" data-vers="82,22">Mardi, après l&#x27;école : fouille de mon fond d&#x27;atelier !<span class="pointe"></span></div>
 </figure>
  </div>
  <aside class="fiche">
@@ -295,38 +292,38 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
  <div class="grille">
 <figure class="case demi" id="p4case1">
   <div class="vue"><img src="img/planche04-case1.jpg" alt="Dans le fond de l&#x27;atelier aux étagères pleines, Alice lit sa liste et Thomas se frotte les pattes" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 1 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:2;--y:3;--w:29">Chasse aux trésors !<span class="pointe b" style="left:70%;--r:10deg"></span></div><div class="bulle dit" style="--x:36;--y:3;--w:26">Je prends tout !<span class="pointe b" style="left:25%;--r:-10deg"></span></div><div class="bulle dit" style="--x:50;--y:36;--w:40">Tu prends ce qui est sur la liste.<span class="pointe l" style="top:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 1 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:2;--y:3;--w:29" data-vers="29,47">Chasse aux trésors !<span class="pointe"></span></div><div class="bulle dit" style="--x:36;--y:3;--w:26" data-vers="43,63">Je prends tout !<span class="pointe"></span></div><div class="bulle dit" style="--x:50;--y:36;--w:40" data-vers="29,47">Tu prends ce qui est sur la liste.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p4case2">
   <div class="vue"><img src="img/planche04-case2.jpg" alt="Thomas traîne une grosse bûche vers Félix, sous un rayon de soleil" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 2 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:3;--w:22">Du bois !<span class="pointe b" style="left:70%;--r:10deg"></span></div><div class="bulle dit" style="--x:58;--y:3;--w:40">Un tronc d&#x27;arbre n&#x27;a pas encore été transformé.<span class="pointe b" style="left:70%;--r:10deg"></span></div><div class="bulle dit" style="--x:1;--y:66;--w:30">Pas ce tronc-là, c&#x27;est ma réserve de chauffage.<span class="pointe l" style="top:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 2 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:3;--w:22" data-vers="30,50">Du bois !<span class="pointe"></span></div><div class="bulle dit" style="--x:58;--y:3;--w:40" data-vers="81,52">Un tronc d&#x27;arbre n&#x27;a pas encore été transformé.<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:66;--w:30" data-vers="hors">Pas ce tronc-là, c&#x27;est ma réserve de chauffage.</div>
 </figure>
 <figure class="case pf" id="p4case3">
   <div class="vue"><img src="img/planche04-case3.jpg" alt="Trois paniers sur l&#x27;établi : dans le premier, une bûche, du coton, un caillou rouge et un flacon de pétrole brut ; Félix explique, patte levée" style="object-position:50% 50%"><span class="etiq pan" style="--x:28.5;--y:50;--w:11;--rot:-3deg">Matière<br>première</span><span class="etiq pan" style="--x:50.7;--y:40.5;--w:7.5;--rot:5deg">Matériau</span><span class="etiq pan" style="--x:67.2;--y:30.5;--w:7.5;--rot:4deg">Matériel</span></div>
-  <!-- BULLES de la case 3 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:38;--y:3;--w:34">Matière première : une substance naturelle, pas encore transformée.<span class="pointe b" style="left:93%;--r:35deg"></span></div><div class="bulle dit" style="--x:1;--y:76;--w:37">Et l&#x27;aluminium et le nylon de notre liste, ils viennent d&#x27;où ?<span class="pointe l" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:42;--y:76;--w:30">D&#x27;un minerai et de pétrole, transformés.<span class="pointe r" style="top:40%;--r:10deg"></span></div>
+  <!-- BULLES de la case 3 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:38;--y:3;--w:34" data-vers="79,53">Matière première : une substance naturelle, pas encore transformée.<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:76;--w:37" data-vers="hors">Et l&#x27;aluminium et le nylon de notre liste, ils viennent d&#x27;où ?</div><div class="bulle dit" style="--x:42;--y:76;--w:30" data-vers="79,53">D&#x27;un minerai et de pétrole, transformés.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p4case4">
   <div class="vue"><img src="img/planche04-case4.jpg" alt="Alice, calculatrice en main, place des échantillons dans les paniers de l&#x27;établi" style="object-position:50% 50%"><span class="etiq pan" style="--x:41.5;--y:69;--w:10;--rot:3deg">Matériau</span><span class="etiq enc prix" style="--x:62;--y:72;--rot:0deg">contreplaqué 15 $<br>barre 12 $ · corde 4 $<br>vis 6 $ = <b>37 $</b></span></div>
-  <!-- BULLES de la case 4 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:32">Matériau : une substance transformée, prête à servir.<span class="pointe r" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:36;--y:2;--w:24">Ça fait... 37 $.<span class="pointe l" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:78;--y:3;--w:21">Il en reste 13 pour les imprévus.<span class="pointe l" style="top:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 4 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:32" data-vers="65,36">Matériau : une substance transformée, prête à servir.<span class="pointe"></span></div><div class="bulle dit" style="--x:36;--y:2;--w:24" data-vers="hors">Ça fait... 37 $.</div><div class="bulle dit" style="--x:78;--y:3;--w:21" data-vers="65,36">Il en reste 13 pour les imprévus.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p4case5">
   <div class="vue"><img src="img/planche04-case5.jpg" alt="Thomas lève la perceuse électrique, Mamie Jo lui pose la patte sur l&#x27;épaule" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 5 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:35">Du matériel : les outils, les machines et les instruments.<span class="pointe b" style="left:90%;--r:-10deg"></span></div><div class="bulle dit" style="--x:38;--y:1;--w:30">Et la perceuse, qui l&#x27;utilise ?<span class="pointe b" style="left:45%;--r:10deg"></span></div><div class="bulle dit" style="--x:1;--y:74;--w:20">Vous.<span class="pointe r" style="top:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 5 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:35" data-vers="hors">Du matériel : les outils, les machines et les instruments.</div><div class="bulle dit" style="--x:38;--y:1;--w:30" data-vers="66,42">Et la perceuse, qui l&#x27;utilise ?<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:74;--w:20" data-vers="42,55">Vous.<span class="pointe"></span></div>
 </figure>
 <figure class="case pf" id="p4case6">
   <div class="vue"><img src="img/planche04-case6.jpg" alt="Dans la quincaillerie, Alice, Thomas et Félix poussent un chariot ; Thomas tient un klaxon rouge ; au rayon voisin, Rémi, Inès et Mme Roy choisissent des enjoliveurs" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 6 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:2;--y:1;--w:27">Thomas, c&#x27;est dans le budget ?<span class="pointe b" style="left:60%;--r:10deg"></span></div><div class="bulle dit" style="--x:32;--y:2;--w:20">C&#x27;est un besoin !<span class="pointe b" style="left:50%;--r:5deg"></span></div><div class="bulle dit" style="--x:52;--y:3;--w:26">Salut ! Nous, c&#x27;est les Fusées.<span class="pointe b" style="left:30%;--r:-10deg"></span></div>
+  <!-- BULLES de la case 6 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:2;--y:1;--w:27" data-vers="15,42">Thomas, c&#x27;est dans le budget ?<span class="pointe"></span></div><div class="bulle dit" style="--x:32;--y:2;--w:20" data-vers="30,47">C&#x27;est un besoin !<span class="pointe"></span></div><div class="bulle dit" style="--x:52;--y:3;--w:26" data-vers="64,58">Salut ! Nous, c&#x27;est les Fusées.<span class="pointe"></span></div>
 </figure>
 <figure class="case pf" id="p4case7">
   <div class="vue"><img src="img/planche04-case7.jpg" alt="De retour à l&#x27;atelier, les trois paniers sont remplis ; Écrou dort dans le panier du matériel, à côté de la scie ; Mamie Jo hausse un sourcil" style="object-position:50% 50%"><span class="etiq pan" style="--x:33;--y:63;--w:8;--rot:0deg">Matière<br>première</span><span class="etiq pan" style="--x:46.5;--y:65;--w:8;--rot:3deg">Matériau</span><span class="etiq pan" style="--x:63.5;--y:73;--w:8;--rot:3deg">Matériel</span></div>
-  <!-- BULLES de la case 7 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:2;--y:3;--w:26">Écrou est du matériel ?<span class="pointe b" style="left:70%;--r:10deg"></span></div><div class="bulle dit" style="--x:32;--y:3;--w:30">Écrou est un chat. Hors catégorie.<span class="pointe r" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:2;--y:33;--w:26">Samedi, on fabrique le plancher.<span class="pointe b" style="left:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 7 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:2;--y:3;--w:26" data-vers="hors">Écrou est du matériel ?</div><div class="bulle dit" style="--x:32;--y:3;--w:30" data-vers="73,36">Écrou est un chat. Hors catégorie.<span class="pointe"></span></div><div class="bulle dit" style="--x:2;--y:33;--w:26" data-vers="hors">Samedi, on fabrique le plancher.</div>
 </figure>
  </div>
  <aside class="fiche">
@@ -344,38 +341,38 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
  <div class="grille">
 <figure class="case demi" id="p5case1">
   <div class="vue"><img src="img/planche05-case1.jpg" alt="Alice devant le tableau noir, craie en main ; Thomas, casque, gants et lunettes, danse en brandissant sa scie ; le grand panneau de contreplaqué est sur l&#x27;établi" style="object-position:50% 50%"><span class="etiq craie" style="--x:10;--y:10;--rot:-2deg;--w:26">Gamme de<br>fabrication :<br>le plancher</span></div>
-  <!-- BULLES de la case 1 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit pt" style="--x:5;--y:34;--w:29">Pour fabriquer le plancher, on suit une gamme de fabrication.<span class="pointe r" style="top:30%;--r:0deg"></span></div><div class="bulle dit" style="--x:73;--y:1;--w:26">Comme en musique ?<span class="pointe b" style="left:40%;--r:15deg"></span></div><div class="bulle dit" style="--x:30;--y:68;--w:38">Une suite d&#x27;étapes. Pas de do-ré-mi.<span class="pointe t" style="left:15%;--r:-10deg"></span></div>
+  <!-- BULLES de la case 1 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit pt" style="--x:5;--y:34;--w:29" data-vers="43,32">Pour fabriquer le plancher, on suit une gamme de fabrication.<span class="pointe"></span></div><div class="bulle dit" style="--x:73;--y:1;--w:26" data-vers="72,39">Comme en musique ?<span class="pointe"></span></div><div class="bulle dit" style="--x:30;--y:68;--w:38" data-vers="43,32">Une suite d&#x27;étapes. Pas de do-ré-mi.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p5case2">
   <div class="vue"><img src="img/planche05-case2.jpg" alt="Thomas scie une chute serrée dans l&#x27;étau, sans trait tracé ; la chute tombe, coupée en biais" style="object-position:50% 50%"><span class="ono" style="--x:66;--y:40;--rot:-8deg">CRRR, CRRR</span></div>
-  <!-- BULLES de la case 2 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:28">Je coupe à l&#x27;instinct !<span class="pointe b" style="left:80%;--r:15deg"></span></div><div class="bulle dit" style="--x:62;--y:3;--w:32">TA-DAAA !<span class="pointe b" style="left:30%;--r:0deg"></span></div>
+  <!-- BULLES de la case 2 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:28" data-vers="47,37">Je coupe à l&#x27;instinct !<span class="pointe"></span></div><div class="bulle dit" style="--x:62;--y:3;--w:32" data-vers="47,37">TA-DAAA !<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p5case3">
   <div class="vue"><img src="img/planche05-case3.jpg" alt="Mamie Jo, les mains sur les hanches, Félix qui tient la chute en trapèze, Thomas qui se gratte la tête et Écrou assis sur l&#x27;établi" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 3 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:44;--y:2;--w:28">Thomas, quelle étape as-tu sautée ?<span class="pointe l" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:75;--y:2;--w:24">...Celle où on mesure ?<span class="pointe b" style="left:30%;--r:5deg"></span></div><div class="bulle dit" style="--x:50;--y:74;--w:34">Trop court d&#x27;un côté et en pente de l&#x27;autre.<span class="pointe l" style="top:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 3 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:44;--y:2;--w:28" data-vers="36,35">Thomas, quelle étape as-tu sautée ?<span class="pointe"></span></div><div class="bulle dit" style="--x:75;--y:2;--w:24" data-vers="70,52">...Celle où on mesure ?<span class="pointe"></span></div><div class="bulle dit" style="--x:50;--y:74;--w:34" data-vers="44,66">Trop court d&#x27;un côté et en pente de l&#x27;autre.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p5case4">
   <div class="vue"><img src="img/planche05-case4.jpg" alt="Alice trace avec une règle et un crayon un rectangle sur le grand panneau de contreplaqué" style="object-position:50% 50%"><span class="etiq num" style="--x:79;--y:52;--rot:0deg">1</span><span class="etiq enc" style="--x:56;--y:84;--rot:-7deg">150 cm × 45 cm</span></div>
-  <!-- BULLES de la case 4 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:32">Étape 1 : mesurage et traçage.<span class="pointe r" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:62;--y:3;--w:30">Je mesure deux fois.<span class="pointe b" style="left:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 4 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:32" data-vers="50,11">Étape 1 : mesurage et traçage.<span class="pointe"></span></div><div class="bulle dit" style="--x:62;--y:3;--w:30" data-vers="hors">Je mesure deux fois.</div>
 </figure>
 <figure class="case pf" id="p5case5">
   <div class="vue"><img src="img/planche05-case5.jpg" alt="Mamie Jo, casque, lunettes et gants, guide une machine d&#x27;atelier le long du trait ; Alice, Thomas et Félix regardent de loin, lunettes sur le nez" style="object-position:50% 50%"><span class="ono" style="--x:27;--y:79;--rot:-4deg">VRRRRR</span><span class="etiq num" style="--x:2;--y:80;--rot:0deg">2</span></div>
-  <!-- BULLES de la case 5 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:2;--y:3;--w:24">Les outils électriques, c&#x27;est moi !<span class="pointe b" style="left:80%;--r:10deg"></span></div><div class="bulle dit" style="--x:44;--y:2;--w:26">Étape 2 : usinage et formage.<span class="pointe b" style="left:85%;--r:25deg"></span></div><div class="bulle dit" style="--x:55;--y:72;--w:40">La scie sauteuse suit le trait comme un train sur ses rails !<span class="pointe t" style="left:70%;--r:10deg"></span></div>
+  <!-- BULLES de la case 5 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:2;--y:3;--w:24" data-vers="36,45">Les outils électriques, c&#x27;est moi !<span class="pointe"></span></div><div class="bulle dit" style="--x:44;--y:2;--w:26" data-vers="64,40">Étape 2 : usinage et formage.<span class="pointe"></span></div><div class="bulle dit" style="--x:55;--y:72;--w:40" data-vers="36,45">La scie sauteuse suit le trait comme un train sur ses rails !<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p5case6">
   <div class="vue"><img src="img/planche05-case6.jpg" alt="Thomas ponce les bords de la planche avec un bloc, dans un nuage de poussière ; Écrou éternue sur l&#x27;établi" style="object-position:50% 50%"><span class="etiq num" style="--x:4;--y:86;--rot:0deg">3</span></div>
-  <!-- BULLES de la case 6 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:26">Étape 3 : finition.<span class="pointe b" style="left:60%;--r:15deg"></span></div><div class="bulle dit" style="--x:48;--y:3;--w:22">Ça gratte !<span class="pointe l" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:74;--y:3;--w:24">ATCHOUM !<span class="pointe b" style="left:40%;--r:10deg"></span></div>
+  <!-- BULLES de la case 6 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:26" data-vers="hors">Étape 3 : finition.</div><div class="bulle dit" style="--x:48;--y:3;--w:22" data-vers="42,43">Ça gratte !<span class="pointe"></span></div><div class="bulle dit" style="--x:74;--y:3;--w:24" data-vers="69,52">ATCHOUM !<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p5case7">
   <div class="vue"><img src="img/planche05-case7.jpg" alt="Alice écrit au tableau noir un grand tableau à colonnes" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 7 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:40;--y:10;--w:44">Voilà la gamme : les étapes, le matériel, le temps.<span class="pointe l" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:50;--y:74;--w:28">Même moi ?<span class="pointe b" style="left:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 7 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:40;--y:10;--w:44" data-vers="27,47">Voilà la gamme : les étapes, le matériel, le temps.<span class="pointe"></span></div><div class="bulle dit" style="--x:50;--y:74;--w:28" data-vers="hors">Même moi ?</div>
 </figure>
 <div class="craie-tab pf" id="p5tableau"><div class="ct-titre">Gamme de fabrication : le plancher</div>
 <table><thead><tr><th>Nr.</th><th>Opération</th><th>Croquis</th><th>Matériel</th><th>Temps</th></tr></thead><tbody>
@@ -385,8 +382,8 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
 </tbody></table></div>
 <figure class="case pf" id="p5case8">
   <div class="vue"><img src="img/planche05-case8.jpg" alt="Le plancher posé sur deux chevalets ; Thomas l&#x27;admire, les pattes sur les hanches, Écrou couché dessus" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 8 : --x, --y, --w en % ; pointe : côté, position, rotation -->
-  <div class="bulle dit" style="--x:36;--y:3;--w:24">La gamme, c&#x27;est pas si bête.<span class="pointe l" style="top:50%;--r:0deg"></span></div><div class="bulle dit" style="--x:64;--y:3;--w:34">Demain matin, vous assemblez et on teste dans l&#x27;allée.<span class="pointe b" style="left:25%;--r:0deg"></span></div><div class="bulle dit" style="--x:38;--y:72;--w:22">ON TESTE ?<span class="pointe l" style="top:50%;--r:0deg"></span></div>
+  <!-- BULLES de la case 8 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) -->
+  <div class="bulle dit" style="--x:36;--y:3;--w:24" data-vers="29,45">La gamme, c&#x27;est pas si bête.<span class="pointe"></span></div><div class="bulle dit" style="--x:64;--y:3;--w:34" data-vers="hors">Demain matin, vous assemblez et on teste dans l&#x27;allée.</div><div class="bulle dit" style="--x:38;--y:72;--w:22" data-vers="29,45">ON TESTE ?<span class="pointe"></span></div>
 </figure>
  </div>
  <aside class="fiche">
@@ -405,43 +402,43 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
  <div class="grille">
 <figure class="case pf" id="p6case1">
   <div class="vue"><img src="img/planche06-case1.jpg" alt="Mamie Jo accroche un tableau noir sur le mur du garage ; Alice, Thomas et Félix, casques sur la tête, regardent la caisse posée dans l'allée" style="object-position:50% 50%"><div class="legende" style="--x:84.6;--y:21.8;--w:8.2;--rot:-5deg"><span><i style="background:#1f6bff"></i>traction</span><span><i style="background:#e5242b"></i>compression</span><span><i style="background:#ffd21f"></i>frottement</span><span><i style="background:#14a64a"></i>rotation</span><span><i style="background:#8e3ff0"></i>translation</span></div></div>
-  <!-- BULLES de la case 1 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:46;--y:2;--w:24">Sur terrain plat, au pas, casque obligatoire. Et on regarde les forces.<span class="pointe r" style="top:60%;--r:10deg"></span></div><div class="bulle dit" style="--x:30;--y:3;--w:15">Les forces, on les voit ?<span class="pointe b" style="left:45%;--r:20deg"></span></div><div class="bulle dit" style="--x:77;--y:1;--w:19">Aujourd&#x27;hui, oui.<span class="pointe b" style="left:40%;--r:5deg"></span></div>
+  <!-- BULLES de la case 1 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:46;--y:2;--w:24" data-vers="82,27">Sur terrain plat, au pas, casque obligatoire. Et on regarde les forces.<span class="pointe"></span></div><div class="bulle dit" style="--x:30;--y:3;--w:15" data-vers="40,49">Les forces, on les voit ?<span class="pointe"></span></div><div class="bulle dit" style="--x:77;--y:1;--w:19" data-vers="82,27">Aujourd&#x27;hui, oui.<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p6case2">
   <div class="vue"><img src="img/planche06-case2.jpg" alt="Alice et Félix tirent la caisse avec une corde de nylon ; Thomas regarde la corde de près" style="object-position:50% 50%"><svg class="fl" viewBox="0 0 700 382" preserveAspectRatio="none" aria-hidden="true"><path d="M300.0,311.0 L462.4,311.0" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M300.0,311.0 L462.4,311.0" fill="none" stroke="#1f6bff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="480.0,311.0 454.8,296.6 454.8,325.4" fill="#1f6bff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M372.0,210.0 L426.8,232.6" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M372.0,210.0 L426.8,232.6" fill="none" stroke="#1f6bff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="440.0,238.0 425.6,219.3 416.6,241.1" fill="#1f6bff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M445.0,243.0 L447.3,244.3 L449.6,245.6 L451.9,246.8 L454.2,248.1 L456.4,249.4 L458.6,250.8 L460.8,252.1 L463.0,253.4 L465.1,254.8 L467.2,256.1 L469.3,257.5 L471.4,258.8 L473.5,260.2 L475.5,261.6 L477.5,263.0 L479.5,264.4 L481.5,265.8 L483.4,267.2 L485.3,268.7 L487.2,270.1 L489.1,271.6 L491.0,273.0 L492.8,274.5 L494.6,276.0 L496.4,277.4 L498.2,278.9 L499.9,280.4 L501.6,282.0 L503.3,283.5 L494.4,275.4" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M445.0,243.0 L447.3,244.3 L449.6,245.6 L451.9,246.8 L454.2,248.1 L456.4,249.4 L458.6,250.8 L460.8,252.1 L463.0,253.4 L465.1,254.8 L467.2,256.1 L469.3,257.5 L471.4,258.8 L473.5,260.2 L475.5,261.6 L477.5,263.0 L479.5,264.4 L481.5,265.8 L483.4,267.2 L485.3,268.7 L487.2,270.1 L489.1,271.6 L491.0,273.0 L492.8,274.5 L494.6,276.0 L496.4,277.4 L498.2,278.9 L499.9,280.4 L501.6,282.0 L503.3,283.5 L494.4,275.4" fill="none" stroke="#1f6bff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="505.0,285.0 497.9,262.5 482.0,280.0" fill="#1f6bff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div>
-  <!-- BULLES de la case 2 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:53;--y:2;--w:25">La tension, ou traction.<span class="pointe b" style="left:15%;--r:5deg"></span></div><div class="bulle dit pt" style="--x:76;--y:2;--w:23">C&#x27;est l&#x27;allongement.<span class="pointe b" style="left:25%;--r:-10deg"></span></div><div class="bulle dit" style="--x:33;--y:81;--w:45">Et la corde, elle devient plus longue !<span class="pointe r" style="top:30%;--r:-30deg"></span></div>
+  <!-- BULLES de la case 2 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:53;--y:2;--w:25" data-vers="60,49">La tension, ou traction.<span class="pointe"></span></div><div class="bulle dit pt" style="--x:76;--y:2;--w:23" data-vers="60,49">C&#x27;est l&#x27;allongement.<span class="pointe"></span></div><div class="bulle dit" style="--x:33;--y:81;--w:45" data-vers="75,68">Et la corde, elle devient plus longue !<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p6case3">
   <div class="vue"><img src="img/planche06-case3.jpg" alt="Thomas s'assoit prudemment sur le plancher posé sur deux supports : il plie en forme de sourire" style="object-position:50% 50%"><svg class="fl" viewBox="0 0 700 382" preserveAspectRatio="none" aria-hidden="true"><path d="M455.0,112.0 L455.0,212.7" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M455.0,112.0 L455.0,212.7" fill="none" stroke="#e5242b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polygon points="455.0,232.0 470.7,204.4 439.3,204.4" fill="#e5242b" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M260.0,306.0 L266.0,308.2 L272.0,310.2 L278.0,312.1 L284.0,313.9 L290.0,315.4 L296.0,316.9 L302.0,318.2 L308.0,319.3 L314.0,320.3 L320.0,321.1 L326.0,321.8 L332.0,322.3 L338.0,322.7 L344.0,322.9 L350.0,323.0 L356.0,322.9 L362.0,322.7 L368.0,322.3 L374.0,321.8 L380.0,321.1 L386.0,320.3 L392.0,319.3 L398.0,318.2 L404.0,316.9 L410.0,315.4 L416.0,313.9 L422.0,312.1 L428.0,310.2 L434.0,308.2 L426.6,310.9" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M260.0,306.0 L266.0,308.2 L272.0,310.2 L278.0,312.1 L284.0,313.9 L290.0,315.4 L296.0,316.9 L302.0,318.2 L308.0,319.3 L314.0,320.3 L320.0,321.1 L326.0,321.8 L332.0,322.3 L338.0,322.7 L344.0,322.9 L350.0,323.0 L356.0,322.9 L362.0,322.7 L368.0,322.3 L374.0,321.8 L380.0,321.1 L386.0,320.3 L392.0,319.3 L398.0,318.2 L404.0,316.9 L410.0,315.4 L416.0,313.9 L422.0,312.1 L428.0,310.2 L434.0,308.2 L426.6,310.9" fill="none" stroke="#e5242b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="440.0,306.0 416.8,301.9 424.9,324.1" fill="#e5242b" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span class="ono" style="--x:3;--y:80;--rot:-6deg">CRRRK</span></div>
-  <!-- BULLES de la case 3 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:10;--y:3;--w:32">Eh... ça sourit en dessous de moi.<span class="pointe r" style="top:55%;--r:8deg"></span></div><div class="bulle dit" style="--x:66;--y:3;--w:32">C&#x27;est de la flexion.<span class="pointe b" style="left:75%;--r:-5deg"></span></div>
+  <!-- BULLES de la case 3 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:10;--y:3;--w:32" data-vers="54,37">Eh... ça sourit en dessous de moi.<span class="pointe"></span></div><div class="bulle dit" style="--x:66;--y:3;--w:32" data-vers="hors">C&#x27;est de la flexion.</div>
 </figure>
 <figure class="case demi" id="p6case4">
   <div class="vue"><img src="img/planche06-case4.jpg" alt="Deux scènes : une cale de bois tassée sous le plancher, et la botte de Mamie Jo qui écrase une canette" style="object-position:50% 50%"><svg class="fl" viewBox="0 0 700 382" preserveAspectRatio="none" aria-hidden="true"><path d="M215.0,118.0 L215.0,188.7" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M215.0,118.0 L215.0,188.7" fill="none" stroke="#e5242b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polygon points="215.0,208.0 230.7,180.4 199.3,180.4" fill="#e5242b" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M215.0,352.0 L215.0,281.3" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M215.0,352.0 L215.0,281.3" fill="none" stroke="#e5242b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polygon points="215.0,262.0 199.3,289.6 230.7,289.6" fill="#e5242b" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M400.0,118.0 L400.0,216.7" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M400.0,118.0 L400.0,216.7" fill="none" stroke="#e5242b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polygon points="400.0,236.0 415.7,208.4 384.3,208.4" fill="#e5242b" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M440.0,360.0 L440.0,331.3" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M440.0,360.0 L440.0,331.3" fill="none" stroke="#e5242b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><polygon points="440.0,312.0 424.3,339.6 455.7,339.6" fill="#e5242b" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span class="ono" style="--x:70;--y:84;--rot:-6deg">CLONK</span></div>
-  <!-- BULLES de la case 4 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:1;--y:3;--w:30">La compression !<span class="pointe b" style="left:60%;--r:5deg"></span></div><div class="bulle dit" style="--x:1;--y:66;--w:28">Et l&#x27;effet, c&#x27;est l&#x27;écrasement.<span class="pointe t" style="left:70%;--r:5deg"></span></div>
+  <!-- BULLES de la case 4 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:1;--y:3;--w:30" data-vers="hors">La compression !</div><div class="bulle dit" style="--x:1;--y:66;--w:28" data-vers="hors">Et l&#x27;effet, c&#x27;est l&#x27;écrasement.</div>
 </figure>
 <figure class="case demi" id="p6case5">
   <div class="vue"><img src="img/planche06-case5.jpg" alt="Alice et Félix poussent la caisse ; la roue arrière droite est bloquée, la roue gauche tourne, l'essieu se vrille ; Mamie Jo essore une serviette" style="object-position:50% 50%"><svg class="fl" viewBox="0 0 700 382" preserveAspectRatio="none" aria-hidden="true"><path d="M535.0,250.0 L509.3,250.0" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M535.0,250.0 L509.3,250.0" fill="none" stroke="#ffd21f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="495.0,250.0 515.4,261.8 515.4,238.2" fill="#ffd21f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M535.0,290.0 L509.3,290.0" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M535.0,290.0 L509.3,290.0" fill="none" stroke="#ffd21f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="495.0,290.0 515.4,301.8 515.4,278.2" fill="#ffd21f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M316.3,262.4 L321.5,260.9 L326.9,260.1 L332.3,260.1 L337.6,260.7 L342.9,262.1 L347.8,264.2 L352.5,266.9 L356.8,270.3 L360.5,274.2 L363.7,278.5 L366.3,283.3 L368.3,288.3 L369.5,293.6 L370.0,299.0 L369.8,304.4 L368.8,309.7 L367.2,314.8 L364.8,319.7 L361.8,324.2 L358.3,328.3 L354.2,331.8 L349.7,334.8 L344.8,337.2 L339.7,338.8 L334.4,339.8 L329.0,340.0 L323.6,339.5 L318.3,338.3 L313.3,336.3 L308.5,333.7 L304.2,330.5 L300.3,326.8 L296.9,322.5 L294.2,317.8 L292.1,312.9 L290.7,307.6 L290.1,302.3 L290.1,296.9 L290.9,291.5 L288.0,301.7" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M316.3,262.4 L321.5,260.9 L326.9,260.1 L332.3,260.1 L337.6,260.7 L342.9,262.1 L347.8,264.2 L352.5,266.9 L356.8,270.3 L360.5,274.2 L363.7,278.5 L366.3,283.3 L368.3,288.3 L369.5,293.6 L370.0,299.0 L369.8,304.4 L368.8,309.7 L367.2,314.8 L364.8,319.7 L361.8,324.2 L358.3,328.3 L354.2,331.8 L349.7,334.8 L344.8,337.2 L339.7,338.8 L334.4,339.8 L329.0,340.0 L323.6,339.5 L318.3,338.3 L313.3,336.3 L308.5,333.7 L304.2,330.5 L300.3,326.8 L296.9,322.5 L294.2,317.8 L292.1,312.9 L290.7,307.6 L290.1,302.3 L290.1,296.9 L290.9,291.5 L288.0,301.7" fill="none" stroke="#14a64a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polygon points="292.4,286.3 273.5,304.6 298.7,311.9" fill="#14a64a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M388.0,291.0 L389.1,295.9 L389.3,300.4 L388.6,303.9 L387.4,306.2 L385.9,307.0 L384.4,306.2 L383.2,303.9 L382.6,300.4 L382.7,295.9 L383.8,291.0 L385.9,286.1 L388.9,281.6 L392.7,278.1 L397.1,275.8 L401.8,275.0 L406.4,275.8 L410.8,278.1 L414.6,281.6 L417.6,286.1 L419.7,291.0 L420.8,295.9 L420.9,300.4 L420.3,303.9 L419.1,306.2 L417.6,307.0 L416.1,306.2 L414.9,303.9 L414.2,300.4 L414.4,295.9 L415.5,291.0 L417.6,286.1 L420.6,281.6 L424.4,278.1 L428.7,275.8 L433.4,275.0 L438.1,275.8 L442.5,278.1 L446.3,281.6 L449.3,286.1 L451.3,291.0 L452.4,295.9 L452.6,300.4 L452.0,303.9 L450.8,306.2 L449.2,307.0 L447.7,306.2 L446.5,303.9 L445.9,300.4 L446.1,295.9 L447.2,291.0 L449.2,286.1 L452.2,281.6 L456.0,278.1 L460.4,275.8 L465.1,275.0 L469.8,275.8 L474.1,278.1 L477.9,281.6 L480.9,286.1 L478.1,279.4" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M388.0,291.0 L389.1,295.9 L389.3,300.4 L388.6,303.9 L387.4,306.2 L385.9,307.0 L384.4,306.2 L383.2,303.9 L382.6,300.4 L382.7,295.9 L383.8,291.0 L385.9,286.1 L388.9,281.6 L392.7,278.1 L397.1,275.8 L401.8,275.0 L406.4,275.8 L410.8,278.1 L414.6,281.6 L417.6,286.1 L419.7,291.0 L420.8,295.9 L420.9,300.4 L420.3,303.9 L419.1,306.2 L417.6,307.0 L416.1,306.2 L414.9,303.9 L414.2,300.4 L414.4,295.9 L415.5,291.0 L417.6,286.1 L420.6,281.6 L424.4,278.1 L428.7,275.8 L433.4,275.0 L438.1,275.8 L442.5,278.1 L446.3,281.6 L449.3,286.1 L451.3,291.0 L452.4,295.9 L452.6,300.4 L452.0,303.9 L450.8,306.2 L449.2,307.0 L447.7,306.2 L446.5,303.9 L445.9,300.4 L446.1,295.9 L447.2,291.0 L449.2,286.1 L452.2,281.6 L456.0,278.1 L460.4,275.8 L465.1,275.0 L469.8,275.8 L474.1,278.1 L477.9,281.6 L480.9,286.1 L478.1,279.4" fill="none" stroke="#14a64a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="483.0,291.0 485.7,270.3 466.4,278.5" fill="#14a64a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span class="ono" style="--x:63;--y:88;--rot:-3deg">CRRRIIING</span></div>
-  <!-- BULLES de la case 5 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:1;--y:2;--w:22">La roue de droite est collée !<span class="pointe r" style="top:50%;--r:5deg"></span></div><div class="bulle dit" style="--x:36;--y:1;--w:38">Le frottement s&#x27;oppose au mouvement. Torsion !<span class="pointe b" style="left:25%;--r:-5deg"></span></div>
+  <!-- BULLES de la case 5 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:1;--y:2;--w:22" data-vers="30,24">La roue de droite est collée !<span class="pointe"></span></div><div class="bulle dit" style="--x:36;--y:1;--w:38" data-vers="39,39">Le frottement s&#x27;oppose au mouvement. Torsion !<span class="pointe"></span></div>
 </figure>
 <figure class="case demi" id="p6case6">
   <div class="vue"><img src="img/planche06-case6.jpg" alt="Thomas est assis par terre à côté du siège ; la vis du siège est coupée net" style="object-position:50% 50%"><svg class="fl" viewBox="0 0 700 382" preserveAspectRatio="none" aria-hidden="true"><path d="M380.0,308.0 L452.4,308.0" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M380.0,308.0 L452.4,308.0" fill="none" stroke="#8e3ff0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="470.0,308.0 444.8,293.6 444.8,322.4" fill="#8e3ff0" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M470.0,356.0 L397.6,356.0" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M470.0,356.0 L397.6,356.0" fill="none" stroke="#8e3ff0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="380.0,356.0 405.2,370.4 405.2,341.6" fill="#8e3ff0" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><span class="ono" style="--x:70;--y:84;--rot:-5deg">CLAC !</span></div>
-  <!-- BULLES de la case 6 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:20;--y:2;--w:28">Le siège est parti sans moi.<span class="pointe r" style="top:50%;--r:10deg"></span></div><div class="bulle dit" style="--x:66;--y:3;--w:32">Cisaillement !<span class="pointe b" style="left:30%;--r:5deg"></span></div>
+  <!-- BULLES de la case 6 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:20;--y:2;--w:28" data-vers="55,41">Le siège est parti sans moi.<span class="pointe"></span></div><div class="bulle dit" style="--x:66;--y:3;--w:32" data-vers="hors">Cisaillement !</div>
 </figure>
 <figure class="case demi" id="p6case7">
   <div class="vue"><img src="img/planche06-case7.jpg" alt="Mamie Jo dessine la caisse au tableau noir avec les forces en craies de couleur ; Alice, Félix et Thomas notent dans leurs carnets" style="object-position:50% 50%"><svg class="fl" viewBox="0 0 700 382" preserveAspectRatio="none" aria-hidden="true"><path d="M170.0,150.0 L181.8,150.0" fill="none" stroke="#6fa8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="191.0,150.0 177.8,142.1 177.8,157.9" fill="#6fa8ff" stroke="#6fa8ff" stroke-width="1" stroke-linejoin="round"/><path d="M130.0,108.0 L130.0,126.8" fill="none" stroke="#ff8080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="130.0,136.0 137.9,122.8 122.1,122.8" fill="#ff8080" stroke="#ff8080" stroke-width="1" stroke-linejoin="round"/><path d="M92.0,214.0 L93.5,214.6 L95.1,215.2 L96.6,215.8 L98.1,216.3 L99.7,216.8 L101.2,217.2 L102.7,217.6 L104.3,217.9 L105.8,218.2 L107.3,218.4 L108.9,218.6 L110.4,218.8 L111.9,218.9 L113.5,219.0 L115.0,219.0 L116.5,219.0 L118.1,218.9 L119.6,218.8 L121.1,218.6 L122.7,218.4 L124.2,218.2 L125.7,217.9 L127.3,217.6 L128.8,217.2 L130.3,216.8 L131.9,216.3 L133.4,215.8 L134.9,215.2 L136.5,214.6 L129.5,217.6" fill="none" stroke="#ff8080" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="138.0,214.0 122.8,211.8 128.9,226.4" fill="#ff8080" stroke="#ff8080" stroke-width="1" stroke-linejoin="round"/><path d="M146.0,216.0 L178.8,216.0" fill="none" stroke="#ffe45e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="188.0,216.0 174.8,208.1 174.8,223.9" fill="#ffe45e" stroke="#ffe45e" stroke-width="1" stroke-linejoin="round"/><path d="M112.0,190.0 L112.4,192.2 L112.4,194.1 L111.9,195.7 L111.2,196.7 L110.3,197.0 L109.5,196.7 L108.7,195.7 L108.3,194.1 L108.2,192.2 L108.7,190.0 L109.6,187.8 L111.0,185.9 L112.7,184.3 L114.8,183.3 L117.0,183.0 L119.2,183.3 L121.3,184.3 L123.0,185.9 L124.4,187.8 L125.3,190.0 L125.8,192.2 L125.7,194.1 L125.3,195.7 L124.5,196.7 L123.7,197.0 L122.8,196.7 L122.1,195.7 L121.6,194.1 L121.6,192.2 L122.0,190.0 L122.9,187.8 L124.3,185.9 L126.1,184.3 L128.1,183.3 L130.3,183.0 L132.5,183.3 L134.6,184.3 L136.4,185.9 L137.8,187.8 L138.7,190.0 L139.1,192.2 L139.0,194.1 L138.6,195.7 L137.9,196.7 L137.0,197.0 L136.1,196.7 L135.4,195.7 L135.0,194.1 L134.9,192.2 L135.3,190.0 L136.2,187.8 L137.6,185.9 L139.4,184.3 L141.5,183.3 L143.7,183.0 L145.9,183.3 L147.9,184.3 L149.7,185.9 L151.1,187.8 L148.7,182.3" fill="none" stroke="#7be08d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="152.0,190.0 154.0,176.1 140.7,181.8" fill="#7be08d" stroke="#7be08d" stroke-width="1" stroke-linejoin="round"/><path d="M80.0,118.0 L94.8,118.0" fill="none" stroke="#f4f1e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="104.0,118.0 90.8,110.1 90.8,125.9" fill="#f4f1e8" stroke="#f4f1e8" stroke-width="1" stroke-linejoin="round"/><path d="M104.0,128.0 L89.2,128.0" fill="none" stroke="#f4f1e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="80.0,128.0 93.2,135.9 93.2,120.1" fill="#f4f1e8" stroke="#f4f1e8" stroke-width="1" stroke-linejoin="round"/></svg></div>
-  <!-- BULLES de la case 7 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:14;--y:2;--w:28">Donc, qu&#x27;est-ce qui a fait quoi ?<span class="pointe b" style="left:30%;--r:5deg"></span></div><div class="bulle dit" style="--x:44;--y:2;--w:52">Traction, compression, frottement, flexion, torsion, cisaillement !<span class="pointe b" style="left:60%;--r:-5deg"></span></div><div class="bulle dit" style="--x:1;--y:66;--w:32">Six forces, six effets : vous avez compris le tableau.<span class="pointe t" style="left:80%;--r:10deg"></span></div>
+  <!-- BULLES de la case 7 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:14;--y:2;--w:28" data-vers="66,41">Donc, qu&#x27;est-ce qui a fait quoi ?<span class="pointe"></span></div><div class="bulle dit" style="--x:44;--y:2;--w:52" data-vers="58,60">Traction, compression, frottement, flexion, torsion, cisaillement !<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:66;--w:32" data-vers="40,42">Six forces, six effets : vous avez compris le tableau.<span class="pointe"></span></div>
 </figure>
 <figure class="case pf" id="p6case8">
   <div class="vue"><img src="img/planche06-case8.jpg" alt="Thomas, assis sur le muret, regarde son carnet ; Alice ramasse le siège ; Écrou laisse des pattes de craie colorée sur le tableau" style="object-position:50% 50%"></div>
-  <!-- BULLES de la case 8 : --x, --y, --w en % ; pointe : côté, position, rotation ; flèches : SVG en coordonnées 700x382 -->
-  <div class="bulle dit" style="--x:50;--y:1;--w:22">C&#x27;est une liste de dégâts.<span class="pointe b" style="left:50%;--r:8deg"></span></div><div class="bulle dit" style="--x:1;--y:76;--w:21">C&#x27;est une liste de leçons.<span class="pointe t" style="left:60%;--r:0deg"></span></div><div class="bulle dit" style="--x:75;--y:2;--w:23">Mardi, on choisit le bon matériau.<span class="pointe b" style="left:20%;--r:0deg"></span></div>
+  <!-- BULLES de la case 8 : --x, --y, --w en % ; data-vers="x,y" = cible de la pointe, en % de la case ("hors" = voix hors champ) ; flèches : SVG en coordonnées 700x382 -->
+  <div class="bulle dit" style="--x:50;--y:1;--w:22" data-vers="60,31">C&#x27;est une liste de dégâts.<span class="pointe"></span></div><div class="bulle dit" style="--x:1;--y:76;--w:21" data-vers="31,40">C&#x27;est une liste de leçons.<span class="pointe"></span></div><div class="bulle dit" style="--x:75;--y:2;--w:23" data-vers="hors">Mardi, on choisit le bon matériau.</div>
 </figure>
  </div>
  <aside class="fiche">
@@ -459,4 +456,59 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
 </section>
 <p class="avenir">Les planches 7 à 14 arrivent bientôt.</p>
 </main>
+<script>
+/* Pointes des bulles : calculées à partir de data-vers="x,y" (cible en % de la case, la bouche du personnage). */
+(function(){
+ function segRect(x1,y1,x2,y2,r){ // le segment coupe-t-il le rectangle ?
+  var t0=0,t1=1,dx=x2-x1,dy=y2-y1,p=[-dx,dx,-dy,dy],q=[x1-r.l,r.r-x1,y1-r.t,r.b-y1];
+  for(var i=0;i<4;i++){ if(p[i]===0){ if(q[i]<0) return false; } else { var t=q[i]/p[i]; if(p[i]<0){ if(t>t1) return false; if(t>t0) t0=t; } else { if(t<t0) return false; if(t<t1) t1=t; } } }
+  return true;
+ }
+ function placer(){
+  var bulles=document.querySelectorAll('.bulle[data-vers]');
+  Array.prototype.forEach.call(bulles,function(b){
+   var p=b.querySelector('.pointe'); if(!p) return;
+   p.classList.remove('ok');
+   var v=b.getAttribute('data-vers');
+   if(v==='hors' || getComputedStyle(b).position!=='absolute') return;
+   var par=b.offsetParent; if(!par) return;
+   var W=par.clientWidth,H=par.clientHeight; if(!W) return;
+   var xy=v.split(','), tx=W*parseFloat(xy[0])/100, ty=H*parseFloat(xy[1])/100;
+   var bl=b.offsetLeft+b.clientLeft, bt=b.offsetTop+b.clientTop, bw=b.clientWidth, bh=b.clientHeight;
+   var cx=bl+bw/2, cy=bt+bh/2, a=bw/2, c=bh/2, fs=parseFloat(getComputedStyle(b).fontSize);
+   var pense=b.classList.contains('pense');
+   // les autres bulles de la même case (pour ne pas les traverser)
+   var autres=[];
+   Array.prototype.forEach.call(par.querySelectorAll('.bulle'),function(o){ if(o!==b && getComputedStyle(o).position==='absolute'){ var m=o.clientWidth*.08, n=o.clientHeight*.08; autres.push({l:o.offsetLeft+m,r:o.offsetLeft+o.offsetWidth-m,t:o.offsetTop+n,b:o.offsetTop+o.offsetHeight-n}); } });
+   var gap=Math.max(fs*.9,W*.012), Lmin=fs*(pense?2.4:1.6), Lmax=Math.max(fs*6,W*.34), best=null;
+   for(var i=0;i<72;i++){
+    var th=i/72*2*Math.PI, ax=cx+a*Math.cos(th), ay=cy+c*Math.sin(th);
+    var dx=tx-ax, dy=ty-ay, d=Math.sqrt(dx*dx+dy*dy); if(d<1) continue;
+    // la cible doit être du côté extérieur de ce point du bord
+    var nx=Math.cos(th)/a, ny=Math.sin(th)/c, nn=Math.sqrt(nx*nx+ny*ny); nx/=nn; ny/=nn;
+    var cos=(dx*nx+dy*ny)/d; if(cos<.35) continue;
+    var L=Math.min(Math.max(d-gap,Lmin),Lmax), ex=ax+dx/d*L, ey=ay+dy/d*L, cost=d*(2-cos);
+    for(var k=0;k<autres.length;k++) if(segRect(ax,ay,ex,ey,autres[k])) cost+=1e4;
+    if(!best||cost<best.cost) best={cost:cost,ax:ax,ay:ay,dx:dx/d,dy:dy/d,L:L,d:d};
+   }
+   if(!best) return;
+   // point d'ancrage un peu rentré dans la bulle pour que le blanc recouvre le contour
+   var ix=best.ax-best.dx*2, iy=best.ay-best.dy*2;
+   p.style.left=(ix-bl)+'px'; p.style.top=(iy-bt)+'px';
+   p.style.setProperty('--L',(best.L+2)+'px');
+   p.style.setProperty('--r',(Math.atan2(-best.dx,best.dy)*180/Math.PI)+'deg');
+   p.classList.add('ok');
+  });
+ }
+ var tmp;
+ function plus_tard(){ clearTimeout(tmp); tmp=setTimeout(placer,30); }
+ window.addEventListener('resize',plus_tard);
+ window.addEventListener('load',placer);
+ window.addEventListener('beforeprint',placer); window.addEventListener('afterprint',plus_tard);
+ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placer);
+ Array.prototype.forEach.call(document.images,function(im){ if(!im.complete) im.addEventListener('load',plus_tard); });
+ if(window.ResizeObserver){ var ro=new ResizeObserver(plus_tard); Array.prototype.forEach.call(document.querySelectorAll('.case'),function(c){ ro.observe(c); }); }
+ placer();
+})();
+</script>
 </body></html>
