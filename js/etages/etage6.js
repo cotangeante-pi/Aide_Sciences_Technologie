@@ -13,8 +13,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var volant = {
     id: 'grand-volant', titre: 'Le grand volant tourne trop vite, et à l’envers',
-    intro: 'Dans la salle des engrenages, le grand volant devrait tourner lentement, en sens inverse du moteur. À la place, il file comme une toupie, dans le même sens que le moteur, et tout le tapis de la salle part de travers. Quelqu’un a monté le mauvais couple de roues. À toi de retrouver lequel.',
-    boulonIntro: 'Un volant qui tourne trop vite. Moi, quand je tourne trop vite, on me change une pile. Lui, il lui faut d’autres roues.',
+    intro: 'Le grand volant file comme une toupie, et le tapis de la salle part de travers.',
+    boulonIntro: 'Un volant qui tourne trop vite. Regarde ce qui l’entraîne.',
     remarqueDebut: 'Regarde le montage entre le moteur et le volant, compte les dents, et fais attention au sens des flèches.',
     minimum: 4,
     scene: {
@@ -94,8 +94,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var porte = {
     id: 'porte-coulissante', titre: 'La porte coulissante est bloquée',
-    intro: 'La porte de la salle des engrenages doit glisser sur son rail pour s’ouvrir. Le moteur tourne, les roues dentées tournent… et la porte ne bouge pas d’un millimètre. Quelqu’un a monté le mauvais genre de mécanisme. À toi de comprendre lequel.',
-    boulonIntro: 'Une porte qui ne s’ouvre pas. Un grand classique. Mais ici, le moteur tourne : cherche plutôt du côté du mouvement.',
+    intro: 'Le moteur tourne, les roues dentées aussi, mais la porte ne bouge pas d’un millimètre.',
+    boulonIntro: 'Une porte qui reste fermée. Ici, regarde du côté du mouvement.',
     remarqueDebut: 'Regarde ce qui sort du moteur, puis ce qui devrait bouger au bout de la chaîne.',
     minimum: 4,
     scene: {
@@ -193,8 +193,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var courroie = {
     id: 'courroie-patine', titre: 'La courroie patine',
-    intro: 'La meule de la salle est entraînée par un moteur situé loin d’elle, grâce à une courroie. Depuis ce matin, la meule tourne à moitié moins vite que le moteur, et ça sent le caoutchouc chaud. Quelque chose cloche dans la liaison entre les deux arbres.',
-    boulonIntro: 'Ça sent le chaud. En général, ça veut dire que quelque chose frotte, ou glisse, ou les deux.',
+    intro: 'La meule tourne à moitié moins vite que le moteur, et ça sent le caoutchouc chaud.',
+    boulonIntro: 'Ça sent le chaud : quelque chose frotte ou glisse.',
     remarqueDebut: 'Compare ce qui tourne à l’entrée et à la sortie, et regarde la courroie de près.',
     minimum: 4,
     scene: {
@@ -279,8 +279,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var pompe = {
     id: 'pompe-piston', titre: 'La pompe au piston coincé',
-    intro: 'La pompe qui refroidit la salle ne pompe plus. Son moteur tourne, mais son axe est incliné par rapport à celui du moteur, et quelqu’un a soudé un arbre rigide entre les deux. Résultat : ça force, ça chauffe, et le piston ne bouge plus du tout. Deux problèmes d’un coup : l’alignement et le mouvement de sortie.',
-    boulonIntro: 'Une pompe en panne dans une salle d’engrenages, c’est un peu comme un cuisinier sans four. Cherche d’abord l’angle.',
+    intro: 'La pompe ne pompe plus : ça force, ça chauffe, et le piston ne bouge pas.',
+    boulonIntro: 'Une pompe en panne : regarde les arbres et leur angle.',
     remarqueDebut: 'Regarde le joint entre le moteur et la pompe, puis ce que fait le piston.',
     minimum: 4,
     scene: {

@@ -14,8 +14,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var travers = {
     id: 'bras-de-travers', titre: 'Le bras se déplace de travers',
-    intro: 'Le bras articulé devait déposer une caisse dans le bac, à droite. À la place, son chariot dérive vers le mur, sa tourelle brinquebale et sa colonne ne monte plus que par à-coups. On dirait que plus rien ne le guide. À toi de trouver ce qui manque, à chaque mouvement.',
-    boulonIntro: 'Un bras qui va de travers. Moi aussi, quand mes roulettes sortent du rail, je finis dans le mur. Regarde bien les trois endroits où il bouge.',
+    intro: 'Le bras devait déposer une caisse, mais il dérive, brinquebale et ne monte que par à-coups.',
+    boulonIntro: 'Un bras qui va de travers. Regarde les trois endroits où il bouge.',
     remarqueDebut: 'Le bras fait trois mouvements différents : au sol, à la base et sur la colonne. Cherche ce qui devrait le guider à chaque endroit.',
     minimum: 5,
     scene: {
@@ -113,8 +113,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var pince = {
     id: 'pince-soudee', titre: 'La pince ne s’ouvre plus',
-    intro: 'La pince du bras refuse de s’ouvrir : elle reste serrée comme une huître. Et quand le technicien a voulu la changer, il n’a pas pu la démonter. Quelqu’un a soudé ce qu’il fallait articuler. À toi de comprendre quelles liaisons il fallait.',
-    boulonIntro: 'Une pince qui ne s’ouvre plus. Moi, je ne me soude pas : je me boulonne. Regarde les liaisons.',
+    intro: 'La pince reste serrée comme une huître, et impossible de la démonter.',
+    boulonIntro: 'Une pince qui ne s’ouvre plus. Regarde de plus près à quoi elle est reliée.',
     remarqueDebut: 'Regarde ce qui relie les mors entre eux, et ce qui relie la pince au poignet. Qu’est-ce qui peut bouger, et qu’est-ce qui peut se démonter ?',
     minimum: 5,
     scene: {
@@ -217,8 +217,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var levier = {
     id: 'bras-levier', titre: 'Le bras ne soulève pas la caisse',
-    intro: 'Au poste de chargement, le bras est un grand levier : une planche qui pivote, un vérin qui pousse, une caisse au bout. Le vérin pousse de toutes ses forces, le bout de la planche file en l’air à toute vitesse… et la caisse de 40 kg ne décolle pas. Quelqu’un a placé le vérin au mauvais endroit.',
-    boulonIntro: 'Un levier qui ne lève pas. Il sait aller vite, mais pas fort. Cherche où chacun des trois éléments est placé.',
+    intro: 'Le vérin pousse fort, le bout de la planche file en l’air… et la caisse de 40 kg ne décolle pas.',
+    boulonIntro: 'Un levier qui va vite, mais pas fort. Regarde où tout est placé.',
     remarqueDebut: 'Un levier a trois éléments : le point d’appui, la force motrice et la force résistante. Repère où est chacun, et surtout lequel est au milieu.',
     minimum: 5,
     scene: {
@@ -323,8 +323,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var charge = {
     id: 'charge-3e', titre: 'Une charge à monter au 3e étage',
-    intro: 'Une caisse de 60 kg attend au pied du hangar. Elle doit monter sur le palier du 3e étage, trois mètres plus haut, et on ne peut la tirer que depuis le sol. Le crochet du plafond est vide, une maquette a disparu de l’étagère, et personne n’a la moindre idée de la machine qu’il faut installer.',
-    boulonIntro: 'Une caisse, un palier, trois mètres de vide. Une machine simple fera le travail. Encore faut-il choisir la bonne.',
+    intro: 'Une caisse de 60 kg doit monter de 3 m, et personne ne sait quelle machine installer.',
+    boulonIntro: 'Une caisse, trois mètres de vide. Il faut choisir la bonne machine.',
     remarqueDebut: 'Regarde la caisse, le palier, le plafond et l’étagère. Qu’est-ce qui manque ? Qu’est-ce qui ne peut pas marcher ici ?',
     minimum: 5,
     scene: {

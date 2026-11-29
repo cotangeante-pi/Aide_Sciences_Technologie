@@ -343,7 +343,7 @@ window.LM = window.LM || {};
     c.strokeStyle = '#9fb3cf'; c.lineWidth = S.lw * .8; c.beginPath();
     for (var x = 60; x <= FW - 60; x += 12) { var yy = 40 + sin((x - 60) / (FW - 120) * PI) * 34; if (x === 60) c.moveTo(x, yy); else c.lineTo(x, yy); } c.stroke();
     for (var x2 = 80, i = 0; x2 < FW - 70; x2 += 52, i++) { var y2 = 40 + sin((x2 - 60) / (FW - 120) * PI) * 34, sw = sin(t * 2.2 + i) * 3; c.beginPath(); c.moveTo(x2 - 11, y2); c.lineTo(x2 + 11, y2); c.lineTo(x2 + sw, y2 + 24); c.closePath(); c.fillStyle = COUL[i % 6]; c.globalAlpha = .9; c.fill(); c.globalAlpha = 1; }
-    c.save(); c.font = 'bold 18px ui-monospace, Menlo, monospace'; c.textAlign = 'left'; c.fillStyle = '#ffd23d'; c.fillText('FÊTE DE LA VILLE · J-6', 64, 98); c.restore();
+    c.save(); c.font = 'bold 18px ui-monospace, Menlo, monospace'; c.textAlign = 'left'; c.fillStyle = '#ffd23d'; c.fillText('FÊTE DE LA VILLE · J-' + (S.jours == null ? 6 : S.jours), 64, 98); c.restore();
     // antenne + balise
     c.strokeStyle = '#9fb3cf'; c.lineWidth = S.lw * 1.2; c.beginPath(); c.moveTo(FW - 120, 30); c.lineTo(FW - 120, -30); c.stroke();
     c.beginPath(); c.arc(FW - 120, -34, 6, 0, TAU); c.fillStyle = sin(t * 3) > 0 ? '#ff8a3d' : '#6a3d1f'; c.fill();

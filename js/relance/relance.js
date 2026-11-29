@@ -144,8 +144,9 @@ window.LM = window.LM || {};
     // bannière
     c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; var tb = Math.max(18, Math.min(W * .03, 40)); c.font = '800 ' + tb + 'px "Segoe UI", system-ui, sans-serif';
     var bt = o.banniere || 'FÊTE DE LA VILLE', bw2 = c.measureText(bt).width + 60, bx2 = Math.max(10, W * .02);
-    c.fillStyle = 'rgba(5,10,22,.82)'; c.strokeStyle = '#ffd23d'; c.lineWidth = 2; c.beginPath(); c.rect(bx2, H * .34, bw2, tb * 1.9); c.fill(); c.stroke();
-    c.fillStyle = '#ffd23d'; c.shadowColor = '#ffd23d'; c.shadowBlur = 12; c.fillText(bt, bx2 + bw2 / 2, H * .34 + tb * .95); c.restore();
+    var by2 = H * .34; if (W < 600) { by2 = H * .72; bx2 = (W - bw2) / 2; } /* téléphone : la bannière passe devant le sol, pas derrière la tour */
+    c.fillStyle = 'rgba(5,10,22,.82)'; c.strokeStyle = '#ffd23d'; c.lineWidth = 2; c.beginPath(); c.rect(bx2, by2, bw2, tb * 1.9); c.fill(); c.stroke();
+    c.fillStyle = '#ffd23d'; c.shadowColor = '#ffd23d'; c.shadowBlur = 12; c.fillText(bt, bx2 + bw2 / 2, by2 + tb * .95); c.restore();
     // la foule
     var ech = Math.min(1.25, W / 1100);
     o.foule.forEach(function (rang) { rang.l.forEach(function (p) { dessinerPersonnage(c, p.x * W, rang.y * H, p.s * ech, p, t, o.joie, reduit); }); });
@@ -197,7 +198,7 @@ window.LM = window.LM || {};
 
     // ----- HUD -----
     var barre = el('div', 'rl-hud');
-    barre.appendChild(el('div', 'rl-hud-titre', 'La relance · fête de la ville'));
+    barre.appendChild(el('div', 'rl-hud-titre', 'La relance · J-0'));
     var etapes = el('div', 'rl-etapes'); hud.pts = [];
     for (i = 0; i < NB; i++) { var pt = el('span', 'rl-pt', String(i + 1)); pt.title = infoEtage(i).nom; etapes.appendChild(pt); hud.pts.push(pt); }
     barre.appendChild(etapes);

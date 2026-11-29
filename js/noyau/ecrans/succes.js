@@ -130,7 +130,7 @@ window.LM = window.LM || {};
   }
 
   /* ---------- LM.succes ---------- */
-  var file = [], enNotif = false, zone = null, planif = null, enVerif = false;
+  var file = [], enNotif = false, zone = null, planif = null, enVerif = false, sortirCourant = null;
   var nomsMois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   function dateTexte(t) { var d = new Date(t); return d.getDate() + ' ' + nomsMois[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes(); }
 
@@ -156,6 +156,7 @@ window.LM = window.LM || {};
     zone.appendChild(n);
     LM.audio.jouer('dzing'); setTimeout(function () { LM.audio.jouer('ok'); }, 180);
     var fin = false;
+    sortirCourant = function () { sortir(); };
     function sortir() {
       if (fin) return; fin = true; n.classList.add('sc-sort');
       setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); enNotif = false; setTimeout(pomper, 150); }, LM.animReduites() ? 0 : 350);
@@ -163,6 +164,9 @@ window.LM = window.LM || {};
     n.addEventListener('click', function () { sortir(); });
     setTimeout(sortir, 4300);
   }
+
+  /* au changement d'écran, la notification en cours se range (elle ne reste pas sur l'en-tête de l'écran suivant) ; les suivantes attendent */
+  LM.sur('ecran', function () { if (sortirCourant && enNotif) sortirCourant(); });
 
   var Sc = LM.succes = {
     liste: function () { var o = lire('profil.succes', {}) || {}; return DEFS.map(function (d) { return { id: d.id, nom: d.nom, desc: d.desc, categorie: d.c, niveau: d.niv, debloque: !!o[d.id], date: o[d.id] || null }; }); },

@@ -13,8 +13,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var tri = {
     id: 'tri-tapis', titre: 'Le tapis qui mélange tout',
-    intro: 'Le tapis roulant du quai est en folie : il envoie tout dans n’importe quel bac, et la machine à emballer s’étouffe avec des cailloux et des outils. Quelqu’un a oublié comment ranger. À toi de retrouver ce qui n’est pas à sa place.',
-    boulonIntro: 'Un tapis qui mélange tout. Moi, je trie mes boulons par taille. Toi, tu vas trier des matières. Regarde bien dans les bacs.',
+    intro: 'Le tapis du quai est en folie : cailloux, outils, tout finit n’importe où.',
+    boulonIntro: 'Un tapis qui mélange tout. Regarde bien dans les bacs.',
     remarqueDebut: 'Chaque bac a une étiquette. Regarde ce qu’il y a VRAIMENT dedans, et clique sur ce qui ne devrait pas y être.',
     sansScanner: true, minimum: 5,
     scene: {
@@ -106,8 +106,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var rampe = {
     id: 'rampe-neuve', titre: 'La rampe qui ne marche pas',
-    intro: 'La rampe de chargement toute neuve était la fierté du quai. Mais les caisses y restent coincées, elle rouille déjà sous la pluie, et la facture a fait pleurer le comptable. Personne ne se souvient d’avoir su ce qu’elle devait faire exactement…',
-    boulonIntro: 'Une rampe neuve qui rate tout. Il existe un document du cours qui aurait évité ça. Je ne dis rien. Regarde les papiers.',
+    intro: 'Une rampe neuve qui coince les caisses, rouille et a coûté une fortune. Le comptable boude.',
+    boulonIntro: 'Une rampe qui rate tout. Regarde les papiers.',
     remarqueDebut: 'Une rampe, de la pluie, des papiers… Le scanner peut mesurer ce que l’œil ne voit pas : essaie-le sur la rampe.',
     scene: {
       fond: 'exterieur', sol: 440, quaiX: 710, quaiY: 200,
@@ -198,8 +198,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var plan = {
     id: 'plan-dechire', titre: 'Le plan déchiré',
-    intro: 'Le chariot du quai devait être livré hier. L’équipe l’a monté… mais il a des roues de tailles différentes, un panneau qui plie, et personne ne comprend pourquoi. Deux feuilles de plan traînent sur le mur de l’atelier, déchirées en deux et mélangées.',
-    boulonIntro: 'Deux feuilles, deux plans, et un chariot qui ressemble à un accident. Devine quelle feuille a vraiment servi.',
+    intro: 'Un chariot aux roues inégales et au panneau qui plie, avec deux plans déchirés sur le mur.',
+    boulonIntro: 'Deux feuilles, un chariot bancal. Devine laquelle a servi.',
     remarqueDebut: 'Compare les deux feuilles, puis regarde le chariot et la table de travail.',
     sansScanner: true, minimum: 5,
     scene: {
@@ -276,8 +276,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var robot = {
     id: 'robot-soudeur', titre: 'Le robot soudeur verrouillé',
-    intro: 'Le robot soudeur du quai refuse de démarrer. Sur son écran : « Phrase de passe : La ______ est… ». L’ingénieure l’avait notée sur un papier, mais un café renversé a tout effacé. Il faut reconstituer la note, avec les bons mots du cours.',
-    boulonIntro: 'Un robot qui exige une phrase de passe. Je connais la mienne. Je ne te la dirai pas. Cherche la note de l’ingénieure.',
+    intro: 'Le robot soudeur demande sa phrase de passe, mais un café a effacé la note de l’ingénieure.',
+    boulonIntro: 'Un robot qui veut un mot de passe. Cherche la note.',
     remarqueDebut: 'Regarde le robot, sa borne, et tout ce qui traîne dans l’atelier : certaines choses sont des techniques, d’autres relèvent de la technologie.',
     sansScanner: true, minimum: 5,
     scene: {

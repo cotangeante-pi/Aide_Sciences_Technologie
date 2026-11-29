@@ -382,11 +382,80 @@
 .pg-session b { color: var(--jaune); } .pg-session-prec { color: var(--texte2); }
 
 @media (max-width: 1100px) {
-  .pg-grille { grid-template-columns: 260px minmax(0,1fr); } .pg-col-d { display: none; }
-  .rv-res { grid-template-columns: 1fr; overflow-y: auto; }
+  .pg-grille { grid-template-columns: 230px minmax(0,1fr) 250px; gap: .7rem; } .pg-col-d .pg-bloc:not(:first-child) { display: none; }
+  .pg-jauge-sous { font-size: .7rem; } .pg-jauges { gap: .5rem .6rem; }
 }
+@media (max-width: 799px) { .rv-res { grid-template-columns: 1fr; overflow-y: auto; } .rv-res-g, .rv-res-d { min-height: auto; } }
 @media (max-height: 800px) {
   .rv-res-val { font-size: 3.6rem; }
   .pq-enonce { font-size: 1.2rem; }
   .pq-btn { min-height: 50px; }
 }
+
+/* ============ C2 — ajouts 2026-11-28 : démo, mini-séries, définitions des ratées ============ */
+.cn-demo { display: inline-block; margin-left: .4rem; padding: .05rem .5rem; border: 1px solid var(--jaune); border-radius: 12px; color: var(--jaune); font-size: .7rem; font-weight: 700; letter-spacing: .06em; vertical-align: middle; }
+.pg-faible-rangee { display: flex; gap: .4rem; align-items: stretch; }
+.pg-faible-rangee .pg-notion { flex: 1 1 auto; min-width: 0; }
+.pg-serie { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; padding: .2rem .7rem; color: var(--texte); font-size: .9rem; font-weight: 700; cursor: pointer; background: rgba(61,255,154,.12); border: 2px solid var(--vert); border-radius: 9px; transition: transform .15s, background .15s; }
+.pg-serie:hover { transform: translateY(-2px); background: rgba(61,255,154,.25); }
+.pg-serie svg { width: 1em; height: 1em; color: var(--vert); }
+.rv-ratee { flex-direction: column; align-items: stretch; gap: .25rem; padding: .45rem .9rem; }
+.rv-ratee-tete { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.rv-ratee-def { margin: 0; font-size: .92rem; line-height: 1.35; color: #f1f6ff; }
+.rv-rejouer-erreurs { white-space: normal; }
+
+/* ============ C2 — TÉLÉPHONE (< 600 px) : carnet et progrès sur une colonne ============ */
+@media (max-width: 599px) {
+  /* carnet */
+  .cn-ecran { overflow-y: auto; overflow-x: hidden; padding: .6rem .7rem; gap: .6rem; }
+  .cn-haut { flex-wrap: wrap; gap: .5rem; }
+  .cn-titre-bloc { flex: 1 1 0; min-width: 0; }
+  .cn-titre-bloc h1 { font-size: 1.1rem; white-space: normal; }
+  .cn-compteur { margin-left: 0; flex: 1 1 100%; min-width: 0; order: 3; }
+  .cn-recherche { flex: 1 1 100%; order: 4; }
+  .cn-recherche input { width: 100%; }
+  .cn-zone { flex: 0 0 auto; flex-direction: column; gap: .5rem; min-height: auto; }
+  .cn-onglets { flex: 0 0 auto; flex-direction: row; justify-content: flex-start; overflow-x: auto; margin-right: 0; gap: 4px; padding-bottom: 4px; scrollbar-width: thin; }
+  .cn-onglet { flex: 0 0 auto; min-width: 44px; justify-content: center; }
+  .cn-onglet-nom, .cn-onglet-cpt { display: none; }
+  .cn-cadre { flex: 0 0 auto; max-width: none; padding: 8px; }
+  .cn-livre { height: auto; flex-direction: column; gap: 10px; }
+  .cn-reliure { display: none; }
+  .cn-moitie { flex: 0 0 auto; height: auto; }
+  .cn-g, .cn-d, .cn-g .cn-page, .cn-d .cn-page { border-radius: 8px; box-shadow: none; }
+  .cn-page { position: relative; inset: auto; }
+  .cn-int, .cn-g .cn-int, .cn-d .cn-int { position: relative; inset: auto; padding: 1rem 1rem 1.2rem; overflow: visible; }
+  .cn-page.cn-vide { display: none; }
+  .cn-fiche .cn-terme, .cn-terme { font-size: 1.5rem; }
+  .cn-fiche .cn-def, .cn-def { font-size: 1.05rem; }
+  .cn-rangee { flex-direction: column; align-items: stretch; }
+  .cn-croquis { flex: 0 0 auto; transform: none; }
+  .cn-exemple { transform: none; }
+  .cn-num { position: static; display: block; text-align: right; margin-top: .4rem; }
+  .cn-pied { flex-wrap: wrap; gap: .5rem; }
+  .cn-milieu { order: -1; flex: 1 1 100%; min-width: 0; }
+  .cn-pied .lm-btn { flex: 1 1 40%; }
+  .cn-resultats { position: static; }
+  /* progrès */
+  .pg-ecran { overflow-y: auto; overflow-x: hidden; padding: .6rem .7rem; gap: .6rem; }
+  .pg-haut { flex-wrap: wrap; gap: .5rem; }
+  .pg-titre { flex: 1 1 0; min-width: 0; }
+  .pg-titre h1 { font-size: 1.1rem; }
+  .pg-haut > .lm-btn-principal { flex: 1 1 100%; }
+  .pg-grille { flex: 0 0 auto; display: flex; flex-direction: column; gap: .8rem; }
+  .pg-col, .pg-col-g, .pg-col-m, .pg-col-d { overflow: visible; padding-right: 0; flex: 0 0 auto; }
+  .pg-col-d { display: flex; }
+  .pg-jauges { grid-template-columns: 1fr; }
+  .pg-anneau-svg { max-width: 150px; margin: 0 auto; }
+  .pg-faible-rangee { flex-wrap: nowrap; }
+  /* révision : définitions et boutons */
+  .rv-ecran { overflow-y: auto; padding: .6rem .7rem; }
+  .rv-res { overflow: visible; flex: 0 0 auto; }
+  .rv-ratees { overflow: visible; }
+  .rv-pied-res .lm-btn { flex: 1 1 100%; }
+}
+@media (max-width: 599px) { .cn-croquis .cn-svg { max-height: 150px; } }
+.pg-faible span { white-space: nowrap; }
+.pg-faible-rangee .pg-notion { padding-left: .6rem; padding-right: .6rem; font-size: .9rem; }
+.pg-serie { padding: .2rem .5rem; font-size: .85rem; }
+@media (max-width: 599px) { .pg-col-d .pg-bloc:not(:first-child) { display: block; } .pg-col-d .pg-histo { display: block; } }

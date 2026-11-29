@@ -7,6 +7,7 @@ window.LM = window.LM || {};
   /* ---------- icônes SVG (viewBox 24, trait) ---------- */
   var ICONES = {
     jouer: 'M7 4l13 8-13 8z', continuer: 'M5 5l7 7-7 7M12 5l7 7-7 7',
+    etabli: 'M2 10h20v3H2zM4.5 13v8M19.5 13v8M7 10V6h6v4M16 10V4M14 4h4',
     reglages: 'M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',
     info: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.5', retour: 'M15 5l-7 7 7 7',
     corbeille: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',

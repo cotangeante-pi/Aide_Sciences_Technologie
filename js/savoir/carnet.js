@@ -16,6 +16,7 @@ window.LM = window.LM || {};
   function svgIcone(nom) { try { return LM.ui.icone(nom); } catch (e) { return el("span"); } }
   function son(n) { try { LM.audio.jouer(n); } catch (e) {} }
   function reduit() { try { return LM.animReduites(); } catch (e) { return false; } }
+  function etroit() { return window.innerWidth < 600; }
   function pct(x) { return Math.round(x * 100); }
   function sansAccent(t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 
@@ -182,18 +183,19 @@ window.LM = window.LM || {};
       var l = notionsDe(inst.onglet);
       if (i >= l.length) return pageVide(inst.onglet);
       var n = l[i];
-      return S.estDebloquee(n.id) ? ficheDebloquee(n, rangGlobal(n), S.notions.length) : ficheVerrouillee(n, rangGlobal(n), S.notions.length);
+      return S.ficheLisible(n.id) ? ficheDebloquee(n, rangGlobal(n), S.notions.length) : ficheVerrouillee(n, rangGlobal(n), S.notions.length);
     }
     function poser(moitie, node) { moitie.textContent = ""; moitie.appendChild(node); }
 
     function majCompteur() {
-      var nb = S.nbDebloquees(), tot = S.notions.length;
-      cTexte.innerHTML = "Fiches trouvées <b class=\"lm-mono\">" + nb + "/" + tot + "</b>";
+      var demo = S.demo(), tot = S.notions.length, nb = demo ? tot : S.nbDebloquees();
+      cTexte.innerHTML = "Fiches trouvées <b class=\"lm-mono\">" + nb + "/" + tot + "</b>" + (demo ? " <span class=\"cn-demo\">MODE DÉMO</span>" : "");
       cBarre.regler(tot ? nb / tot : 0);
     }
     function majOnglets() {
       onglets.textContent = "";
       var f = (LM.etat && LM.etat.lire) ? LM.etat.lire("savoir.fiches", {}) || {} : {};
+      var demo = S.demo();
       function ajouter(cle, num, nom, couleur, reste) {
         var b = el("button", "cn-onglet" + (inst.onglet === cle ? " cn-actif" : ""));
         b.type = "button"; b.style.setProperty("--cn-c", couleur);
@@ -205,7 +207,7 @@ window.LM = window.LM || {};
         onglets.appendChild(b);
       }
       for (var c = 1; c <= 11; c++) {
-        var l = notionsDe(c), nb = l.filter(function (n) { return f[n.id]; }).length;
+        var l = notionsDe(c), nb = l.filter(function (n) { return demo || f[n.id]; }).length;
         ajouter(c, String(c), NOMS_COURTS[c], COULEURS[c - 1], nb + "/" + l.length);
       }
       var lues = S.histoire.filter(function (h, i) { return S.pageHistoireLisible(i); }).length;
@@ -238,7 +240,7 @@ window.LM = window.LM || {};
       var n = nbSpreads(); i = Math.max(0, Math.min(n - 1, i));
       if (i === inst.spread || inst.tournant) return;
       var sens = i > inst.spread ? 1 : -1;
-      if (instant || reduit()) { inst.spread = i; dessiner(); return; }
+      if (instant || reduit() || etroit()) { inst.spread = i; dessiner(); return; }
       inst.tournant = true; son("page");
       var vieuxG = pageNum(0), vieuxD = pageNum(1);
       inst.spread = i;
@@ -281,7 +283,7 @@ window.LM = window.LM || {};
       var q = sansAccent(champ.value.trim());
       inst.recherche = q;
       if (!q) { panneauRech.classList.add("lm-cache"); livre.classList.remove("cn-cache"); return; }
-      var res = S.notions.filter(function (n) { return S.estDebloquee(n.id) && sansAccent(n.terme + " " + n.definition + " " + (n.exemple || "")).indexOf(q) >= 0; });
+      var res = S.notions.filter(function (n) { return S.ficheLisible(n.id) && sansAccent(n.terme + " " + n.definition + " " + (n.exemple || "")).indexOf(q) >= 0; });
       panneauRech.textContent = ""; panneauRech.classList.remove("lm-cache"); livre.classList.add("cn-cache");
       panneauRech.appendChild(el("h2", "cn-terme", res.length ? res.length + " fiche" + (res.length > 1 ? "s" : "") + " trouvée" + (res.length > 1 ? "s" : "") : "Aucune fiche trouvée"));
       if (!res.length) panneauRech.appendChild(el("p", "cn-journal", "Essaie un autre mot. Seules les fiches déjà collées dans le carnet sont cherchées."));
@@ -319,7 +321,7 @@ window.LM = window.LM || {};
     if (!reduit()) { livre.classList.add("cn-ouvre"); }
     setTimeout(function () {
       if (actif !== inst) return;
-      if (S.nbDebloquees() === 0 && LM.robot && LM.robot.dire) LM.robot.dire("Le carnet est vide ! Répare les pannes : chaque fiche se collera ici toute seule.", { humeur: "content", duree: 5000, position: "droite" });
+      if (S.nbDebloquees() === 0 && !S.demo() && LM.robot && LM.robot.dire) LM.robot.dire("Le carnet est vide ! Répare les pannes : chaque fiche se collera ici toute seule.", { humeur: "content", duree: 5000, position: "droite" });
     }, 900);
     return inst;
   }

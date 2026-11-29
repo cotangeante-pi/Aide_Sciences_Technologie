@@ -79,6 +79,9 @@ window.LM = window.LM || {};
 
   /* Fiches du carnet. Si le carnet (carnet.js) est chargé, S.animerFiche joue l'animation « la fiche se recolle ». */
   S.estDebloquee = function (id) { var f = lire(CLE_FICHES, {}); return !!(f && f[id]); };
+  /* Mode démo : la fiche est LISIBLE (affichage seulement), sans toucher à savoir.fiches (la vraie progression). */
+  S.demo = function () { try { return !!(LM.profil && LM.profil.demo && LM.profil.demo()); } catch (e) { return false; } };
+  S.ficheLisible = function (id) { return S.estDebloquee(id) || S.demo(); };
   S.nbDebloquees = function () { var f = lire(CLE_FICHES, {}) || {}; return S.notions.filter(function (n) { return f[n.id]; }).length; };
   S.ficheDebloquee = function (id) {
     var n = S.notion(id); if (!n) return null;

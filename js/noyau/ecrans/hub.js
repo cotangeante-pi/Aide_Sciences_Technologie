@@ -103,7 +103,7 @@ window.LM = window.LM || {};
         c.fillStyle = '#fff'; for (i = 0; i < 14; i++) { var yd = SOLY - ((t * 120 + i * 90) % (SOLY - yy)); if (yd > yy + FH * .3) { c.globalAlpha = g; c.fillRect(-19, yd, 8, 8); } } c.globalAlpha = 1;
       }
       // toit
-      var T = { lw: lw, tous: tousRepares };
+      var T = { lw: lw, tous: tousRepares, jours: LM.profil.jours() };
       c.save(); c.translate(0, 0); D.toit(c, T, W, t); c.restore();
       // sol
       c.save(); c.translate(0, SOLY); D.sol(c, T); c.restore();
@@ -286,7 +286,7 @@ window.LM = window.LM || {};
       var e = etats[n - 1];
       if (!e.debloque) {
         LM.audio.jouer('erreur'); LM.ui.secousse(cv);
-        LM.robot.dire('Étage verrouillé ! Il faut d\'abord réparer ' + etats[n - 2].nom.toLowerCase() + '. Un étage à la fois, comme les marches.', { humeur: 'ennuye', duree: 5000, position: 'droite' });
+        boulonDit('Étage verrouillé ! Il faut d\'abord réparer ' + etats[n - 2].nom.toLowerCase() + '. Un étage à la fois, comme les marches.', { humeur: 'ennuye', duree: 5000, position: 'droite' });
         return;
       }
       var def = LM.etages && LM.etages.obtenir ? LM.etages.obtenir(e.id) : null;
@@ -317,7 +317,7 @@ window.LM = window.LM || {};
     remplirJoueur();
     gche.addEventListener('click', function () { LM.audio.jouer('clic'); LM.ecrans.aller('profil', { retour: 'hub' }); });
     LM.ui.infobulle(gche, function () { return 'Profil. ' + rang.besoin; });
-    var titre = el('div', 'hb-titre'); titre.appendChild(el('span', 'lm-titre', 'La Machine')); titre.appendChild(el('span', 'hb-fete', 'Fête de la ville · J-6')); hud.appendChild(titre);
+    var titre = el('div', 'hb-titre'); titre.appendChild(el('span', 'lm-titre', 'La Machine')); titre.appendChild(el('span', 'hb-fete', 'Fête de la ville · J-' + LM.profil.jours())); hud.appendChild(titre);
     if (LM.profil.sansIndice()) { var si = el('span', 'hb-sansindice', 'SANS INDICE ×2'); LM.ui.infobulle(si, 'Mode sans indice : pas d\'indices, pièces d\'or doublées (Options pour le changer).'); hud.insertBefore(si, titre.nextSibling); }
     var droite = el('div', 'hb-droite'); hud.appendChild(droite);
     function pastille(icone, texte, info, action) {
@@ -365,9 +365,9 @@ window.LM = window.LM || {};
     var bRev = LM.ui.bouton('Révision express', function () { LM.ecrans.aller('revision', { retour: 'hub' }); }, { style: 'vert', icone: 'continuer', titre: '10 minutes de questions sur les notions les moins sues' });
     var demo = LM.profil.demo();
     var bBac = LM.ui.bouton('Bac à sable', function () {
-      if (!LM.profil.bacOuvert()) { LM.audio.jouer('erreur'); LM.ui.secousse(bBac); LM.robot.dire('Le bac à sable s\'ouvre quand l\'étage 3 est réparé. Un peu de patience, ingénieur.', { humeur: 'malin', duree: 5000, position: 'droite' }); return; }
+      if (!LM.profil.bacOuvert()) { LM.audio.jouer('erreur'); LM.ui.secousse(bBac); boulonDit('Le bac à sable s\'ouvre quand l\'étage 3 est réparé. Un peu de patience, ingénieur.', { humeur: 'malin', duree: 5000, position: 'droite' }); return; }
       allerOuBientot('bac-a-sable', 'Le bac à sable');
-    }, { icone: LM.profil.bacOuvert() ? 'engrenage' : 'cadenas', titre: LM.profil.bacOuvert() ? 'Poser et relier des mécanismes librement' : 'Se débloque quand l\'étage 3 est réparé' });
+    }, { icone: LM.profil.bacOuvert() ? 'etabli' : 'cadenas', titre: LM.profil.bacOuvert() ? 'Poser et relier des mécanismes librement' : 'Se débloque quand l\'étage 3 est réparé' });
     if (!LM.profil.bacOuvert()) bBac.classList.add('hb-bac-verr');
     bas.appendChild(bRev); bas.appendChild(bBac);
     function allerOuBientot(ecran, nom) {
@@ -380,6 +380,13 @@ window.LM = window.LM || {};
       bas.insertBefore(bRel, bas.firstChild);
     }
     if (demo) { var bd = el('span', 'hb-demo', 'MODE DÉMO'); LM.ui.infobulle(bd, 'Tout est ouvert pour la présentation. Ta vraie progression n\'est pas modifiée (Options pour l\'éteindre).'); hud.insertBefore(bd, titre.nextSibling); }
+
+    /* BOULON parle au-dessus des boutons du bas (sinon la bulle les recouvre) */
+    function boulonDit(texte, opt) {
+      var r = LM.robot.dire(texte, opt);
+      try { if (r && r.element) r.element.style.bottom = (bas.offsetHeight + 28) + 'px'; if (window.innerWidth > 600) r.element.style.maxWidth = '340px'; } catch (e) {}
+      return r;
+    }
 
     /* sommaire des étages (à gauche) */
     var liste = el('nav', 'hb-liste'); liste.setAttribute('aria-label', 'Les six étages'); racine.appendChild(liste);
@@ -438,13 +445,13 @@ window.LM = window.LM || {};
       if (nouveaux.length) {
         var e = nouveaux[nouveaux.length - 1];
         LM.ui.toast('Étage ' + e.numero + ' allumé : ' + e.nom + ' !', 'succes', 4500);
-        LM.robot.dire('Regarde ça : ' + e.nom.toLowerCase() + ' tourne tout seul. Moi, je n\'ai rien fait. Enfin, presque rien.', { humeur: 'content', duree: 6000, position: 'droite' });
+        boulonDit('Regarde ça : ' + e.nom.toLowerCase() + ' tourne tout seul. Moi, je n\'ai rien fait. Enfin, presque rien.', { humeur: 'content', duree: 6000, position: 'droite' });
       } else if (tousRepares) {
-        LM.robot.dire('Les six étages sont allumés ! Il ne reste plus qu\'à relancer La Machine pour la fête.', { humeur: 'content', duree: 6500, position: 'droite' });
+        boulonDit('Les six étages sont allumés ! Il ne reste plus qu\'à relancer La Machine pour la fête.', { humeur: 'content', duree: 6500, position: 'droite' });
       } else if (params.premiere || !stats.pannes) {
-        LM.robot.dire('Voici La Machine : six étages éteints, une fête dans six jours. Commence par le quai de chargement, tout en bas. Clique dessus !', { humeur: 'neutre', duree: 7500, position: 'droite' });
+        boulonDit('Six étages éteints, une fête dans six jours : le compte à rebours baisse à chaque étage réparé. Commence par le quai, tout en bas !', { humeur: 'neutre', duree: 7500, position: 'droite' });
       } else if (prochain) {
-        LM.robot.dire('Prochaine étape : ' + prochain.nom.toLowerCase() + '. ' + (prochain.pannes ? 'Il te reste ' + (prochain.pannesTotal - prochain.pannes) + ' panne(s).' : 'Les ouvriers t\'attendent.'), { humeur: 'malin', duree: 6000, position: 'droite' });
+        boulonDit('Prochaine étape : ' + prochain.nom.toLowerCase() + '. ' + (prochain.pannes ? 'Il te reste ' + (prochain.pannesTotal - prochain.pannes) + ' panne(s).' : 'Les ouvriers t\'attendent.'), { humeur: 'malin', duree: 6000, position: 'droite' });
       }
       if (LM.succes) LM.succes.verifier();
       if (changeRang && rang.indice > 0) { LM.profil.verifierRang(); } else LM.etat.ecrire('profil.rangVu', rang.indice);
@@ -488,6 +495,7 @@ window.LM = window.LM || {};
     '.hb-liste-t{white-space:nowrap;gap:.5rem}' +
     '.hb-fete{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
     '@media(max-width:760px){.hb-droite .lm-btn:not(.lm-btn-icone) span{display:none}.hb-titre{display:none}}' +
+    '@media(max-width:600px){.hb-hud{height:auto;flex-wrap:wrap;row-gap:.3rem;column-gap:.4rem;padding:.4rem .6rem}.hb-droite{display:contents}.hb-joueur{order:0;padding:.2rem}.hb-pastille{order:1;padding:0 .55rem;font-size:.9rem;height:40px}.hb-hud::before{content:"";order:2;flex:1 0 100%;height:0}.hb-hud>.hb-demo,.hb-hud>.hb-sansindice{order:3}.hb-droite .lm-btn{order:3;min-width:44px;padding-left:.6rem;padding-right:.6rem}.hb-droite .lm-btn:not(.lm-btn-icone) span{display:none}.hb-zoom{top:104px}.hb-bas{max-width:96vw;gap:.35rem}.hb-bas .lm-btn{padding-left:.6rem;padding-right:.6rem;font-size:.8rem}.hb-relance{font-size:.8rem;letter-spacing:.06em;padding:.6rem 1rem}}' +
     '.hb-liste-t{display:flex;justify-content:space-between;align-items:baseline;padding:0 .2rem .3rem;border-bottom:1px dashed var(--ligne)}.hb-liste-t strong{color:var(--cyan);font-size:.85rem}' +
     '.hb-item{display:flex;align-items:center;gap:.6rem;padding:.5rem .6rem;border:1px solid rgba(43,110,166,.6);border-radius:9px;background:rgba(0,0,0,.28);cursor:pointer;text-align:left;transition:transform .15s,border-color .15s,background .15s;min-height:58px}' +
     '.hb-item:hover,.hb-item-survol{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);transform:translateX(3px)}' +

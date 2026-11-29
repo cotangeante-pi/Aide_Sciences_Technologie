@@ -40,7 +40,7 @@ window.LM = window.LM || {};
   ];
   /* une page est-elle lisible ? */
   S.pageHistoireLisible = function (i) {
-    if (i <= 0) return true;
+    if (i <= 0 || (S.demo && S.demo())) return true;
     var chs = S.etagesChapitres[i] || [];
     return S.notions.some(function (n) { return chs.indexOf(n.chapitre) >= 0 && S.estDebloquee(n.id); });
   };

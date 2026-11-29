@@ -73,7 +73,7 @@ with sync_playwright() as p:
         # jouer -> hub provisoire
         page.wait_for_timeout(3000)
         page.click("text=Jouer"); page.wait_for_timeout(2200)
-        verifier(page.evaluate("LM.ecrans.courant()") == "hub", "Jouer mène au hub")
+        verifier(page.evaluate("LM.ecrans.courant()") in ("hub", "intro"), "Jouer mène à l'intro (nouvelle partie) ou au hub")
         page.screenshot(path=CAP + "/c1-hub.png")
         page.reload(); page.wait_for_function("window.LM && LM.pret")
         verifier(page.evaluate("LM.etat.lire('profil.commence')") is True, "sauvegarde conservée après rechargement")

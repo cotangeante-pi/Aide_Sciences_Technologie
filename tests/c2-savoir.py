@@ -85,3 +85,4 @@ if erreurs: problemes += erreurs
 if problemes:
     print("ÉCHEC (%d) :" % len(problemes)); [print(" -", x) for x in problemes[:60]]; sys.exit(1)
 print("OK : 0 erreur console, tous les contrôles passent.")
+print("RÉSULTAT : VERT")

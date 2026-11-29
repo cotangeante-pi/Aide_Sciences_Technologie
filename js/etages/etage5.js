@@ -12,8 +12,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var turbine = {
     id: 'turbine-muette', titre: 'La turbine qui ne donne plus de courant',
-    intro: 'La petite centrale hydroélectrique de l’étage est à plein régime : l’eau tombe, la turbine tourne, tout a l’air de marcher. Pourtant, la lampe au bout du câble reste éteinte. Quelque part dans la chaîne, l’énergie ne passe plus. À toi de trouver où.',
-    boulonIntro: 'Une centrale qui tourne sans rien produire, c’est un peu comme moi un lundi. Cherche où l’énergie se perd en route.',
+    intro: 'La centrale tourne à plein régime, mais la lampe au bout du câble reste éteinte.',
+    boulonIntro: 'Une centrale qui tourne sans rien produire. Cherche où ça se perd.',
     remarqueDebut: 'Suis l’énergie depuis la chute d’eau jusqu’à la lampe, maillon par maillon. Le scanner montre ce qui se passe entre la turbine et l’alternateur.',
     minimum: 5,
     scene: {
@@ -102,8 +102,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var solaire = {
     id: 'panneau-bache', titre: 'Le panneau solaire qui ne charge plus',
-    intro: 'Sur le toit de la centrale, le panneau solaire doit recharger la batterie qui alimente la lampe de secours. Mais l’ampèremètre reste à zéro et la batterie est vide. Pourtant, le soleil brille. Qu’est-ce qui empêche le panneau de faire son travail ?',
-    boulonIntro: 'Soleil, panneau, batterie, lampe : tout est là, et rien ne marche. Je soupçonne quelqu’un d’avoir « protégé » quelque chose.',
+    intro: 'Le soleil brille, mais la batterie reste vide et l’ampèremètre à zéro.',
+    boulonIntro: 'Soleil, panneau, batterie, lampe : tout est là, et rien ne marche.',
     remarqueDebut: 'Regarde le ciel, le panneau, la batterie et les mesures. Le scanner peut voir l’état des cellules sous ce qui les recouvre.',
     minimum: 5,
     scene: {
@@ -213,8 +213,8 @@ window.LM = window.LM || {};
   });
   var tri = {
     id: 'etiquettes-melangees', titre: 'Le tableau de contrôle déboussolé',
-    intro: 'Dans la salle de contrôle, le grand tableau classe les sources d’énergie de la centrale. Quelqu’un a échangé les étiquettes : la chute d’eau est « lumineuse », le courant de la prise est « mécanique »… Tout est faux, et les alarmes ne savent plus où donner de la tête. Retrouve la vraie forme d’énergie de chaque carte.',
-    boulonIntro: 'Une chute d’eau « lumineuse ». Moi, je veux bien être lumineux, mais pas à ce point-là.',
+    intro: 'Quelqu’un a échangé les étiquettes du tableau : plus rien n’est à sa place.',
+    boulonIntro: 'Une chute d’eau « lumineuse » ? Remets les étiquettes à leur place.',
     remarqueDebut: 'Regarde chaque carte : que fait l’eau, la chaleur, la lumière, le courant ? Le scanner montre ce qui circule dans le fil de la prise.',
     minimum: 5,
     scene: {
@@ -323,8 +323,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var nucleaire = {
     id: 'diagramme-dechire', titre: 'Le diagramme déchiré de la centrale',
-    intro: 'Pour relancer la grande centrale thermique nucléaire, il faut son diagramme de conversion. Mais quelqu’un l’a déchiré en morceaux, blocs et flèches mélangés, et le bureau est plein de papiers. Pour couronner le tout, la lampe du bureau est brûlante : pourquoi chauffe-t-elle ? Reconstitue le diagramme et comprends la chaleur.',
-    boulonIntro: 'Un diagramme en confettis et une lampe qui me brûle presque les circuits. Ça pue la transformation d’énergie, ça.',
+    intro: 'Le diagramme de la centrale est déchiré en confettis, et la lampe du bureau est brûlante.',
+    boulonIntro: 'Un diagramme en confettis et une lampe brûlante. Ça sent l’énergie.',
     remarqueDebut: 'Examine les morceaux du diagramme, la lampe et le thermomètre. Le scanner thermique montre ce que la lampe dégage vraiment.',
     minimum: 5,
     scene: {

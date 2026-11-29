@@ -184,7 +184,15 @@ window.LM = window.LM || {};
       var pis = u.el('div', 'en-pistes', null, v);
       pannes.forEach(function (_, k) { u.el('i', k < i ? 'fait' : k === i ? 'cour' : '', null, pis); });
       u.el('p', '', pa.intro || '', v);
-      boulon.dire(pa.boulonIntro || 'Une nouvelle panne. Les mains dans les poches, on regarde d’abord, on touche après.');
+      // BOULON ne parle qu'au 1er passage de chaque panne (mémorisé sous enquete.introVue ; ancienne sauvegarde sans erreur)
+      var cleVue = (etage.id || 'etage') + '/' + (pa.id || i), dejaVue = false;
+      try {
+        var vues = (LM.etat && LM.etat.lire && LM.etat.lire('enquete.introVue', null)) || {};
+        if (typeof vues !== 'object') vues = {};
+        dejaVue = !!vues[cleVue];
+        if (!dejaVue) { vues[cleVue] = 1; LM.etat.ecrire('enquete.introVue', vues); }
+      } catch (e) { dejaVue = false; }
+      if (!dejaVue) boulon.dire(pa.boulonIntro || 'Une nouvelle panne. Les mains dans les poches, on regarde d’abord, on touche après.');
       action('Enquêter ▸', function () { t0 = performance.now(); chronoOn = true; fouille(); });
     }
     function fouille() {

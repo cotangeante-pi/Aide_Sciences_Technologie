@@ -12,8 +12,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var noir = {
     id: 'salle-noire', titre: 'La salle dans le noir',
-    intro: 'Les lampes de la chaîne de montage se sont éteintes pendant la nuit. Les ouvriers-robots avancent à tâtons, le convoyeur a failli ranger une tasse dans une caisse. Pour réparer le système d’éclairage, il faut d’abord le comprendre : quelle caractéristique du système est en cause ?',
-    boulonIntro: 'Pas de lumière, donc pas de spectacle. Je vois dans le noir, mais je préfère que tu me croies sur parole. Allume ta lampe : le scanner sert aussi de lampe de poche.',
+    intro: 'Les lampes de la chaîne sont éteintes, les robots avancent à tâtons.',
+    boulonIntro: 'Pas de lumière, pas de spectacle. Allume ta lampe : le scanner en fait office.',
     remarqueDebut: 'Regarde chaque élément du système d’éclairage : ce qui entre, ce qui commande, ce qui transforme, ce qui sort. Le scanner montre l’intérieur de l’ampoule.',
     minimum: 5,
     scene: {
@@ -94,8 +94,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var perceur = {
     id: 'robot-sans-commande', titre: 'Le robot perceur qui ne démarre pas',
-    intro: 'Le robot perceur de la chaîne a ses planches, il est branché, il est en parfait état. Pourtant, ce matin, il reste planté devant son convoyeur sans bouger. Quelque chose manque à ce système. À toi de trouver quoi.',
-    boulonIntro: 'Un robot qui refuse de travailler. Je ne dis rien, mais je ne te l’ai pas appris.',
+    intro: 'Le robot perceur est branché, en parfait état… et pourtant il reste planté là.',
+    boulonIntro: 'Un robot qui refuse de travailler. Regarde ce qu’il a autour de lui.',
     remarqueDebut: 'Fais l’inventaire du système : ce qui entre, ce qui agit, ce qui sort. Le scanner peut montrer le courant qui arrive.',
     minimum: 5,
     scene: {
@@ -192,8 +192,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var tablier = {
     id: 'tablier-rate', titre: 'Le tablier de pont raté',
-    intro: 'La chaîne devait fabriquer le tablier du petit pont de la maquette : un rectangle de 50 cm sur 20 cm découpé dans une planche de bois de 50 cm sur 50 cm, propre et sans éclats. Ce qui est sorti ressemble à une marche d’escalier mangée par des castors. Quelqu’un a fait les choses sans suivre le document.',
-    boulonIntro: 'Une planche de travers, des éclats partout. Le tablier de pont, c’est la planche qu’on regrette de traverser.',
+    intro: 'Le tablier du pont sort de la chaîne en marche d’escalier mangée par des castors.',
+    boulonIntro: 'Une planche de travers, des éclats partout. Regarde le document.',
     remarqueDebut: 'Regarde la planche, l’établi, les outils et le tableau accroché au mur. Que s’est-il passé entre la planche brute et ce tablier ?',
     minimum: 5,
     scene: {
@@ -286,8 +286,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var entrepot = {
     id: 'entrepot-desordre', titre: 'L’entrepôt en désordre',
-    intro: 'Le petit robot de la chaîne a été démonté pour l’entretien, et personne ne sait plus le remonter : les étagères de l’entrepôt sont rangées n’importe comment. Deux étiquettes ont l’air d’avoir été échangées. Il faut comprendre ce qui est une composante et ce qui est un sous-système.',
-    boulonIntro: 'Mes propres pièces sont dans ces étagères. Je préférerais qu’on les range avant que je me retrouve avec une vis à la place du bras.',
+    intro: 'Le petit robot est démonté, et les étagères sont rangées n’importe comment.',
+    boulonIntro: 'Mes pièces sont dans ces étagères : range-les avant que je récupère une vis à la place du bras.',
     remarqueDebut: 'Compare ce que contient chaque étagère avec son étiquette. Le scanner peut ouvrir la pince et montrer ce qu’il y a dedans.',
     minimum: 5,
     scene: {

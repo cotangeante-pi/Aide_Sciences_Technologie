@@ -103,7 +103,7 @@ def main():
             page.wait_for_selector(".en-verdict.ok", timeout=8000); page.wait_for_timeout(500)
             page.screenshot(path=CAP + "c4-17-test-ok.png")
             page.get_by_role("button", name="Continuer").click()
-            page.wait_for_selector(".en-fiche"); page.wait_for_timeout(1500)
+            page.wait_for_selector(".en-fiches", state="attached"); page.wait_for_timeout(1500)  # les nouvelles fiches passent par l animation du carnet (C2) : seul le conteneur est sûr
             page.screenshot(path=CAP + "c4-18-fiche.png")
             page.get_by_role("button", name="Continuer").click()
             page.wait_for_selector(".en-etoile"); page.wait_for_timeout(2200)

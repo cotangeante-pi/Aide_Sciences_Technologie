@@ -29,8 +29,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var palan = {
     id: 'cable-palan', titre: 'Le câble du palan s’est allongé, puis a cédé',
-    intro: 'Au fond de la presse, le palan soulève les lourdes plaques. Ce matin, quelqu’un a remplacé son câble par un câble « solide » trouvé dans un placard. Il s’est étiré, étiré, étiré… puis POC. La caisse de 200 kg est par terre, heureusement vide de tout apprenti. À toi de comprendre ce qui s’est passé.',
-    boulonIntro: 'Un câble qui s’allonge avant de casser, c’est un peu comme un élastique de bureau. On ne suspend pas une caisse à un élastique de bureau.',
+    intro: 'Le câble du palan s’est étiré, étiré… puis POC : la caisse de 200 kg est par terre.',
+    boulonIntro: 'Un câble qui s’étire avant de casser, ça rappelle un élastique.',
     remarqueDebut: 'Regarde le câble, son étiquette, le mètre-ruban, et la caisse. Et active le scanner : il montre les forces.',
     minimum: 5,
     scene: {
@@ -113,8 +113,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var piliers = {
     id: 'piliers-presse', titre: 'Les piliers de la presse se sont écrasés',
-    intro: 'Le plateau de la presse repose sur trois piliers. Ce matin, il avait descendu de plus de vingt centimètres, et les piliers sont devenus tout bombés, avec une grosse fissure. Quelqu’un a monté des piliers de remplacement sans regarder de quoi ils étaient faits. À toi de comprendre ce qui les a écrasés.',
-    boulonIntro: 'Des piliers qui se raccourcissent, c’est rare. Sauf chez moi quand je m’assois sur le plateau.',
+    intro: 'Les piliers de la presse sont bombés et fissurés, et le plateau a descendu de 20 cm.',
+    boulonIntro: 'Des piliers qui se raccourcissent, c’est rare. Regarde-les de près.',
     remarqueDebut: 'Regarde les piliers, le plateau, le mètre-ruban et l’étiquette sous la base. Le scanner te montrera les forces.',
     minimum: 5,
     scene: {
@@ -210,8 +210,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var poutre = {
     id: 'poutre-arbre', titre: 'La poutre a plié et l’arbre est tordu',
-    intro: 'Dans l’atelier des poutres, une poutre d’aluminium a plié sous une caisse de 27 kg, et la caisse a été retirée depuis une heure… mais la poutre n’a pas repris sa forme. À côté, un arbre d’aluminium a été tordu avec un levier, et sa raie de peinture rouge s’est vrillée. Tu vas comprendre ce qu’elles ont subi, puis PRÉDIRE ce que feraient trois pièces avant de le vérifier au banc.',
-    boulonIntro: 'Une poutre qui reste pliée et un arbre qui reste tordu. Moi, quand je me plie, je me redresse tout seul. Avec elles, ce n’est pas pareil.',
+    intro: 'Une poutre reste pliée et un arbre reste tordu, même sans rien dessus. Tu vas prédire ce que feraient trois pièces.',
+    boulonIntro: 'Une poutre qui reste pliée, un arbre qui reste tordu. Pas comme moi.',
     remarqueDebut: 'Regarde la poutre sans sa charge, la raie rouge de l’arbre, et le levier. Deux scanners : un pour la poutre, un pour l’arbre.',
     minimum: 6,
     scene: {
@@ -318,8 +318,8 @@ window.LM = window.LM || {};
      ============================================================ */
   var cisaille = {
     id: 'cisaille-frein', titre: 'La cisaille coupe mal et le frein ne freine plus',
-    intro: 'Dernier recoin de la presse : la cisaille doit couper de la tôle d’aluminium et le chariot doit s’arrêter quand on freine. Aujourd’hui, la tôle ressort pliée au lieu d’être coupée, et le chariot passe tout droit malgré le frein. Deux pannes pour deux forces : à toi de les repérer.',
-    boulonIntro: 'Une cisaille qui plie et un frein qui glisse. Deux pannes, deux forces. On commence par la cisaille ou par le frein ?',
+    intro: 'La tôle ressort pliée au lieu d’être coupée, et le chariot passe tout droit malgré le frein.',
+    boulonIntro: 'Une cisaille qui plie, un frein qui glisse. On commence par laquelle ?',
     remarqueDebut: 'Regarde l’écart entre les lames, la tôle, les plaquettes, le disque et le chariot. Deux scanners : un pour la cisaille, un pour le frein.',
     minimum: 6,
     scene: {

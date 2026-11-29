@@ -557,7 +557,7 @@ LM.meca = LM.meca || {};
     '.bs-it canvas{width:64px;height:48px;display:block}.bs-it span{text-align:center;max-width:76px}' +
     '.bs-centre{flex:1;position:relative;min-width:0}' +
     '.bs-centre canvas.bs-plan{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}' +
-    '.bs-barre{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:.4rem;align-items:center;padding:.35rem .5rem;border:1px solid var(--ligne);border-radius:10px;background:rgba(6,12,24,.94);box-shadow:0 6px 22px rgba(0,0,0,.55);z-index:2;animation:lm-surgit .2s ease-out both;max-width:96%}' +
+    '.bs-barre{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;bottom:10px;display:flex;gap:.4rem;align-items:center;padding:.35rem .5rem;border:1px solid var(--ligne);border-radius:10px;background:rgba(6,12,24,.94);box-shadow:0 6px 22px rgba(0,0,0,.55);z-index:2;animation:lm-surgit .2s ease-out both;max-width:96%}' +
     '.bs-barre .lm-btn{min-height:40px;padding:.3rem .7rem}.bs-barre span{font-size:.85rem;color:var(--texte2);padding:0 .3rem}' +
     '.bs-aide{position:absolute;left:12px;top:10px;max-width:60%;padding:.35rem .7rem;border-radius:8px;background:rgba(6,12,24,.86);border:1px solid var(--ligne);font-size:.88rem;color:var(--texte2);pointer-events:none;z-index:2}' +
     '.bs-droite{flex:none;width:318px;display:flex;flex-direction:column;background:rgba(6,12,24,.88);border-left:1px solid var(--ligne);min-height:0}' +
@@ -579,7 +579,25 @@ LM.meca = LM.meca || {};
     '.bs-slot{padding:.6rem;border:1px solid rgba(43,110,166,.7);border-radius:10px;background:rgba(0,0,0,.25);margin-bottom:.55rem}.bs-slot h5{margin:0 0 .2rem;font-size:.95rem;color:var(--cyan)}' +
     '.bs-slot .rang{display:flex;gap:.4rem;margin-top:.45rem;flex-wrap:wrap}.bs-slot .lm-btn{min-height:38px;padding:.25rem .7rem}' +
     '.bs-slot input{width:100%;box-sizing:border-box;padding:.35rem .5rem;border-radius:6px;border:1px solid var(--ligne);background:rgba(0,0,0,.35);color:var(--texte);font:inherit;margin:.25rem 0}' +
-    '@media (max-width:1100px){.bs-droite{width:270px}.bs-pal{width:150px}.bs-it canvas{width:54px;height:40px}}';
+    '@media (max-width:700px){' +
+      '.bs-haut{flex-wrap:wrap;gap:.35rem .4rem;padding:.35rem .5rem}' +
+      '.bs-haut>*{order:3}.bs-haut>.bs-r1{order:1}.bs-haut>.bs-cass{order:2;flex:0 0 100%;height:0;margin:0;padding:0}' +
+      '.bs-haut .lm-btn{min-height:40px;padding:.25rem .5rem;font-size:.82rem;white-space:nowrap}' +
+      '.bs-titre{display:none}.bs-sep{display:none}' +
+      '.bs-or{padding:.15rem .5rem;font-size:.9rem}' +
+      '.bs-vit{flex:1 1 90px;min-width:0}.bs-vit>span{display:none}.bs-vit input{flex:1;min-width:50px;width:auto;height:28px}.bs-vit b{min-width:2.8em;font-size:.85rem}' +
+      '.bs-corps{flex-direction:column}' +
+      '.bs-pal{order:1;flex:none;width:auto;display:flex;gap:.35rem;overflow-x:auto;overflow-y:hidden;padding:.3rem .4rem;border-right:0;border-bottom:1px solid var(--ligne);-webkit-overflow-scrolling:touch}' +
+      '.bs-pal h4{display:none}.bs-pal-g{display:contents}' +
+      '.bs-it{flex:none;width:76px;min-height:72px;touch-action:pan-x}.bs-it canvas{width:52px;height:38px}.bs-it span{max-width:72px}' +
+      '.bs-centre{order:2;flex:1 1 0;min-height:200px}' +
+      '.bs-aide{left:6px;right:6px;top:6px;max-width:none;font-size:.8rem;line-height:1.25;padding:.3rem .5rem}' +
+      '.bs-barre{flex-wrap:wrap;justify-content:center;bottom:6px;left:6px;right:6px;margin:0;width:auto;transform:none;max-width:none}.bs-barre .lm-btn{min-height:44px}' +
+      '.bs-droite{order:3;flex:0 0 32%;width:auto;max-height:260px;border-left:0;border-top:1px solid var(--ligne)}' +
+      '.bs-ong{padding:.55rem .2rem;font-size:.75rem;min-height:44px}.bs-contenu{padding:.5rem}' +
+      '.bs-slot .lm-btn{min-height:44px}' +
+    '}' +
+    '@media (max-width:1100px) and (min-width:701px){.bs-droite{width:270px}.bs-pal{width:150px}.bs-it canvas{width:54px;height:40px}}';
 
   var racineActuelle = null, ctxPlan = null, cvPlan = null, geo = { sc: 1, ox: 0, oy: 0, cw: 1, ch: 1 }, bouclePlan = 0, icones = [], derPal = 0, tZero = 0, derInfo = 0, derVerif = 0, ecouteurs = [];
 
@@ -606,8 +624,8 @@ LM.meca = LM.meca || {};
     if (LM.ui && LM.ui.fond) LM.ui.fond(racine);
     var bs = el('div', 'bs'); racine.appendChild(bs);
     var haut = el('div', 'bs-haut'); bs.appendChild(haut);
-    ui.retour = bouton('Retour', function () { retour(); }, 'discret'); haut.appendChild(ui.retour);
-    haut.appendChild(el('div', 'bs-titre', 'Bac à sable'));
+    ui.retour = bouton('Retour', function () { retour(); }, 'discret'); ui.retour.classList.add('bs-r1'); haut.appendChild(ui.retour);
+    var ti = el('div', 'bs-titre bs-r1', 'Bac à sable'); haut.appendChild(ti);
     ui.lancer = bouton('Lancer', function () { basculer(); }, 'vert', 'Fait tourner la machine (barre d\'espace).'); ui.lancer.id = 'bs-lancer'; haut.appendChild(ui.lancer);
     var vit = el('div', 'bs-vit'); vit.appendChild(el('span', '', 'Vitesse du moteur'));
     ui.curseur = el('input'); ui.curseur.type = 'range'; ui.curseur.min = '0.6'; ui.curseur.max = '6'; ui.curseur.step = '0.1'; ui.curseur.value = String(S.vitesse); ui.curseur.id = 'bs-vitesse';
@@ -617,9 +635,9 @@ LM.meca = LM.meca || {};
     haut.appendChild(el('div', 'bs-sep'));
     ui.relier = bouton('Relier', function () { S.relier = !S.relier; S.depart = null; S.arme = null; majOutils(); }, 'discret', 'Clique sur une pièce, puis sur une deuxième : si c\'est possible, elles sont reliées.'); ui.relier.id = 'bs-relier'; haut.appendChild(ui.relier);
     ui.fl = bouton('Flèches', function () { S.fleches = !S.fleches; majOutils(); S.sale = true; }, 'discret', 'Montre ou cache les flèches de mouvement.'); haut.appendChild(ui.fl);
-    var esp = el('div'); esp.style.flex = '1'; haut.appendChild(esp);
-    ui.or = el('div', 'bs-or'); ui.or.setAttribute('data-lm-or', '1'); ui.or.title = 'Tes pièces d\'or'; haut.appendChild(ui.or); majOr();
-    ui.effacer = bouton('Tout effacer', function () { toutEffacer(); }, 'danger', 'Vide le plan de travail (tes 3 emplacements restent).'); ui.effacer.id = 'bs-effacer'; haut.appendChild(ui.effacer);
+    var esp = el('div', 'bs-r1'); esp.style.flex = '1'; haut.appendChild(esp);
+    ui.or = el('div', 'bs-or'); ui.or.setAttribute('data-lm-or', '1'); ui.or.title = 'Tes pièces d\'or'; ui.or.classList.add('bs-r1'); haut.appendChild(ui.or); haut.appendChild(el('div', 'bs-cass')); majOr();
+    ui.effacer = bouton('Tout effacer', function () { toutEffacer(); }, 'danger', 'Vide le plan de travail (tes 3 emplacements restent).'); ui.effacer.id = 'bs-effacer'; ui.effacer.classList.add('bs-r1'); haut.appendChild(ui.effacer);
 
     var corps = el('div', 'bs-corps'); bs.appendChild(corps);
     var pal = el('div', 'bs-pal'); corps.appendChild(pal);
@@ -694,11 +712,12 @@ LM.meca = LM.meca || {};
   // point écran (client) d'un point du plan : sert aux tests
   function pointEcran(x, y) { var r = cvPlan.getBoundingClientRect(); return { x: r.left + geo.ox / geo.dpr + x * geo.sc / geo.dpr, y: r.top + geo.oy / geo.dpr + y * geo.sc / geo.dpr }; }
 
+  var marge = 4;
   function toucher(x, y) {
     for (var i = S.pieces.length - 1; i >= 0; i--) {
-      var p = S.pieces[i], h = demi(p), dx = x - p.x, dy = y - p.y;
-      if (rayon(p)) { if (dx * dx + dy * dy <= (h[0] + 4) * (h[0] + 4)) return p; }
-      else if (Math.abs(dx) <= h[0] + 4 && Math.abs(dy) <= h[1] + 4) return p;
+      var p = S.pieces[i], h = demi(p), dx = x - p.x, dy = y - p.y, m = marge;
+      if (rayon(p)) { if (dx * dx + dy * dy <= (h[0] + m) * (h[0] + m)) return p; }
+      else if (Math.abs(dx) <= h[0] + m && Math.abs(dy) <= h[1] + m) return p;
     }
     return null;
   }
@@ -707,7 +726,7 @@ LM.meca = LM.meca || {};
   var drag = null;
   function pointeurBas(e) {
     if (e.button === 2) return;
-    var w = enMonde(e); cvPlan.setPointerCapture && cvPlan.setPointerCapture(e.pointerId);
+    marge = e.pointerType === 'touch' ? 14 : 4; var w = enMonde(e); cvPlan.setPointerCapture && cvPlan.setPointerCapture(e.pointerId);
     if (S.arme) { poser(S.arme, w.x, w.y); if (!e.shiftKey) { S.arme = null; S.fantome = null; } majOutils(); return; }
     var lien = toucherLien(w.x, w.y), p = lien ? null : toucher(w.x, w.y);
     if (S.relier) {
@@ -979,7 +998,7 @@ LM.meca = LM.meca || {};
       var d = LM.etat.lire(CLE + '.actuel', null); if (d && d.pieces) { importer(d); ui.curseur.value = String(S.vitesse); }
       redim(); calculer(); majVit(); majOutils(); majPanneaux();
       if (LM.succes && LM.succes.signaler) LM.succes.signaler('bac-ouvert', {});
-      if (!LM.etat.lire(CLE + '.vu', false)) { LM.etat.ecrire(CLE + '.vu', true); if (LM.robot && LM.robot.dire) LM.robot.dire('Ici, tu construis ta propre machine. Pose des pièces, relie-les, lance : je t\'explique tout dans le panneau de droite.', { humeur: 'content', duree: 7000, position: 'haut' }); }
+      if (!LM.etat.lire(CLE + '.vu', false)) { LM.etat.ecrire(CLE + '.vu', true); if (LM.robot && LM.robot.dire) { var tel = window.innerWidth <= 700; LM.robot.dire(tel ? 'Pose des pièces, relie-les, lance !' : 'Ici, tu construis ta propre machine. Pose des pièces, relie-les, lance : je t\'explique tout dans le panneau de droite.', { humeur: 'content', duree: tel ? 3000 : 7000, position: 'droite' }); } }
       LM.sur('or-arrive', surOr); majOr();
       tZero = 0; if (!bouclePlan) bouclePlan = requestAnimationFrame(boucle);
       setTimeout(function () { if (S) { redim(); S.sale = true; } }, 120);

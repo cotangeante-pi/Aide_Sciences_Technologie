@@ -75,6 +75,8 @@ window.LM = window.LM || {};
     /* mode présentation (démo) : tout est ouvert, sans toucher à la vraie progression (état séparé options.demo) */
     demo: function () { return !!lire('options.demo', false); },
     definirDemo: function (v) { LM.etat.ecrire('options.demo', !!v); LM.emettre('demo', !!v); },
+    /* compte à rebours de la fête de la ville : J-6 au départ, baisse d'un jour par étage réparé (vraie progression, démo comprise), J-0 quand les six sont réparés */
+    jours: function () { var n = 0; try { for (var i = 1; i <= 6; i++) if (P.etage(i).repare) n++; } catch (e) { n = 0; } return Math.max(0, 6 - n); },
     /* la relance est ouverte : les 6 étages réparés pour de vrai, ou la démo */
     relanceOuverte: function () { if (P.demo()) return true; for (var i = 1; i <= 6; i++) if (!P.etage(i).repare) return false; return true; },
     /* le bac à sable est ouvert : étage 3 réparé, ou la démo */

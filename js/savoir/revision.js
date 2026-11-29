@@ -1,6 +1,6 @@
 /* C2 — Écran « revision » : révision express (mini-jeu nerveux).
    Config (durée, chapitres) → jeu (chrono, combo, pression de La Machine) → résultats.
-   Params : { retour, chapitres:[...], duree:3|5|10 }. Sauvegarde : savoir.or, savoir.sessions, savoir.records, savoir.revisions. */
+   Params : { retour, chapitres:[...], duree:3|5|10, notions:[ids] (série ciblée), auto:true (démarre tout de suite), passes:n }. Sauvegarde : savoir.or, savoir.sessions, savoir.records, savoir.revisions. */
 window.LM = window.LM || {};
 (function () {
   "use strict";
@@ -32,7 +32,9 @@ window.LM = window.LM || {};
   function construire(racine, params) {
     var inst = { racine: racine, phase: "config", intervalle: null, minuteurs: [] };
     var retour = params.retour || (LM.ecrans.precedent() && LM.ecrans.precedent() !== "revision" ? LM.ecrans.precedent() : "hub");
-    var choix = { duree: params.duree || 5, chapitres: (params.chapitres && params.chapitres.length ? params.chapitres : []).slice() };
+    var choix = { duree: params.duree || 5, chapitres: (params.chapitres && params.chapitres.length ? params.chapitres : []).slice(),
+      notions: (params.notions || []).filter(function (id) { return S.notion(id); }), passes: params.passes || 1 };
+    if (!choix.notions.length) choix.notions = null;
     LM.ui.fond(racine);
     var scene = el("div", "rv-ecran"); racine.appendChild(scene);
 
@@ -46,6 +48,7 @@ window.LM = window.LM || {};
     /* =============================================================== CONFIG */
     function ecranConfig() {
       arreter(); inst.phase = "config"; inst.touche = configTouche;
+      choix.notions = null;
       scene.innerHTML = "";
       var haut = el("div", "rv-haut");
       haut.appendChild(LM.ui.bouton("Retour", sortir, { icone: "retour", style: "discret" }));
@@ -120,12 +123,17 @@ window.LM = window.LM || {};
 
     /* ================================================================== JEU */
     var J = null;
+    function poolDe() {
+      if (choix.notions) return melanger(choix.notions);
+      return S.aReviser().filter(function (id) { return !choix.chapitres.length || choix.chapitres.indexOf(S.notion(id).chapitre) >= 0; });
+    }
     function demarrer() {
       arreter(); son("vrrr");
-      var pool = S.aReviser().filter(function (id) { return !choix.chapitres.length || choix.chapitres.indexOf(S.notion(id).chapitre) >= 0; });
+      var pool = poolDe();
       if (!pool.length) { LM.ui.toast("Aucune notion dans ces chapitres.", "erreur"); return; }
       J = { total: choix.duree * 60, reste: choix.duree * 60, score: 0, combo: 0, meilleur: 0, juste: 0, faux: 0, pression: 8,
-        file: pool.slice(0, 40), recentes: [], dernierType: "", ratees: {}, vues: {}, courante: null, attente: false, pause: false, fini: false, t0: Date.now(), bonnes: 0 };
+        file: pool.slice(0, 40), recentes: [], dernierType: "", ratees: {}, vues: {}, courante: null, attente: false, pause: false, fini: false, t0: Date.now(), bonnes: 0, cible: null };
+      if (choix.notions) { J.cible = {}; choix.notions.forEach(function (id) { J.cible[id] = choix.passes; }); }
       inst.phase = "jeu"; inst.touche = jeuTouche;
       construireJeu();
       compteARebours(function () { suivante(); inst.intervalle = setInterval(tic, 100); });
@@ -198,7 +206,7 @@ window.LM = window.LM || {};
 
     function suivante() {
       if (J.fini) return;
-      if (!J.file.length) J.file = S.aReviser().filter(function (id) { return !choix.chapitres.length || choix.chapitres.indexOf(S.notion(id).chapitre) >= 0; }).slice(0, 40);
+      if (!J.file.length) J.file = poolDe().slice(0, 40);
       var id = J.file.shift();
       var qs = S.questions(id);
       if (!qs.length) return suivante();
@@ -229,6 +237,11 @@ window.LM = window.LM || {};
         if (J.combo > 0 && J.combo % 3 === 0) { son("dzing"); flottant("COMBO ×" + mult() + " !", D.combo, "rv-fl-combo"); D.combo.classList.remove("rv-combo-pop"); void D.combo.offsetWidth; D.combo.classList.add("rv-combo-pop"); }
         robotDit(LM.piocher(MOTS_OK), "content");
         majHud();
+        if (J.cible && J.cible[q.notion] > 0) {
+          J.cible[q.notion]--;
+          if (!Object.keys(J.cible).some(function (k) { return J.cible[k] > 0; })) { J.attente = true; tempo(function () { fin("serie"); }, reduit() ? 400 : 900); return; }
+          if (J.cible[q.notion] <= 0) J.file = J.file.filter(function (x) { return x !== q.notion; });
+        }
         var jeton = J.nq; tempo(function () { if (jeton === J.nq) continuer(); }, reduit() ? 500 : 950);
       } else {
         try { S.rate(q.notion); } catch (e) {}
@@ -311,12 +324,12 @@ window.LM = window.LM || {};
     function fin(raison) {
       if (J.fini) return; J.fini = true; arreter();
       var n = J.juste + J.faux, prec = n ? J.juste / n : 0;
-      var cle = "savoir.records.d" + choix.duree, ancien = lire(cle, 0) || 0, record = n >= 3 && J.score > ancien;
+      var cle = "savoir.records.d" + choix.duree, ancien = lire(cle, 0) || 0, record = !J.cible && n >= 3 && J.score > ancien;
       var or = Math.floor(J.score / 80) + (prec >= 0.8 && n >= 5 ? 5 : 0) + (record ? 10 : 0);
       if (n > 0) {
         if (record) ecrire(cle, J.score);
         var h = lire("savoir.sessions", []); if (!Array.isArray(h)) h = [];
-        h.push({ t: Date.now(), duree: choix.duree, score: J.score, precision: Math.round(prec * 100), n: n, combo: J.meilleur, chapitres: choix.chapitres.slice() });
+        h.push({ t: Date.now(), duree: J.cible ? Math.max(1, Math.round((Date.now() - J.t0) / 60000)) : choix.duree, score: J.score, precision: Math.round(prec * 100), n: n, combo: J.meilleur, chapitres: choix.chapitres.slice() });
         ecrire("savoir.sessions", h.slice(-40));
         ecrire("savoir.revisions", (lire("savoir.revisions", 0) || 0) + 1);
         if (or > 0) { LM.savoir.crediterOr(or); }
@@ -331,8 +344,8 @@ window.LM = window.LM || {};
       son(raison === "pression" ? "casse" : "victoire");
       var haut = el("div", "rv-haut");
       var tb = el("div", "rv-titre");
-      tb.appendChild(el("h1", "lm-titre " + (raison === "pression" ? "" : "lm-orange"), raison === "pression" ? "La Machine a pris le dessus" : "Révision terminée"));
-      tb.appendChild(el("span", "rv-sous", raison === "pression" ? "La pression a atteint 100 %. Mais tu as appris plein de choses, regarde." : "Le chrono est tombé à zéro. Voici ce que ça donne."));
+      tb.appendChild(el("h1", "lm-titre " + (raison === "pression" ? "" : "lm-orange"), raison === "pression" ? "La Machine a pris le dessus" : raison === "serie" ? "Série réussie" : "Révision terminée"));
+      tb.appendChild(el("span", "rv-sous", raison === "pression" ? "La pression a atteint 100 %. Mais tu as appris plein de choses, regarde." : raison === "serie" ? "Chaque notion visée a été réussie. Voici ce que ça donne." : "Le chrono est tombé à zéro. Voici ce que ça donne."));
       haut.appendChild(tb); scene.appendChild(haut);
 
       var corps = el("div", "rv-res");
@@ -344,7 +357,7 @@ window.LM = window.LM || {};
       else if (ancien) sc.appendChild(el("span", "rv-res-rec lm-mono", "Record : " + ancien));
       gauche.appendChild(sc);
       var stats = el("div", "rv-stats");
-      [["Précision", Math.round(prec * 100) + " %"], ["Réponses justes", J.juste + " / " + n], ["Meilleur combo", String(J.meilleur)], ["Durée", choix.duree + " min"]].forEach(function (s) {
+      [["Précision", Math.round(prec * 100) + " %"], ["Réponses justes", J.juste + " / " + n], ["Meilleur combo", String(J.meilleur)], J.cible ? ["Série", choix.notions.length + " notion" + (choix.notions.length > 1 ? "s" : "")] : ["Durée", choix.duree + " min"]].forEach(function (s) {
         var c = el("div", "rv-stat"); c.appendChild(el("span", "rv-lib", s[0])); c.appendChild(el("b", "lm-mono", s[1])); stats.appendChild(c);
       });
       gauche.appendChild(stats);
@@ -359,7 +372,10 @@ window.LM = window.LM || {};
         var liste = el("div", "rv-ratees");
         ids.forEach(function (id) {
           var nn = S.notion(id), b = el("button", "rv-ratee"); b.type = "button"; b.style.setProperty("--rv-c", COUL[(nn.chapitre - 1) % COUL.length]);
-          b.appendChild(el("b", null, nn.terme)); b.appendChild(el("span", null, "Chap. " + nn.chapitre + " · raté " + J.ratees[id] + " fois"));
+          var tete = el("div", "rv-ratee-tete");
+          tete.appendChild(el("b", null, nn.terme)); tete.appendChild(el("span", null, "Chap. " + nn.chapitre + " · raté " + J.ratees[id] + " fois"));
+          b.appendChild(tete);
+          b.appendChild(el("p", "rv-ratee-def", nn.definition));   // définition du cours, mot pour mot
           b.addEventListener("click", function () { vers("carnet", { retour: "revision", notion: id }); });
           liste.appendChild(b);
         });
@@ -372,7 +388,11 @@ window.LM = window.LM || {};
       scene.appendChild(corps);
 
       var pied = el("div", "rv-pied rv-pied-res");
-      pied.appendChild(LM.ui.bouton("Rejouer", function () { ecranConfig(); }, { style: "principal", grand: true, icone: "jouer" }));
+      if (ids.length) {
+        var bErr = LM.ui.bouton("Rejouer seulement mes erreurs", function () { choix.notions = ids.slice(); choix.passes = 1; demarrer(); }, { style: "principal", grand: true, icone: "jouer" });
+        bErr.classList.add("rv-rejouer-erreurs"); pied.appendChild(bErr);
+        pied.appendChild(LM.ui.bouton("Rejouer", function () { ecranConfig(); }, { style: "discret", icone: "jouer" }));
+      } else pied.appendChild(LM.ui.bouton("Rejouer", function () { ecranConfig(); }, { style: "principal", grand: true, icone: "jouer" }));
       if (ids.length) pied.appendChild(LM.ui.bouton("Réviser les ratées", function () { choix.chapitres = ids.map(function (i) { return S.notion(i).chapitre; }).filter(function (c, k, a) { return a.indexOf(c) === k; }).sort(function (a, b) { return a - b; }); ecranConfig(); }, { style: "discret" }));
       pied.appendChild(LM.ui.bouton("Mes progrès", function () { vers("progres", { retour: retour }); }, { style: "discret" }));
       pied.appendChild(LM.ui.bouton("Retour", sortir, { style: "discret", icone: "retour" }));
@@ -389,7 +409,7 @@ window.LM = window.LM || {};
     inst.touche = configTouche;
     inst.onKey = function (e) { if (inst.touche) inst.touche(e); };
     document.addEventListener("keydown", inst.onKey);
-    ecranConfig();
+    if (choix.notions && params.auto) demarrer(); else ecranConfig();
     return inst;
   }
 
