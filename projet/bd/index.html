@@ -126,6 +126,7 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
 .legfiche i{width:34px;height:7px;border:1px solid #333}
 .legfiche i::after{display:none}
 @media (max-width:640px){#planche6 .bulle,#planche6 .pf .bulle{font-size:15px;padding:.6em .9em}.legende{display:none}.fl{filter:drop-shadow(0 0 1px rgba(0,0,0,.6))}}
+.ct-info{font-size:.8em;margin:.2em 0 .4em;opacity:.9}.craie-tab tr.etape td{border-top:2px solid rgba(255,255,255,.5)}
 </style></head>
 <body>
 <p style="margin:0;padding:10px 16px;font-family:system-ui,sans-serif"><a href="../" style="color:#35e0ff;font-weight:700;text-decoration:none">← Retour au projet</a></p>
@@ -375,10 +376,14 @@ main{max-width:1060px;margin:0 auto;padding:8px 16px 48px}
   <div class="bulle dit" style="--x:40;--y:10;--w:44" data-vers="27,47">Voilà la gamme : les étapes, le matériel, le temps.<span class="pointe"></span></div><div class="bulle dit" style="--x:50;--y:74;--w:28" data-vers="hors">Même moi ?</div>
 </figure>
 <div class="craie-tab pf" id="p5tableau"><div class="ct-titre">Gamme de fabrication : le plancher</div>
-<table><thead><tr><th>Nr.</th><th>Opération</th><th>Croquis</th><th>Matériel</th><th>Temps</th></tr></thead><tbody>
-<tr><td>1.1</td><td>Tracer un rectangle de 150 par 45 cm</td><td>un crayon qui trace</td><td>règle, équerre, crayon</td><td>5 minutes</td></tr>
-<tr><td>2.1</td><td>Couper sur la ligne</td><td>une scie qui coupe</td><td>scie sauteuse</td><td>15 minutes</td></tr>
-<tr><td>3.1</td><td>Poncer les côtés</td><td>une main qui ponce</td><td>bloc à poncer</td><td>10 minutes</td></tr>
+<div class="ct-info">Pièce : plancher de la caisse à savon &nbsp;·&nbsp; Matériau : panneau de contreplaqué</div>
+<table><thead><tr><th>Nr.</th><th>Opération</th><th>Croquis</th><th>Matériel</th><th>Temps d&#x27;exécution</th></tr></thead><tbody>
+<tr class="etape"><td>1.0</td><td><strong>Mesurage et traçage</strong></td><td rowspan="2">✏️📏 un crayon qui trace le long de la règle</td><td rowspan="2">Règle, équerre, crayon</td><td rowspan="2">5 minutes</td></tr>
+<tr><td>1.1</td><td>Tracer un rectangle de 150 cm par 45 cm</td></tr>
+<tr class="etape"><td>2.0</td><td><strong>Usinage et formage</strong></td><td rowspan="2">🪚 une scie qui coupe sur le trait</td><td rowspan="2">Scie sauteuse</td><td rowspan="2">15 minutes</td></tr>
+<tr><td>2.1</td><td>Couper le bois sur la ligne</td></tr>
+<tr class="etape"><td>3.0</td><td><strong>Finition</strong></td><td rowspan="2">✋ une main qui ponce le bord</td><td rowspan="2">Bloc à poncer et papier de verre</td><td rowspan="2">10 minutes</td></tr>
+<tr><td>3.1</td><td>Passer le papier de verre sur les côtés coupés</td></tr>
 </tbody></table></div>
 <figure class="case pf" id="p5case8">
   <div class="vue"><img src="img/planche05-case8.jpg" alt="Le plancher posé sur deux chevalets ; Thomas l&#x27;admire, les pattes sur les hanches, Écrou couché dessus" style="object-position:50% 50%"></div>
