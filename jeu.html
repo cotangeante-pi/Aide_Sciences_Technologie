@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Réveil de la Machine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jeu de révision : enquête sur une machine géante en panne.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b1220'/%3E%3Ccircle cx='12' cy='12' r='5' fill='none' stroke='%2335e0ff' stroke-width='2.5' stroke-dasharray='3 2'/%3E%3C/svg%3E">
+<!-- C1 : le noyau -->
+<link rel="stylesheet" href="css/noyau.css">
+</head>
+<body>
+<div id="lm-jeu" class="lm-jeu" aria-live="polite"></div>
+<!-- C1 : écran de chargement (n'apparaît que si le démarrage dure plus de 0,5 s) et message navigateur trop vieux -->
+<div id="lm-chargement" class="lm-chargement" role="status"><div class="lm-chg-titre">Le Réveil de la Machine</div><div class="lm-chg-barre"><span></span></div><div class="lm-chg-texte">Chargement…</div></div>
+<script>
+(function () {
+  var ok = false;
+  try { var c = document.createElement('canvas'); ok = !!(c.getContext && c.getContext('2d')) && !!Function.prototype.bind && !!Array.prototype.forEach && !!document.documentElement.classList; } catch (e) { ok = false; }
+  function message(titre, texte) {
+    var d = document.getElementById('lm-chargement'); if (!d) return;
+    d.className = 'lm-chargement lm-chg-vieux'; d.style.opacity = 1; d.style.animation = 'none';
+    d.innerHTML = '<div class="lm-chg-titre"></div><p></p>';
+    d.firstChild.textContent = titre; d.lastChild.textContent = texte;
+  }
+  if (!ok) { window.LM_VIEUX = true; message('Navigateur trop ancien', 'Ce jeu a besoin d\'un navigateur plus récent (Chrome, Edge ou Firefox à jour) pour dessiner La Machine. Demande à un adulte de mettre ton navigateur à jour, ou essaie-en un autre.'); }
+  else setTimeout(function () { if (document.getElementById('lm-chargement') && !window.LM_PRET) message('Le jeu n\'a pas pu démarrer', 'Recharge la page (touche F5). Si ça recommence, essaie un autre navigateur.'); }, 12000);
+})();
+</script>
+<noscript><p style="color:#e8f1ff;padding:2rem;font-family:sans-serif">Ce jeu a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<!-- C1 -->
+<script src="js/noyau/jeu.js"></script>
+<script src="js/noyau/etat.js"></script>
+<script src="js/noyau/audio.js"></script>
+<script src="js/noyau/ui.js"></script>
+<script src="js/noyau/robot.js"></script>
+<script src="js/noyau/recompenses.js"></script>
+<script src="js/noyau/ecrans/accueil.js"></script>
+<script src="js/noyau/ecrans/profil.js"></script>
+<script src="js/noyau/ecrans/succes.js"></script>
+<script src="js/noyau/ecrans/aide.js"></script>
+<script src="js/noyau/ecrans/intro.js"></script>
+<script src="js/noyau/ecrans/hub-dessin.js"></script>
+<script src="js/noyau/ecrans/hub.js"></script>
+<script src="js/noyau/ecrans/options.js"></script>
+<script src="js/noyau/ecrans/credits.js"></script>
+<!-- /C1 -->
+
+<!-- C2 : savoir (ajoute ici tes <link rel="stylesheet" href="css/savoir.css"> et tes <script src="js/savoir/…">) -->
+<link rel="stylesheet" href="css/savoir.css">
+<script src="js/savoir/notions.js"></script>
+<script src="js/savoir/questions.js"></script>
+<script src="js/savoir/memoire.js"></script>
+<script src="js/savoir/histoire.js"></script>
+<script src="js/savoir/schemas.js"></script>
+<script src="js/savoir/carnet.js"></script>
+<script src="js/savoir/poser.js"></script>
+<script src="js/savoir/progres.js"></script>
+<script src="js/savoir/revision.js"></script>
+<!-- /C2 -->
+
+<!-- C3 : mécanismes (css/meca.css, js/meca/…) -->
+<script src="js/meca/dessin.js"></script>
+<script src="js/meca/base.js"></script>
+<script src="js/meca/engrenages.js"></script>
+<script src="js/meca/roues-friction.js"></script>
+<script src="js/meca/chaine.js"></script>
+<script src="js/meca/courroie.js"></script>
+<script src="js/meca/cardan.js"></script>
+<script src="js/meca/poulie.js"></script>
+<script src="js/meca/levier.js"></script>
+<script src="js/meca/plan-incline.js"></script>
+<script src="js/meca/coin.js"></script>
+<script src="js/meca/vis.js"></script>
+<script src="js/meca/roue.js"></script>
+<script src="js/meca/cabestan.js"></script>
+<script src="js/meca/vis-ecrou.js"></script>
+<script src="js/meca/pignon-cremaillere.js"></script>
+<script src="js/meca/bielle-manivelle.js"></script>
+<script src="js/meca/came.js"></script>
+<script src="js/meca/vis-sans-fin.js"></script>
+<script src="js/meca/pieces.js"></script>
+<script src="js/meca/banc.js"></script>
+<script src="js/meca/replay.js"></script>
+<script src="js/meca/bac-a-sable.js"></script>
+<!-- /C3 -->
+
+<!-- C4 : enquête (css/enquete.css, js/enquete/…) -->
+<link rel="stylesheet" href="css/enquete.css">
+<script src="js/enquete/fouille.js"></script>
+<script src="js/enquete/tableau.js"></script>
+<script src="js/enquete/reparation.js"></script>
+<script src="js/enquete/chaine-finale.js"></script>
+<script src="js/enquete/deroule.js"></script>
+<!-- /C4 -->
+
+<!-- ETAGES : un <script src="js/etages/etageN.js"> par étage -->
+<script src="js/etages/etage1-dessins.js"></script>
+<script src="js/etages/etage1.js"></script>
+<script src="js/etages/etage2-dessins.js"></script>
+<script src="js/etages/etage2.js"></script>
+<script src="js/etages/etage3-dessins.js"></script>
+<script src="js/etages/etage3.js"></script>
+<script src="js/etages/etage4-dessins.js"></script>
+<script src="js/etages/etage4.js"></script>
+<script src="js/etages/etage5-dessins.js"></script>
+<script src="js/etages/etage5.js"></script>
+<script src="js/etages/etage6-dessins.js"></script>
+<script src="js/etages/etage6.js"></script>
+<!-- /ETAGES -->
+
+<!-- RELANCE : la relance finale (C2) -->
+<link rel="stylesheet" href="css/relance.css">
+<script src="js/relance/relance.js"></script>
+<!-- /RELANCE -->
+
+<!-- Démarrage : TOUJOURS en dernier -->
+<script src="js/noyau/demarrage.js"></script>
+</body>
+</html>

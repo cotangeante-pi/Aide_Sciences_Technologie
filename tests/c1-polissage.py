@@ -4,7 +4,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-URL = "file://" + os.path.join(os.path.dirname(ICI), "index.html")
+URL = "file://" + os.path.join(os.path.dirname(ICI), "jeu.html")
 CAPD = "/private/tmp/claude-501/captures-la-machine/"
 os.makedirs(CAPD, exist_ok=True)
 erreurs, echecs = [], []

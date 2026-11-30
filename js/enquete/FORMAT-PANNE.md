@@ -1,7 +1,7 @@
 # FORMAT-PANNE : décrire une panne et un étage (C4)
 
 Un étage = un fichier `js/etages/etageN.js` qui appelle `LM.etages.definir({...})`. Modèle complet et jouable : `js/etages/demo.js`.
-Pour tester : ouvrir `tests/c4-demo.html` (la panne d'exemple), ou ajouter ton script dans le bloc `<!-- ETAGES -->` d'`index.html`.
+Pour tester : ouvrir `tests/c4-demo.html` (la panne d'exemple), ou ajouter ton script dans le bloc `<!-- ETAGES -->` d'`jeu.html`.
 
 ```js
 window.LM = window.LM || {};
